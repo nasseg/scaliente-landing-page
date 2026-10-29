@@ -1966,6 +1966,10 @@
                     {
                         "title": "8. Conservation des Données",
                         "content": "Nous conservons vos données aussi longtemps que votre compte est actif. Si vous supprimez votre compte, vos données sont supprimées de nos serveurs actifs immédiatement et de nos sauvegardes sous 30 jours, sauf obligation légale contraire."
+                    },
+                    {
+                        "title": "9. Connexions IA (assistants tiers)",
+                        "content": "Si vous le décidez, vous pouvez connecter un assistant IA (Claude, ChatGPT, Cursor, VS Code…) à votre compte depuis <strong>Réglages › Connexions IA</strong>, via une autorisation OAuth que vous donnez vous-même.<br/>- <strong>Lecture seule :</strong> l'assistant consulte les indicateurs des boutiques auxquelles votre compte a accès (chiffre d'affaires, profit, dépenses publicitaires, ROAS, produits, stock). Il ne peut rien modifier.<br/>- <strong>Aucune donnée de vos clients finaux :</strong> ni nom, ni adresse email, ni adresse postale n'est transmis à l'assistant.<br/>- <strong>Fournisseur de l'assistant :</strong> les informations que l'assistant reçoit sont ensuite traitées par son éditeur (par exemple Anthropic ou OpenAI) selon sa propre politique de confidentialité.<br/>- <strong>Révocation :</strong> vous pouvez couper l'accès d'un assistant à tout moment depuis Réglages › Connexions IA ; la coupure est immédiate.<br/>- <strong>Sécurité et conservation :</strong> les jetons d'accès ne sont conservés que sous forme d'empreinte chiffrée et expirent automatiquement. Chaque consultation est journalisée (compte, assistant, outil, boutique, durée, résultat, sans le contenu de vos questions) et ce journal est conservé 90 jours. L'empreinte de l'adresse réseau utilisée lors de la connexion, gardée contre les abus, est effacée sous 8 jours."
                     }
                 ]
             },

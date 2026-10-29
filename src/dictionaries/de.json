@@ -1966,6 +1966,10 @@
                     {
                         "title": "8. Datenspeicherung",
                         "content": "Wir speichern Ihre Daten, solange Ihr Konto aktiv ist. Wenn Sie Ihr Konto löschen, werden Ihre Daten sofort von unseren aktiven Servern und innerhalb von 30 Tagen aus unseren Backups gelöscht, sofern keine gesetzliche Aufbewahrungspflicht besteht."
+                    },
+                    {
+                        "title": "9. KI-Verbindungen (Assistenten von Drittanbietern)",
+                        "content": "Wenn Sie es wünschen, können Sie unter <strong>Einstellungen › KI-Verbindungen</strong> einen KI-Assistenten (Claude, ChatGPT, Cursor, VS Code…) mit Ihrem Konto verbinden, über eine OAuth-Autorisierung, die Sie selbst erteilen.<br/>- <strong>Nur Lesezugriff:</strong> Der Assistent liest die Kennzahlen der Shops, auf die Ihr Konto Zugriff hat (Umsatz, Gewinn, Werbeausgaben, ROAS, Produkte, Bestand). Er kann nichts ändern.<br/>- <strong>Keine Daten Ihrer Endkunden:</strong> Weder Name noch E-Mail-Adresse noch Postanschrift werden an den Assistenten übermittelt.<br/>- <strong>Anbieter des Assistenten:</strong> Die Informationen, die der Assistent erhält, werden anschließend von seinem Anbieter (zum Beispiel Anthropic oder OpenAI) gemäß dessen eigener Datenschutzrichtlinie verarbeitet.<br/>- <strong>Widerruf:</strong> Sie können den Zugriff eines Assistenten jederzeit unter Einstellungen › KI-Verbindungen entziehen; der Entzug wirkt sofort.<br/>- <strong>Sicherheit und Speicherdauer:</strong> Zugriffstoken werden nur als kryptografischer Fingerabdruck gespeichert und laufen automatisch ab. Jede Abfrage wird protokolliert (Konto, Assistent, Werkzeug, Shop, Dauer, Ergebnis, ohne den Inhalt Ihrer Fragen); dieses Protokoll wird 90 Tage aufbewahrt. Der Fingerabdruck der beim Verbinden verwendeten Netzwerkadresse, zum Schutz vor Missbrauch gespeichert, wird innerhalb von 8 Tagen gelöscht."
                     }
                 ]
             },

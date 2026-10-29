@@ -1966,6 +1966,10 @@
                     {
                         "title": "8. Data Retention",
                         "content": "We retain your data as long as your account is active. If you delete your account, your data is deleted from our active servers immediately and from our backups within 30 days, unless otherwise required by law."
+                    },
+                    {
+                        "title": "9. AI Connections (third-party assistants)",
+                        "content": "If you choose to, you can connect an AI assistant (Claude, ChatGPT, Cursor, VS Code…) to your account from <strong>Settings › AI connections</strong>, through an OAuth authorization you grant yourself.<br/>- <strong>Read-only:</strong> the assistant reads the metrics of the shops your account can access (revenue, profit, ad spend, ROAS, products, stock). It cannot change anything.<br/>- <strong>No data about your end customers:</strong> no name, email address or postal address is sent to the assistant.<br/>- <strong>Assistant provider:</strong> the information the assistant receives is then processed by its provider (for example Anthropic or OpenAI) under that provider's own privacy policy.<br/>- <strong>Revocation:</strong> you can cut an assistant's access at any time from Settings › AI connections; the cut takes effect immediately.<br/>- <strong>Security and retention:</strong> access tokens are only stored as a cryptographic fingerprint and expire automatically. Every request is logged (account, assistant, tool, shop, duration, outcome, without the content of your questions) and this log is kept for 90 days. The fingerprint of the network address used to connect, kept to prevent abuse, is erased within 8 days."
                     }
                 ]
             },
