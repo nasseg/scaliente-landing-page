@@ -1945,7 +1945,7 @@
                     },
                     {
                         "title": "3. Datenweitergabe",
-                        "content": "<strong>Wir verkaufen Ihre personenbezogenen Daten niemals.</strong> Wir teilen Ihre Informationen nur mit den folgenden Dritten, die für den Betrieb des Dienstes erforderlich sind:<br/>- <strong>Vercel & Supabase:</strong> Für Hosting und Datenbank (sicher und DSGVO/CCPA-konform).<br/>- <strong>Stripe:</strong> Für die sichere Zahlungsabwicklung.<br/>- <strong>Crisp:</strong> Für den Kundensupport (Chat).<br/><br/>Wir verlangen von allen unseren Auftragsverarbeitern, dass sie strenge Sicherheits- und Vertraulichkeitsstandards einhalten."
+                        "content": "<strong>Wir verkaufen Ihre personenbezogenen Daten niemals.</strong> Wir teilen Ihre Informationen nur mit den folgenden Dritten, die für den Betrieb des Dienstes erforderlich sind:<br/>- <strong>Vercel & Supabase:</strong> Für Hosting und Datenbank (sicher und DSGVO/CCPA-konform).<br/>- <strong>Stripe:</strong> Für die sichere Zahlungsabwicklung.<br/>- <strong>Crisp:</strong> Für den Kundensupport (Chat).<br/>- <strong>Anthropic, PBC (USA):</strong> Für die Erstellung der KI-Analysen aus aggregierten Shop-Kennzahlen, ohne personenbezogene Daten Ihrer Kunden (Standardvertragsklauseln, keine Wiederverwendung für das Training von Modellen).<br/><br/>Wir verlangen von allen unseren Auftragsverarbeitern, dass sie strenge Sicherheits- und Vertraulichkeitsstandards einhalten."
                     },
                     {
                         "title": "4. Google Limited Use Disclosure",

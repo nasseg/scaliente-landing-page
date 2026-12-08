@@ -1945,7 +1945,7 @@
                     },
                     {
                         "title": "3. Data Sharing",
-                        "content": "<strong>We never sell your personal data.</strong> We only share your information with the following third parties, necessary for the operation of the service:<br/>- <strong>Vercel & Supabase:</strong> For hosting and database (secure and GDPR/CCPA compliant).<br/>- <strong>Stripe:</strong> For secure payment processing.<br/>- <strong>Crisp:</strong> For customer support (chat).<br/><br/>We require all our processors to comply with strict security and confidentiality standards."
+                        "content": "<strong>We never sell your personal data.</strong> We only share your information with the following third parties, necessary for the operation of the service:<br/>- <strong>Vercel & Supabase:</strong> For hosting and database (secure and GDPR/CCPA compliant).<br/>- <strong>Stripe:</strong> For secure payment processing.<br/>- <strong>Crisp:</strong> For customer support (chat).<br/>- <strong>Anthropic, PBC (United States):</strong> For generating AI analyses from aggregated shop figures, without your customers' personal data (standard contractual clauses, no reuse for model training).<br/><br/>We require all our processors to comply with strict security and confidentiality standards."
                     },
                     {
                         "title": "4. Google Limited Use Disclosure",

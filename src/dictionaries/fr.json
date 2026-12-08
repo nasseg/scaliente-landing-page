@@ -1945,7 +1945,7 @@
                     },
                     {
                         "title": "3. Partage des Données",
-                        "content": "<strong>Nous ne vendons jamais vos données personnelles.</strong> Nous partageons vos informations uniquement avec les tiers suivants, nécessaires au fonctionnement du service :<br/>- <strong>Vercel & Supabase :</strong> Pour l'hébergement et la base de données (sécurisés et conformes GDPR/CCPA).<br/>- <strong>Stripe :</strong> Pour le traitement sécurisé des paiements.<br/>- <strong>Crisp :</strong> Pour le support client (chat).<br/><br/>Nous exigeons de tous nos sous-traitants qu'ils respectent des normes strictes de sécurité et de confidentialité."
+                        "content": "<strong>Nous ne vendons jamais vos données personnelles.</strong> Nous partageons vos informations uniquement avec les tiers suivants, nécessaires au fonctionnement du service :<br/>- <strong>Vercel & Supabase :</strong> Pour l'hébergement et la base de données (sécurisés et conformes GDPR/CCPA).<br/>- <strong>Stripe :</strong> Pour le traitement sécurisé des paiements.<br/>- <strong>Crisp :</strong> Pour le support client (chat).<br/>- <strong>Anthropic, PBC (États-Unis) :</strong> Pour la génération des analyses IA à partir de chiffres agrégés de la boutique, sans données personnelles de vos clients (clauses contractuelles types, aucune réutilisation pour l'entraînement des modèles).<br/><br/>Nous exigeons de tous nos sous-traitants qu'ils respectent des normes strictes de sécurité et de confidentialité."
                     },
                     {
                         "title": "4. Divulgation Google Limited Use",
