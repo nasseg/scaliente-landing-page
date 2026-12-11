@@ -43,7 +43,7 @@ export default function ProductFilm({ content, lang }) {
                                 sizes="(max-width: 1024px) 100vw, 1024px"
                                 className="object-cover"
                             />
-                            <span className="absolute bottom-3 right-3 inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-[10px] bg-orange-500 font-semibold text-white transition-colors group-hover:bg-orange-400 sm:bottom-8 sm:left-8 sm:right-auto sm:h-14 sm:w-auto sm:px-7">
+                            <span className="absolute right-3 top-3 inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-[10px] bg-orange-500 font-semibold text-white transition-colors group-hover:bg-orange-400 sm:bottom-8 sm:left-8 sm:right-auto sm:top-auto sm:h-14 sm:w-auto sm:px-7">
                                 <Play className="h-5 w-5 fill-current" aria-hidden="true" />
                                 <span className="sr-only sm:not-sr-only">{content.play}</span>
                             </span>
