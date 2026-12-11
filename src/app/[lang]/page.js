@@ -1,6 +1,7 @@
 import { getDictionary } from '../i18n';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import ProductFilm from '@/components/ProductFilm';
 import ProfitStory from '@/components/stories/ProfitStory';
 import AttributionStory from '@/components/stories/AttributionStory';
 import DecisionStory from '@/components/stories/DecisionStory';
@@ -121,6 +122,11 @@ export default async function Home({ params }) {
       <div data-header-theme="dark" className="relative z-10 bg-[#09090b]">
         <Hero content={heroContent} common={dict.common} integrations={dict.logoMarquee} lang={lang} />
         <div data-hero-end />
+      </div>
+
+      {/* Outside the alternating container: the parity of the sections below does not move */}
+      <div data-header-theme="dark" className="relative z-10 bg-[#09090b]">
+        <ProductFilm content={dict.productFilm} lang={lang} />
       </div>
 
       {/* Auto-alternating sections: odd=light, even=dark */}

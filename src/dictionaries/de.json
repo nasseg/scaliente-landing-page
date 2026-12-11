@@ -2245,5 +2245,10 @@
             "description": "Die KI-Inbox bündelt Bestellung, Kunde, Lieferung, Streitfälle und Kontaktverlauf, bevor sie eine Antwort vorschlägt.",
             "beta": null
         }
+    },
+    "productFilm": {
+        "title": "Scaliente in 70 Sekunden",
+        "play": "Film ansehen",
+        "posterAlt": "Scaliente, die App, die Ihren echten Gewinn berechnet"
     }
 }

@@ -2518,5 +2518,10 @@
             "description": "L’Inbox IA réunit la commande, le client, la livraison, les litiges et l’historique de contact avant de proposer une réponse.",
             "beta": null
         }
+    },
+    "productFilm": {
+        "title": "Scaliente en 70 secondes",
+        "play": "Voir le film",
+        "posterAlt": "Scaliente, l'appli qui calcule votre vrai bénéfice"
     }
 }

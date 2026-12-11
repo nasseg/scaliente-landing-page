@@ -2266,5 +2266,10 @@
             "description": "AI Inbox brings together the order, customer, delivery, disputes and conversation history before proposing a reply.",
             "beta": null
         }
+    },
+    "productFilm": {
+        "title": "Scaliente in 70 seconds",
+        "play": "Watch the film",
+        "posterAlt": "Scaliente, the app that works out your real profit"
     }
 }
