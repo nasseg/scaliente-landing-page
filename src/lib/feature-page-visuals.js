@@ -1,41 +1,33 @@
-export const FEATURE_SLUGS = [
-    'profit-dashboard',
-    'ad-tracking',
-    'product-analytics',
-    'multi-shop',
-    'multi-currency',
-    'reports',
-    'pixel-attribution',
-    'ai-customer-service',
-];
-
-const overview = { src: '/desktop_dashboard_overview_anonymized.png', altKey: 'overview' };
-const adsOverview = { src: '/desktop_dashboard_ads_overview_anonymized.png', altKey: 'adsOverview' };
-const adsMeta = { src: '/desktop_dashboard_ads_meta_anonymized.png', altKey: 'adsMeta' };
-const adsGoogle = { src: '/desktop_dashboard_ads_google_anonymized.png', altKey: 'adsGoogle' };
-
-export const FEATURE_PAGE_VISUALS = {
-    'profit-dashboard': { archetype: 'pilotage', images: [overview] },
-    'ad-tracking': { archetype: 'acquisition', images: [adsOverview, adsMeta, adsGoogle] },
-    'product-analytics': { archetype: 'pilotage', images: [overview] },
-    'multi-shop': { archetype: 'operations', images: [overview] },
-    'multi-currency': { archetype: 'operations', images: [overview] },
-    reports: { archetype: 'pilotage', images: [overview] },
-    'pixel-attribution': { archetype: 'acquisition', images: [adsOverview, adsMeta] },
-    'ai-customer-service': { archetype: 'operations', images: [overview] },
+/**
+ * The clip each feature page opens on, with the alt text it already has on the home page. All of them
+ * show the demo shop: no page may carry a merchant's figures. The Inbox page has its own hero.
+ */
+const CLIP_ALT = {
+    profit: (dict) => dict.home.profit.clipAlt,
+    pubs: (dict) => dict.home.ads.clipAlt,
+    produits: (dict) => dict.home.more.products.alt,
+    roas: (dict) => dict.home.more.roas.alt,
+    usage: (dict) => dict.hero.clipAlt,
 };
 
-const FEATURE_KEYS = {
-    'profit-dashboard': 'profitDashboard',
-    'ad-tracking': 'adTracking',
-    'product-analytics': 'productAnalytics',
-    'multi-shop': 'multiShop',
-    'multi-currency': 'multiCurrency',
-    reports: 'reports',
-    'pixel-attribution': 'pixelAttribution',
-    'ai-customer-service': 'aiCustomerService',
+const FEATURES = {
+    'profit-dashboard': { key: 'profitDashboard', clip: 'usage' },
+    'ad-tracking': { key: 'adTracking', clip: 'pubs' },
+    'product-analytics': { key: 'productAnalytics', clip: 'produits' },
+    'multi-shop': { key: 'multiShop', clip: 'usage' },
+    'multi-currency': { key: 'multiCurrency', clip: 'profit' },
+    reports: { key: 'reports', clip: 'profit' },
+    'pixel-attribution': { key: 'pixelAttribution', clip: 'roas' },
+    'ai-customer-service': { key: 'aiCustomerService', clip: null },
 };
+
+export const FEATURE_SLUGS = Object.keys(FEATURES);
 
 export function slugToFeatureKey(slug) {
-    return FEATURE_KEYS[slug] || slug;
+    return FEATURES[slug]?.key || slug;
+}
+
+export function featureClip(slug, dict) {
+    const name = FEATURES[slug]?.clip;
+    return name ? { name, alt: CLIP_ALT[name](dict) } : null;
 }

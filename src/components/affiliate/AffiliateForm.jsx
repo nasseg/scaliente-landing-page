@@ -48,7 +48,7 @@ export default function AffiliateForm({ content, lang = 'fr' }) {
         return (
             <div className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-28">
                 <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><Check className="h-6 w-6" aria-hidden="true" /></span>
-                <h2 className="mt-7 font-brand text-4xl font-semibold tracking-[-0.045em]">{content?.form?.successTitle}</h2>
+                <h2 className="mt-7 text-4xl font-semibold tracking-[-0.03em]">{content?.form?.successTitle}</h2>
                 <p className="mt-4 text-zinc-600">{content?.form?.successMessage}</p>
             </div>
         );
@@ -61,8 +61,8 @@ export default function AffiliateForm({ content, lang = 'fr' }) {
     return (
         <div className="mx-auto grid max-w-[1120px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
             <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-600">05 / Candidature</p>
-                <h2 className="mt-6 text-balance font-brand text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">{content?.form?.title}</h2>
+                <p className="text-sm font-semibold text-orange-600">05 / Candidature</p>
+                <h2 className="mt-6 text-balance text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{content?.form?.title}</h2>
                 <p className="mt-6 text-sm leading-6 text-zinc-600">{content?.form?.disclaimer}</p>
             </div>
             <form onSubmit={handleSubmit} className="space-y-5 rounded-[20px] border border-zinc-200 bg-white p-5 sm:p-8">
@@ -74,7 +74,7 @@ export default function AffiliateForm({ content, lang = 'fr' }) {
                 <Field label={fields.email} name="email" type="email" value={formData.email} placeholder={placeholders.email} onChange={change} required />
                 <Field label={fields.website} name="website" type="url" value={formData.website} placeholder={placeholders.website} onChange={change} />
                 <Field label={fields.promotion} name="promotion" value={formData.promotion} placeholder={placeholders.promotion} onChange={change} textarea />
-                <button type="submit" disabled={status === 'loading'} className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-orange-500 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-400 disabled:cursor-wait disabled:opacity-60">
+                <button type="submit" disabled={status === 'loading'} className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-flame-solid px-5 text-sm font-semibold text-white transition-colors hover:bg-flame-deep disabled:cursor-wait disabled:opacity-60">
                     {status === 'loading' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <ArrowRight className="h-4 w-4" aria-hidden="true" />}{content?.form?.submit}
                 </button>
             </form>

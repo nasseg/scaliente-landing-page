@@ -1,4 +1,4 @@
-import { Geist, Poppins } from "next/font/google";
+import { Geist } from "next/font/google";
 import Script from "next/script";
 import "../globals.css";
 import CookieConsent from "@/components/CookieConsent";
@@ -11,13 +11,6 @@ const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
   display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  display: "swap",
-  weight: ["500", "600", "700"],
 });
 
 export async function generateMetadata({ params }) {
@@ -41,10 +34,10 @@ export async function generateMetadata({ params }) {
       type: "website",
       images: [
         {
-          url: "/scalienteog.png",
+          url: `/film/partage-${lang}.jpg`,
           width: 1200,
           height: 630,
-          alt: "Scaliente - Profit Tracker E-commerce",
+          alt: dict.metadata.ogTitle,
         },
       ],
     },
@@ -52,7 +45,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: dict.metadata.twitterTitle,
       description: dict.metadata.twitterDescription,
-      images: ["/scalienteog.png"],
+      images: [`/film/partage-${lang}.jpg`],
     },
     robots: {
       index: true,
@@ -97,7 +90,7 @@ export default async function RootLayout({ children, params }) {
     name: "Scaliente",
     "@id": `${SITE_URL}/#organization`,
     url: SITE_URL,
-    logo: `${SITE_URL}/scalienteog.png`,
+    logo: `${SITE_URL}/mini-192.png`,
     description: "Scaliente is a profit tracking application for Shopify merchants. It reconciles orders, ad spend, product costs, shipping, fees and taxes in one dashboard.",
     foundingDate: "2024",
     contactPoint: {
@@ -127,7 +120,7 @@ export default async function RootLayout({ children, params }) {
   };
 
   return (
-    <html lang={lang} className={`${geist.variable} ${poppins.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={geist.variable} suppressHydrationWarning>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
@@ -156,7 +149,7 @@ export default async function RootLayout({ children, params }) {
           </Script>
         )}
         <main
-          className="relative min-h-screen w-full bg-[#09090b]"
+          className="relative min-h-screen w-full bg-navy-950"
         >
           {children}
         </main>

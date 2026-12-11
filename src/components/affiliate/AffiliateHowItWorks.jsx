@@ -1,7 +1,7 @@
 export default function AffiliateHowItWorks({ content }) {
     return (
         <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-28">
-            <h2 className="max-w-3xl text-balance font-brand text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">{content?.howItWorks?.title}</h2>
+            <h2 className="max-w-3xl text-balance text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{content?.howItWorks?.title}</h2>
             <ol className="mt-16 border-t border-white/[0.12]">
                 {(content?.howItWorks?.steps || []).map((step, index) => (
                     <li key={step.title} className="grid gap-5 border-b border-white/[0.1] py-8 md:grid-cols-[5rem_0.8fr_1.2fr] md:items-baseline md:gap-8">

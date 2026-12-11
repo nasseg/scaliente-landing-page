@@ -3,7 +3,7 @@ import ContentPageLayout from '@/components/layouts/ContentPageLayout';
 import FeaturePageContent from '@/components/features/FeaturePageContent';
 import PixelAttributionPage from '@/components/pixel/PixelAttributionPage';
 import CustomerServiceAIPage from '@/components/inbox/CustomerServiceAIPage';
-import { FEATURE_PAGE_VISUALS, FEATURE_SLUGS, slugToFeatureKey } from '@/lib/feature-page-visuals';
+import { FEATURE_SLUGS, featureClip, slugToFeatureKey } from '@/lib/feature-page-visuals';
 import { buildLocalizedAlternates } from '@/lib/localized-metadata';
 import { localizedUrl } from '@/lib/site';
 import { INBOX_PUBLIC } from '@/lib/public-release-flags';
@@ -32,13 +32,13 @@ export async function generateMetadata({ params }) {
             url: localizedUrl(lang, `/features/${slug}`),
             siteName: "Scaliente",
             type: "article",
-            images: [{ url: "/scalienteog.png", width: 1200, height: 630 }],
+            images: [{ url: `/film/partage-${lang}.jpg`, width: 1200, height: 630 }],
         },
         twitter: {
             card: "summary_large_image",
             title: page?.meta?.title,
             description: page?.meta?.description,
-            images: ["/scalienteog.png"],
+            images: [`/film/partage-${lang}.jpg`],
         },
     };
 }
@@ -104,7 +104,7 @@ export default async function FeaturePage({ params }) {
                     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(inboxApplicationSchema) }} />
                 )}
                 {slug === 'pixel-attribution'
-                    ? <PixelAttributionPage page={page} navbar={dict.navbar} footer={dict.footer} lang={lang} />
+                    ? <PixelAttributionPage page={page} dict={dict} clip={featureClip(slug, dict)} lang={lang} />
                     : <CustomerServiceAIPage page={page} navbar={dict.navbar} footer={dict.footer} lang={lang} />}
             </>
         );
@@ -118,15 +118,14 @@ export default async function FeaturePage({ params }) {
             />
             <ContentPageLayout
                 lang={lang}
-                navContent={dict.navbar}
-                footerContent={dict.footer}
-                common={dict.common}
+                dict={dict}
                 heroTitle={page.hero?.title || page.title}
                 heroSubtitle={page.hero?.subtitle || page.subtitle}
-                heroVisual={FEATURE_PAGE_VISUALS[slug]}
-                showCTA={false}
+                heroClip={featureClip(slug, dict)}
+                heroLocation={`feature_${slug}`}
+                cta={page.finalCta && { title: page.finalCta.title, subtitle: page.finalCta.subtitle }}
             >
-                <FeaturePageContent page={page} common={dict.common} lang={lang} slug={slug} />
+                <FeaturePageContent page={page} />
             </ContentPageLayout>
         </>
     );

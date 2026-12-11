@@ -36,3 +36,6 @@ export const GUIDE_SLUGS = Object.keys(GUIDE_PAGES);
 export function getGuideConfig(slug) {
     return GUIDE_PAGES[slug];
 }
+
+/** Last time the text of the guides changed; each guide shows the same date on its page. */
+export const GUIDES_UPDATED = '2026-07-23';

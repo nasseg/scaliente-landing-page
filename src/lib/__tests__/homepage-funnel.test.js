@@ -2,10 +2,12 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
+const { RATING, ratingLine } = require('../rating');
+
 const SRC_ROOT = path.join(__dirname, '..', '..');
 const PUBLIC_ROOT = path.join(SRC_ROOT, '..', 'public');
 const LANGS = ['fr', 'en', 'de'];
-const CLIPS = ['hero', 'profit', 'pubs', 'roas', 'produits', 'factures', 'ia'];
+const CLIPS = ['usage', 'usage-carre', 'profit', 'pubs', 'roas', 'produits', 'factures', 'ia'];
 
 function loadDictionary(lang) {
     return JSON.parse(fs.readFileSync(path.join(SRC_ROOT, 'dictionaries', `${lang}.json`), 'utf8'));
@@ -40,7 +42,7 @@ describe('homepage sales funnel', () => {
     });
 
     test('the film opens the page: the hero clip is the priority image and replaces the carousel', () => {
-        expect(heroSource).toMatch(/<ClipPlayer[\s\S]*?name="hero"[\s\S]*?priority/);
+        expect(heroSource).toMatch(/<ClipPlayer[\s\S]*?name="usage"[\s\S]*?phoneName="usage-carre"[\s\S]*?priority/);
         expect(heroSource).toContain('<FilmButton');
         expect(fs.existsSync(path.join(SRC_ROOT, 'components', 'HeroProductCarousel.jsx'))).toBe(false);
     });
@@ -67,6 +69,14 @@ describe('homepage sales funnel', () => {
         ['mp4', 'jpg'].forEach((extension) => {
             expect(fs.existsSync(path.join(PUBLIC_ROOT, 'film', `scaliente-${lang}.${extension}`))).toBe(true);
         });
+    });
+
+    test.each(LANGS)('the rating is stated once, with its figures from one place and how it was collected, in %s', (lang) => {
+        const dict = loadDictionary(lang);
+        expect(dict.testimonials.rating).toMatch(/\{value\}\/\{best\}.*\{count\}/);
+        expect(ratingLine(dict.testimonials.rating, lang)).toContain(`${RATING.value.toLocaleString(lang)}/${RATING.best}`);
+        expect(JSON.stringify(dict.testimonials)).not.toMatch(/4[.,]9/);
+        expect(pageSource).toContain('ratingValue: String(RATING.value)');
     });
 
     test('the stale dashboard screenshots are gone from the home page', () => {
@@ -133,8 +143,8 @@ describe('verified review content is immutable during the redesign', () => {
 
     test('preserves the indexed aggregate rating and maps the exact sourced review payload', () => {
         expect(pageSource).toContain('aggregateRating:');
-        expect(pageSource).toContain('ratingValue: "4.9"');
-        expect(pageSource).toContain('ratingCount: "150"');
+        expect(RATING).toEqual({ value: 4.9, count: 150, best: 5 });
+        expect(pageSource).toContain('ratingCount: String(RATING.count)');
         expect(pageSource).toContain('review: (dict.testimonials?.reviews || []).map');
         expect(pageSource).toContain('reviewBody: review.text');
         expect(pageSource).toContain('name: review.author');

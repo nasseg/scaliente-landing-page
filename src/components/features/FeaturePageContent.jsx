@@ -5,7 +5,6 @@ import {
     Package, Percent, PieChart, RefreshCw, Shield, Sparkles, Target,
     TrendingUp, Users, Zap,
 } from 'lucide-react';
-import CTAButton from '@/components/ui/CTAButton';
 
 const ICON_MAP = {
     Activity, AlertTriangle, BarChart3, CalendarRange, CircleDollarSign, Clock,
@@ -17,10 +16,10 @@ const ICON_MAP = {
 function SectionHeading({ eyebrow, title, description, dark = false }) {
     return (
         <div className="grid gap-7 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-            <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${dark ? 'text-orange-400' : 'text-orange-600'}`}>{eyebrow}</p>
+            <p className={`text-sm font-semibold ${dark ? 'text-orange-400' : 'text-orange-600'}`}>{eyebrow}</p>
             <div>
-                <h2 className="max-w-4xl text-balance font-brand text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">{title}</h2>
-                {description && <p className={`mt-7 max-w-2xl text-pretty text-lg leading-8 ${dark ? 'text-zinc-400' : 'text-zinc-600'}`}>{description}</p>}
+                <h2 className="max-w-4xl text-balance text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{title}</h2>
+                {description && <p className={`mt-7 max-w-2xl text-pretty text-lg leading-8 ${dark ? 'text-mist' : 'text-zinc-600'}`}>{description}</p>}
             </div>
         </div>
     );
@@ -29,7 +28,7 @@ function SectionHeading({ eyebrow, title, description, dark = false }) {
 function ProblemSection({ problem }) {
     if (!problem) return null;
     return (
-        <section data-header-theme="light" className="rounded-[24px] bg-[#fafafa] px-5 py-20 text-zinc-950 sm:rounded-[36px] sm:px-8 sm:py-28">
+        <section data-header-theme="light" className="rounded-[24px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[36px] sm:px-8 sm:py-28">
             <div className="mx-auto max-w-[1240px]">
                 <SectionHeading eyebrow={problem.badge} title={problem.title} description={problem.subtitle} />
                 <div className="mt-16 border-y border-zinc-200">
@@ -49,7 +48,7 @@ function ProblemSection({ problem }) {
 function SolutionSection({ solution }) {
     if (!solution) return null;
     return (
-        <section data-header-theme="dark" className="bg-[#09090b] px-5 py-20 text-white sm:px-8 sm:py-28">
+        <section data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
             <div className="mx-auto max-w-[1240px]">
                 <SectionHeading
                     eyebrow={solution.badge}
@@ -57,7 +56,7 @@ function SolutionSection({ solution }) {
                     description={solution.description}
                     dark
                 />
-                <ArrowDownRight className="ml-auto mt-14 h-10 w-10 text-zinc-700" strokeWidth={1.2} aria-hidden="true" />
+                <ArrowDownRight className="ml-auto mt-14 h-10 w-10 text-mist" strokeWidth={1.2} aria-hidden="true" />
             </div>
         </section>
     );
@@ -66,7 +65,7 @@ function SolutionSection({ solution }) {
 function FeatureLedger({ features }) {
     if (!features.length) return null;
     return (
-        <section data-header-theme="light" className="rounded-[24px] bg-[#fafafa] px-5 py-20 text-zinc-950 sm:rounded-[36px] sm:px-8 sm:py-28">
+        <section data-header-theme="light" className="rounded-[24px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[36px] sm:px-8 sm:py-28">
             <div className="mx-auto max-w-[1240px]">
                 <div className="grid border-t border-zinc-200 lg:grid-cols-2">
                     {features.map((feature, index) => {
@@ -78,7 +77,7 @@ function FeatureLedger({ features }) {
                                     <span className="font-mono text-xs text-zinc-400">0{index + 1}</span>
                                 </div>
                                 <div className="mt-20 max-w-xl">
-                                    <h3 className="font-brand text-3xl font-semibold tracking-[-0.04em]">{feature.title}</h3>
+                                    <h3 className="text-3xl font-semibold tracking-[-0.03em]">{feature.title}</h3>
                                     <p className="mt-4 text-sm leading-6 text-zinc-600">{feature.description}</p>
                                 </div>
                             </article>
@@ -94,10 +93,10 @@ function StepsSection({ content }) {
     const steps = Array.isArray(content?.steps) ? content.steps : [];
     if (!steps.length) return null;
     return (
-        <section data-header-theme="dark" className="bg-[#09090b] px-5 py-20 text-white sm:px-8 sm:py-28">
+        <section data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
             <div className="mx-auto max-w-[1240px]">
                 <div className="flex items-end justify-between gap-8">
-                    <h2 className="max-w-3xl text-balance font-brand text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">
+                    <h2 className="max-w-3xl text-balance text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
                         {content.title} <span className="text-orange-500">{content.titleHighlight}</span>
                     </h2>
                     <ArrowRight className="hidden h-10 w-10 text-zinc-700 lg:block" strokeWidth={1.2} aria-hidden="true" />
@@ -116,15 +115,15 @@ function StepsSection({ content }) {
     );
 }
 
-export default function FeaturePageContent({ page, common }) {
+export default function FeaturePageContent({ page }) {
     const features = Array.isArray(page.features) ? page.features : [];
     return (
-        <div className="space-y-3 bg-[#09090b] pb-3">
+        <div className="space-y-3 bg-navy-950 pb-3">
             {page.availability && (
-                <section data-header-theme="light" className="rounded-[24px] bg-[#fafafa] px-5 py-7 text-zinc-950 sm:rounded-[36px] sm:px-8 lg:px-12">
+                <section data-header-theme="light" className="rounded-[24px] bg-paper px-5 py-7 text-zinc-950 sm:rounded-[36px] sm:px-8 lg:px-12">
                     <div className="mx-auto grid max-w-[1240px] gap-5 md:grid-cols-[auto_0.8fr_1.2fr] md:items-center md:gap-8">
                         <span className="w-fit rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700">{page.availability.label}</span>
-                        <h2 className="font-brand text-xl font-semibold tracking-[-0.025em]">{page.availability.title}</h2>
+                        <h2 className="text-xl font-semibold tracking-[-0.025em]">{page.availability.title}</h2>
                         <p className="text-sm leading-6 text-zinc-600">{page.availability.description}</p>
                     </div>
                 </section>
@@ -133,20 +132,6 @@ export default function FeaturePageContent({ page, common }) {
             <SolutionSection solution={page.solution} />
             <FeatureLedger features={features} />
             <StepsSection content={page.howItWorks} />
-            {page.finalCta && (
-                <section data-header-theme="light" className="rounded-[24px] bg-[#fafafa] px-5 py-20 text-zinc-950 sm:rounded-[36px] sm:px-8 sm:py-28">
-                    <div className="mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-                        <div>
-                            <p className="max-w-4xl text-balance font-brand text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">{page.finalCta.title}</p>
-                            {page.finalCta.subtitle && <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">{page.finalCta.subtitle}</p>}
-                        </div>
-                        <div className="lg:justify-self-end">
-                            <CTAButton href={page.finalCta.href} size="lg">{page.finalCta.button || common?.getStarted || 'Start'}</CTAButton>
-                            <p className="mt-4 max-w-sm text-sm leading-6 text-zinc-500">{page.finalCta.note || common?.noCard}</p>
-                        </div>
-                    </div>
-                </section>
-            )}
         </div>
     );
 }

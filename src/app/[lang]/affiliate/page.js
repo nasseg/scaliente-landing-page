@@ -28,13 +28,13 @@ export async function generateMetadata({ params }) {
             url: localizedUrl(lang, '/affiliate'),
             siteName: "Scaliente",
             type: "website",
-            images: [{ url: "/scalienteog.png", width: 1200, height: 630 }],
+            images: [{ url: `/film/partage-${lang}.jpg`, width: 1200, height: 630 }],
         },
         twitter: {
             card: "summary_large_image",
             title: affiliate?.metadata?.title,
             description: affiliate?.metadata?.description,
-            images: ["/scalienteog.png"],
+            images: [`/film/partage-${lang}.jpg`],
         },
     };
 }
@@ -60,7 +60,7 @@ export default async function AffiliatePage({ params }) {
             />
             <Navbar content={dict.navbar} common={dict.common} lang={lang} isHomePage={false} />
 
-            <AffiliateHero content={content} />
+            <AffiliateHero content={content} lang={lang} />
 
             {/* Alternating sections: light / frosted dark */}
             <div className="alternating-sections">

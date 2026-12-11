@@ -6,7 +6,7 @@ function Metric({ icon: Icon, label, value, tone = 'text-zinc-950' }) {
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-zinc-500">
                 <Icon className="h-4 w-4 text-orange-600" strokeWidth={1.6} aria-hidden="true" />{label}
             </div>
-            <p className={`mt-3 font-brand text-3xl font-semibold tracking-[-0.04em] ${tone}`}>{value}</p>
+            <p className={`mt-3 text-3xl font-semibold tracking-[-0.03em] ${tone}`}>{value}</p>
         </div>
     );
 }
@@ -25,9 +25,9 @@ export default function RoasResults({ content, values, results, symbol, copied, 
 
     if (!hasResults) {
         return (
-            <div ref={resultsRef} className="sticky top-24 rounded-[20px] border border-zinc-800 bg-[#111114] p-6 text-white sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange-400">02</p>
-                <h2 className="mt-3 font-brand text-3xl font-semibold tracking-[-0.04em]">{content?.results?.title}</h2>
+            <div ref={resultsRef} className="sticky top-24 rounded-[20px] border border-zinc-800 bg-navy-900 p-6 text-white sm:p-8">
+                <p className="text-sm font-semibold text-orange-400">02</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">{content?.results?.title}</h2>
                 <div className="mt-16 border-y border-white/[0.1] py-8">
                     <p className="max-w-sm text-lg leading-8 text-zinc-400">{content?.results?.empty}</p>
                 </div>
@@ -48,11 +48,11 @@ export default function RoasResults({ content, values, results, symbol, copied, 
     ].filter(([label, value]) => label && value > 0);
 
     return (
-        <div ref={resultsRef} className="sticky top-24 rounded-[20px] border border-zinc-800 bg-[#111114] p-6 text-white shadow-[0_28px_80px_rgba(0,0,0,0.18)] sm:p-8">
+        <div ref={resultsRef} className="sticky top-24 rounded-[20px] border border-zinc-800 bg-navy-900 p-6 text-white shadow-[0_28px_80px_rgba(0,0,0,0.18)] sm:p-8">
             <div className="flex items-center justify-between border-b border-white/[0.1] pb-5">
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange-400">02</p>
-                    <h2 className="mt-2 font-brand text-2xl font-semibold tracking-[-0.035em]">{content?.results?.title}</h2>
+                    <p className="text-sm font-semibold text-orange-400">02</p>
+                    <h2 className="mt-2 text-2xl font-semibold tracking-[-0.035em]">{content?.results?.title}</h2>
                 </div>
                 <Calculator className="h-5 w-5 text-zinc-500" aria-hidden="true" />
             </div>
@@ -62,7 +62,7 @@ export default function RoasResults({ content, values, results, symbol, copied, 
                 {deductions.map(([label, value]) => <WaterfallRow key={label} label={label} value={`−${format(value)}`} tone="text-zinc-500" />)}
                 <div className="mt-3 flex items-end justify-between gap-5 border-t border-white/[0.12] pt-5">
                     <span className="text-sm font-semibold text-zinc-200">{content?.results?.profitPerOrder}</span>
-                    <strong className={`font-brand text-4xl tracking-[-0.045em] ${results.profitPerOrder >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{format(results.profitPerOrder)}</strong>
+                    <strong className={`text-4xl tracking-[-0.03em] ${results.profitPerOrder >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>{format(results.profitPerOrder)}</strong>
                 </div>
             </div>
 

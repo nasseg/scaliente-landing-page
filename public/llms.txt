@@ -1,37 +1,64 @@
 # Scaliente
 
-## What is Scaliente?
-Scaliente is a profit-tracking application for Shopify stores. It reconciles orders, product costs, shipping, payment fees, taxes and advertising spend to calculate net profit. Shopify orders arrive through webhooks. Advertising spend is synchronized once or twice daily depending on the source and can also be refreshed manually.
+> Scaliente is a Shopify app that calculates a store's net profit. It takes product costs, shipping, payment fees, taxes and ad spend on Meta, Google, TikTok, Pinterest and Snapchat out of sales, then shows the profit of each day and the margin of each product, and tells merchants which campaigns to cut or scale.
 
-## Key Features
-- Net profit and margin dashboard recalculated as Shopify orders arrive
-- Advertising spend tracking across exactly five platforms: Meta, Google, TikTok, Pinterest and Snapchat
-- Product-level analytics with profit per SKU
-- Multi-store management from one account
-- Multi-currency support with daily ECB exchange rates
-- CSV report exports
-- Shopify Web Pixel attribution from the date the pixel is activated
-- Data hosted in Europe
-- AI customer-service inbox that combines connected email with Shopify order, delivery, dispute and customer-history context while keeping replies under human control
+Last updated: 2026-12-11. Languages: French, English, German. The closed-beta AI Inbox is not part of any plan.
+
+## Who it is for
+Shopify merchants who pay for ads and want to know what is left once every cost is deducted: brands, dropshippers, and stores selling in several currencies.
+
+## What it does
+- Net profit: revenue minus product costs, shipping, payment fees, taxes, ad spend and declared expenses. Every line stays visible and can be checked.
+- Ads: spend from exactly five platforms (Meta, Google, TikTok, Pinterest, Snapchat) matched with Shopify orders, with a verdict per campaign: cut, watch or scale.
+- Products: margin per product, days of stock left and expected stock-out date (stock tracking in paid plans).
+- Supplier invoices: the merchant uploads an invoice, Scaliente reads it, the merchant confirms, stock is updated (paid plans).
+- Monthly statement: from revenue to net profit, line by line.
+- Pixel: Shopify Web Pixel attribution from the day it is activated. Below 60% coverage, Scaliente falls back on Shopify's last click.
+- AI connection: Claude or ChatGPT can read the merchant's Scaliente figures. Read-only, included in every paid plan.
+- Currencies: converted at European Central Bank daily rates.
+
+## Data freshness
+- Orders arrive through Shopify webhooks.
+- Ad spend is synchronised once or twice a day and can be refreshed manually.
+- Data is hosted in Europe.
 
 ## Pricing
-- Discovery: €0/month, up to 50 orders and one advertising platform
-- Lite: €39/month, up to 100 orders and two advertising platforms
-- Starter: €89/month, up to 300 orders
-- Growth: €149/month, up to 1,500 orders
-- Scale: €249/month, unlimited orders
-- Paid plans include a seven-day trial. Annual billing is discounted by 20%.
+| Plan | Price per month | Orders per month | Stores | Ad platforms |
+|---|---|---|---|---|
+| Discovery | €0, no credit card | 50 | 1 | 1 |
+| Lite | €39 | 100 | 1 | 2 |
+| Starter | €89 | 300 | 1 | 5 |
+| Growth | €149 | 1,500 | 3 | 5 |
+| Scale | €249 | Unlimited | 5 | 5 |
+
+Every paid plan has a 7-day trial. Paying yearly takes 20% off. There are no per-order fees.
+
+## Pages
+- [Home](https://www.scaliente.com/en): product, pricing and frequent questions
+- [Net profit dashboard](https://www.scaliente.com/en/features/profit-dashboard)
+- [Ad tracking](https://www.scaliente.com/en/features/ad-tracking)
+- [Product margins](https://www.scaliente.com/en/features/product-analytics)
+- [Pixel and attribution](https://www.scaliente.com/en/features/pixel-attribution)
+- [Reports](https://www.scaliente.com/en/features/reports)
+- [Several stores](https://www.scaliente.com/en/features/multi-shop)
+- [Several currencies](https://www.scaliente.com/en/features/multi-currency)
+- [Break-even ROAS calculator](https://www.scaliente.com/en/tools/roas-calculator): free, no account
+
+## Guides
+- [What is a Shopify profit tracker?](https://www.scaliente.com/en/guides/shopify-profit-tracker)
+- [How Scaliente calculates Shopify profit](https://www.scaliente.com/en/guides/shopify-profit-methodology)
+- [Shopify revenue or net profit?](https://www.scaliente.com/en/guides/shopify-revenue-vs-net-profit)
+- [ROAS vs POAS](https://www.scaliente.com/en/guides/roas-vs-poas)
+- [Calculate your break-even ROAS](https://www.scaliente.com/en/guides/breakeven-roas)
+- [Which costs to deduct from Shopify revenue](https://www.scaliente.com/en/guides/shopify-costs)
+
+## Comparisons
+- [Scaliente and TrueProfit](https://www.scaliente.com/en/compare/scaliente-vs-trueprofit)
+- [Scaliente and Lifetimely](https://www.scaliente.com/en/compare/scaliente-vs-lifetimely)
+- [Scaliente and Triple Whale](https://www.scaliente.com/en/compare/scaliente-vs-triple-whale)
 
 ## Company
-- Founded: 2024
-- Headquarters: 1309 Coffeen Avenue STE 1200, Sheridan, Wyoming 82801, US
+- SCALIENTE LLC, 1309 Coffeen Avenue STE 1200, Sheridan, Wyoming 82801, United States. Founded in 2024.
 - Contact: contact@scaliente.com
-
-## Links
-- Website: https://www.scaliente.com
-- App: https://app.scaliente.com
 - Shopify App Store: https://apps.shopify.com/scaliente
-- ROAS Calculator: https://www.scaliente.com/fr/tools/roas-calculator
-- AI Customer Service: https://www.scaliente.com/fr/features/ai-customer-service
-- AI Customer Service (English): https://www.scaliente.com/en/features/ai-customer-service
-- KI-Kundenservice (Deutsch): https://www.scaliente.com/de/features/ai-customer-service
+- Product film (70 seconds): https://youtu.be/_257D_7Rj2c

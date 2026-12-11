@@ -22,13 +22,13 @@ export async function generateMetadata({ params }) {
             url: localizedUrl(lang, '/tools/roas-calculator'),
             siteName: "Scaliente",
             type: "website",
-            images: [{ url: "/scalienteog.png", width: 1200, height: 630 }],
+            images: [{ url: `/film/partage-${lang}.jpg`, width: 1200, height: 630 }],
         },
         twitter: {
             card: "summary_large_image",
             title: calc?.meta?.title,
             description: calc?.meta?.description,
-            images: ["/scalienteog.png"],
+            images: [`/film/partage-${lang}.jpg`],
         },
     };
 }
@@ -77,20 +77,20 @@ export default async function RoasCalculatorPage({ params }) {
             <Navbar content={dict.navbar} lang={lang} isHomePage={false} />
 
             <PageHero
-                eyebrow="ROAS / Breakeven"
                 title={dict.calculator?.hero?.title}
                 subtitle={dict.calculator?.hero?.subtitle}
+                lang={lang}
             />
 
             {/* Calculator */}
-            <div data-header-theme="light" className="bg-[#fafafa] text-zinc-900">
+            <div data-header-theme="light" className="bg-paper text-zinc-900">
                 <RoasCalculator content={dict.calculator} common={dict.common} lang={lang} />
             </div>
 
             {/* SEO Content */}
-            <div data-header-theme="light" className="bg-[#fafafa] px-5 py-20 text-zinc-900 sm:px-8 sm:py-28">
+            <div data-header-theme="light" className="bg-paper px-5 py-20 text-zinc-900 sm:px-8 sm:py-28">
                 <div className="mx-auto grid max-w-[1180px] gap-10 border-t border-zinc-200 pt-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-                    <h2 className="text-balance font-brand text-4xl font-semibold leading-[1.02] tracking-[-0.045em]">{dict.calculator?.seo?.title}</h2>
+                    <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em]">{dict.calculator?.seo?.title}</h2>
                     <div className="space-y-5 text-lg leading-8 text-zinc-600">
                         <p>{dict.calculator?.seo?.p1}</p>
                         <p>{dict.calculator?.seo?.p2}</p>
@@ -100,10 +100,10 @@ export default async function RoasCalculatorPage({ params }) {
             </div>
 
             {/* CTA */}
-            <div data-header-theme="dark" className="bg-[#09090b] px-5 py-20 text-white sm:px-8 sm:py-28">
+            <div data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
                 <div className="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
                     <div>
-                        <h2 className="max-w-3xl text-balance font-brand text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">{dict.calculator?.cta?.title}</h2>
+                        <h2 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl">{dict.calculator?.cta?.title}</h2>
                         <p className="mt-6 text-lg text-zinc-400">{dict.calculator?.cta?.subtitle}</p>
                     </div>
                     <div className="lg:justify-self-end">

@@ -142,11 +142,11 @@ const Navbar = ({ content, lang }) => {
     const dark = headerTheme === 'dark' || mobileMenuOpen;
     const tone = dark
         ? {
-            bar: 'border-white/[0.08] bg-[color-mix(in_srgb,var(--nav-dark,#09090b)_88%,transparent)] text-white',
+            bar: 'border-white/[0.08] bg-[color-mix(in_srgb,#0a1226_88%,transparent)] text-white',
             item: 'text-zinc-300 hover:text-white',
             itemOpen: 'text-white',
-            action: 'bg-white text-navy-950 hover:bg-zinc-200',
-            panel: 'border-white/10 bg-[var(--nav-dark,#111113)]',
+            action: 'bg-flame-solid text-white hover:bg-flame-deep',
+            panel: 'border-white/10 bg-navy-900',
             panelRule: 'border-white/[0.08]',
             panelHover: 'hover:bg-white/[0.06]',
             panelTitle: 'text-zinc-100',
@@ -156,7 +156,7 @@ const Navbar = ({ content, lang }) => {
             bar: 'border-zinc-200 bg-white/90 text-zinc-950',
             item: 'text-zinc-600 hover:text-zinc-950',
             itemOpen: 'text-zinc-950',
-            action: 'bg-navy-950 text-white hover:bg-navy-700',
+            action: 'bg-flame-solid text-white hover:bg-flame-deep',
             panel: 'border-zinc-200 bg-white',
             panelRule: 'border-zinc-200',
             panelHover: 'hover:bg-zinc-100',
@@ -294,14 +294,14 @@ const Navbar = ({ content, lang }) => {
                 id="mobile-menu"
                 aria-hidden={!mobileMenuOpen}
                 inert={mobileMenuOpen ? undefined : true}
-                className={`fixed inset-0 z-40 overflow-y-auto bg-[var(--nav-dark,#09090b)] px-5 pb-8 pt-20 text-white transition-[opacity,visibility] duration-200 lg:hidden ${mobileMenuOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
+                className={`fixed inset-0 z-40 overflow-y-auto bg-[#0a1226] px-5 pb-8 pt-20 text-white transition-[opacity,visibility] duration-200 lg:hidden ${mobileMenuOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}
                 role="dialog"
                 aria-modal="true"
                 aria-label={content?.mobileMenuLabel || 'Menu mobile'}
             >
                 <div className="mx-auto flex min-h-full max-w-2xl flex-col">
                     <div className="grid gap-2 sm:grid-cols-2">
-                        <a href={APP_STORE_URL} data-analytics="primary_cta_click" data-analytics-location="mobile_menu" className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-white font-semibold text-navy-950">{content?.freeTrial}</a>
+                        <a href={APP_STORE_URL} data-analytics="primary_cta_click" data-analytics-location="mobile_menu" className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-flame-solid font-semibold text-white">{content?.freeTrial}</a>
                         <a href={APP_LOGIN_URL} data-analytics="login_click" data-analytics-location="mobile_menu" className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-white/[0.16] font-medium text-zinc-100">{content?.login}</a>
                     </div>
 

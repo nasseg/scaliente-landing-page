@@ -1,5 +1,5 @@
-import { DEFAULT_LANGUAGE, LANGUAGES, SITE_URL } from '@/lib/site';
-import { GUIDE_SLUGS } from '@/lib/guide-pages';
+import { CONTENT_UPDATED, DEFAULT_LANGUAGE, LANGUAGES, LEGAL_UPDATED, SITE_URL } from '@/lib/site';
+import { GUIDE_SLUGS, GUIDES_UPDATED } from '@/lib/guide-pages';
 
 const pages = [
   { path: '', priority: 1.0, changeFrequency: 'weekly' },
@@ -17,12 +17,12 @@ const pages = [
   { path: '/features/pixel-attribution', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/features/ai-customer-service', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/guides', priority: 0.8, changeFrequency: 'weekly' },
-  ...GUIDE_SLUGS.map((slug) => ({ path: `/guides/${slug}`, priority: 0.8, changeFrequency: 'monthly' })),
-  { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' },
-  { path: '/terms-of-service', priority: 0.3, changeFrequency: 'yearly' },
-  { path: '/terms-of-sale', priority: 0.3, changeFrequency: 'yearly' },
-  { path: '/cookies', priority: 0.3, changeFrequency: 'yearly' },
-  { path: '/legal-mentions', priority: 0.3, changeFrequency: 'yearly' },
+  ...GUIDE_SLUGS.map((slug) => ({ path: `/guides/${slug}`, priority: 0.8, changeFrequency: 'monthly', updated: GUIDES_UPDATED })),
+  { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly', updated: LEGAL_UPDATED },
+  { path: '/terms-of-service', priority: 0.3, changeFrequency: 'yearly', updated: LEGAL_UPDATED },
+  { path: '/terms-of-sale', priority: 0.3, changeFrequency: 'yearly', updated: LEGAL_UPDATED },
+  { path: '/cookies', priority: 0.3, changeFrequency: 'yearly', updated: LEGAL_UPDATED },
+  { path: '/legal-mentions', priority: 0.3, changeFrequency: 'yearly', updated: LEGAL_UPDATED },
 ];
 
 export default function sitemap() {
@@ -40,7 +40,7 @@ export default function sitemap() {
 
       entries.push({
         url,
-        lastModified: new Date(),
+        lastModified: page.updated || CONTENT_UPDATED,
         changeFrequency: page.changeFrequency,
         priority: page.priority,
         alternates: {

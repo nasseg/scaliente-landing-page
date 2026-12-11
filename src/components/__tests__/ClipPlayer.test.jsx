@@ -96,6 +96,23 @@ describe('ClipPlayer', () => {
         expect(screen.getByAltText('Poster')).toHaveAttribute('height', '900');
     });
 
+    test('serves the square cut to phones, poster and video, and the wide one above', async () => {
+        const { container } = render(<ClipPlayer name="usage" phoneName="usage-carre" lang="fr" alt="Poster" labels={labels} />);
+        expect(container.firstChild).toHaveClass('aspect-square', 'sm:aspect-video');
+        expect(decodeURIComponent(container.querySelector('picture source').getAttribute('srcset'))).toContain('/film/usage-carre-fr.jpg');
+        expect(decodeURIComponent(screen.getByAltText('Poster').getAttribute('src'))).toContain('/film/usage-fr.jpg');
+
+        show(container);
+        await flush();
+        const sources = [...container.querySelectorAll('video source')].map((source) => [source.getAttribute('media'), source.getAttribute('src')]);
+        expect(sources).toEqual([
+            ['(max-width: 639px)', '/film/usage-carre-fr.webm'],
+            ['(max-width: 639px)', '/film/usage-carre-fr.mp4'],
+            [null, '/film/usage-fr.webm'],
+            [null, '/film/usage-fr.mp4'],
+        ]);
+    });
+
     test('the hero clip waits for the page to be idle before it requests the video', () => {
         jest.useFakeTimers();
         const { container } = render(<ClipPlayer name="hero" lang="fr" alt="Poster" labels={labels} priority />);

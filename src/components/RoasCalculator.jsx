@@ -77,7 +77,7 @@ export default function RoasCalculator({ content, lang }) {
     };
 
     return (
-        <section className="bg-[#fafafa] px-5 py-16 text-zinc-950 sm:px-8 sm:py-24">
+        <section className="bg-paper px-5 py-16 text-zinc-950 sm:px-8 sm:py-24">
             <div className="mx-auto grid max-w-[1180px] gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
                 <RoasForm content={content} state={state} update={update} applyCountry={applyCountry} applyPreset={applyPreset} symbol={symbol} />
                 <RoasResults content={content} values={values} results={results} symbol={symbol} copied={copied} onCopy={copyResults} resultsRef={resultsRef} />
@@ -87,9 +87,9 @@ export default function RoasCalculator({ content, lang }) {
                     <div className="mx-auto flex max-w-lg items-center justify-between gap-5">
                         <div>
                             <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-zinc-500">{content?.results?.profitPerOrder}</p>
-                            <p className={`font-brand text-xl font-semibold ${results.profitPerOrder >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>{results.profitPerOrder.toFixed(2)} {symbol}</p>
+                            <p className={`text-xl font-semibold ${results.profitPerOrder >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>{results.profitPerOrder.toFixed(2)} {symbol}</p>
                         </div>
-                        <button type="button" onClick={() => resultsRef.current?.scrollIntoView({ behavior: 'smooth' })} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-orange-500 px-4 text-sm font-semibold text-white">
+                        <button type="button" onClick={() => resultsRef.current?.scrollIntoView({ behavior: 'smooth' })} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-flame-solid px-4 text-sm font-semibold text-white">
                             <ArrowDown className="h-4 w-4" aria-hidden="true" />{content?.results?.seeDetails}
                         </button>
                     </div>

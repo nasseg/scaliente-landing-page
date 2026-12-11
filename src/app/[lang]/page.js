@@ -11,7 +11,9 @@ import FAQ from '@/components/FAQ';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import StickyMobileCTA from '@/components/StickyMobileCTA';
-import { SITE_URL, localizedUrl } from '@/lib/site';
+import { CONTENT_UPDATED, FILM_PUBLISHED, FILM_YOUTUBE_IDS, SITE_URL, localizedUrl } from '@/lib/site';
+import { FREE_PLAN, PAID_PLANS } from '@/lib/plans';
+import { RATING } from '@/lib/rating';
 import { resolvePublicLaunchContent } from '@/lib/public-launch-content';
 
 export default async function Home({ params }) {
@@ -35,25 +37,35 @@ export default async function Home({ params }) {
     inLanguage: lang,
     author: { "@id": `${SITE_URL}/#organization` },
     datePublished: "2024-01-01",
-    dateModified: new Date().toISOString().split('T')[0],
+    dateModified: CONTENT_UPDATED,
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.9",
-      ratingCount: "150",
-      bestRating: "5",
+      ratingValue: String(RATING.value),
+      ratingCount: String(RATING.count),
+      bestRating: String(RATING.best),
     },
     review: (dict.testimonials?.reviews || []).map((review) => ({
       "@type": "Review",
       reviewBody: review.text,
       author: { "@type": "Person", name: review.author },
     })),
-    offers: [
-      { "@type": "Offer", price: "0", priceCurrency: "EUR", name: "Discovery" },
-      { "@type": "Offer", price: "39", priceCurrency: "EUR", name: "Lite" },
-      { "@type": "Offer", price: "89", priceCurrency: "EUR", name: "Starter" },
-      { "@type": "Offer", price: "149", priceCurrency: "EUR", name: "Growth" },
-      { "@type": "Offer", price: "249", priceCurrency: "EUR", name: "Scale" },
-    ],
+    offers: [FREE_PLAN, ...PAID_PLANS].map(({ name, monthly }) => ({
+      "@type": "Offer", name, price: String(monthly), priceCurrency: "EUR", url: `${localizedUrl(lang)}#pricing`,
+    })),
+  };
+
+  const filmSchema = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: home.player.filmTitle,
+    description: dict.hero.description,
+    thumbnailUrl: `${SITE_URL}/film/scaliente-${lang}.jpg`,
+    uploadDate: FILM_PUBLISHED,
+    duration: "PT1M10S",
+    inLanguage: lang,
+    contentUrl: `${SITE_URL}/film/scaliente-${lang}.mp4`,
+    embedUrl: `https://www.youtube.com/embed/${FILM_YOUTUBE_IDS[lang]}`,
+    publisher: { "@id": `${SITE_URL}/#organization` },
   };
 
   const howToSchema = {
@@ -114,6 +126,10 @@ export default async function Home({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(filmSchema) }}
+      />
       <Navbar content={dict.navbar} common={dict.common} lang={lang} />
 
       {/* The product, on the film's navy ground */}
@@ -145,7 +161,7 @@ export default async function Home({ params }) {
 
       {/* Proof, price and objections, on paper */}
       <div data-header-theme="light" className="bg-paper text-ink">
-        <Testimonials content={dict.testimonials} founderStory={dict.founderStory} />
+        <Testimonials content={dict.testimonials} founderStory={dict.founderStory} lang={lang} />
         <Pricing content={dict.pricing} common={dict.common} lang={lang} />
         <FAQ content={faqContent} />
       </div>

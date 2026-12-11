@@ -15,14 +15,12 @@ export default function ComparisonPage({ dict, lang, slug }) {
             />
             <ContentPageLayout
                 lang={lang}
-                navContent={dict.navbar}
-                footerContent={dict.footer}
-                common={dict.common}
+                dict={dict}
                 heroEyebrow={`Scaliente / ${config.competitorName}`}
                 heroTitle={content?.hero?.title}
                 heroSubtitle={content?.hero?.subtitle}
                 heroDescription={content?.hero?.description}
-                ctaText={dict.common?.getStarted}
+                heroLocation={`compare_${slug}`}
             >
                 <ComparisonContent content={content} competitorName={config.competitorName} lang={lang} slug={slug} />
             </ContentPageLayout>

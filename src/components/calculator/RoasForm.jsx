@@ -48,8 +48,8 @@ export default function RoasForm({ content, state, update, applyCountry, applyPr
         <div className="rounded-[20px] border border-zinc-200 bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between border-b border-zinc-200 pb-5">
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-orange-600">01</p>
-                    <h2 className="mt-2 font-brand text-2xl font-semibold tracking-[-0.035em]">{content?.formTitle || content?.title}</h2>
+                    <p className="text-sm font-semibold text-orange-600">01</p>
+                    <h2 className="mt-2 text-2xl font-semibold tracking-[-0.035em]">{content?.formTitle || content?.title}</h2>
                 </div>
                 <Globe className="h-5 w-5 text-zinc-400" aria-hidden="true" />
             </div>

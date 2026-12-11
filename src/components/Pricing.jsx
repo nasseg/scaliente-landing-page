@@ -3,15 +3,7 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
 import InstallButton from './home/InstallButton';
-
-// Prices and included lines mirror customerPro/src/config/plans.js (annual = 20 % off).
-const FREE_PLAN = { key: 'discovery', included: ['orders', 'shop', 'history', 'adPlatform', 'collaborators'] };
-const PAID_PLANS = [
-    { key: 'lite', monthly: 39, annual: 374, included: ['orders', 'shop', 'history', 'adPlatforms', 'export', 'collaborators'] },
-    { key: 'starter', monthly: 89, annual: 854, included: ['orders', 'shop', 'history', 'adPlatforms', 'comparison', 'export', 'collaborators'] },
-    { key: 'growth', monthly: 149, annual: 1430, included: ['orders', 'shops', 'history', 'adPlatforms', 'multiShop', 'comparison', 'collaborators'] },
-    { key: 'scale', monthly: 249, annual: 2390, included: ['orders', 'shops', 'history', 'adPlatforms', 'priority', 'collaborators'] },
-];
+import { FREE_PLAN, PAID_PLANS } from '@/lib/plans';
 
 const euros = (amount, lang) => (lang === 'en' ? `€${amount}` : `${amount} €`);
 
@@ -23,7 +15,7 @@ function Included({ plan, copy, className = '' }) {
                 if (!feature) return null;
                 return (
                     <li key={featureKey} className="flex items-start gap-2.5 text-sm leading-6 text-ink-soft">
-                        <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-ink" strokeWidth={2.5} aria-hidden="true" />
+                        <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-flame-solid" strokeWidth={2.5} aria-hidden="true" />
                         {feature}
                     </li>
                 );
@@ -40,7 +32,7 @@ export default function Pricing({ content, common, lang }) {
 
     return (
         <section id="pricing" aria-labelledby="pricing-title" className="border-t border-line py-20 sm:py-28">
-            <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+            <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
                 <div className="flex flex-wrap items-end justify-between gap-6">
                     <div className="max-w-2xl">
                         <h2 id="pricing-title" className="text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
@@ -58,7 +50,7 @@ export default function Pricing({ content, common, lang }) {
                     </div>
                 </div>
 
-                <article data-plan={FREE_PLAN.key} className="mt-10 grid gap-6 rounded-2xl border border-line bg-white p-6 sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-10">
+                <article data-plan={FREE_PLAN.key} className="rise mt-10 grid gap-6 rounded-2xl border border-line bg-white p-6 sm:p-7 lg:grid-cols-12 lg:items-center lg:gap-10">
                     <div className="lg:col-span-4">
                         <h3 className="text-xl font-semibold tracking-[-0.02em]">{freeCopy.name}</h3>
                         <p className="mt-1 text-sm leading-6 text-ink-soft">{freeCopy.desc}</p>
@@ -73,7 +65,7 @@ export default function Pricing({ content, common, lang }) {
                     </div>
                 </article>
 
-                <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rise-each mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     {PAID_PLANS.map((plan) => {
                         const copy = content?.plans?.[plan.key] || {};
                         const price = isAnnual ? Math.round(plan.annual / 12) : plan.monthly;

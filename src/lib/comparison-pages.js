@@ -20,13 +20,13 @@ export function buildComparisonMetadata({ lang, slug, page, fallbackDescription 
             url,
             siteName: 'Scaliente',
             type: 'article',
-            images: [{ url: '/scalienteog.png', width: 1200, height: 630 }],
+            images: [{ url: `/film/partage-${lang}.jpg`, width: 1200, height: 630 }],
         },
         twitter: {
             card: 'summary_large_image',
             title: page?.meta?.title,
             description: page?.meta?.description,
-            images: ['/scalienteog.png'],
+            images: [`/film/partage-${lang}.jpg`],
         },
     };
 }

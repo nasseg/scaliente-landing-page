@@ -59,7 +59,7 @@
         "ctaStart": "Kostenlos installieren",
         "microText": "Kostenloser Discovery-Plan: 50 Bestellungen pro Monat, ohne Kreditkarte.",
         "demoNote": "Zahlen eines Demo-Shops.",
-        "clipAlt": "Scaliente-Demo: Shopify-Umsatz, die Kosten einzeln abgezogen, dann der Nettogewinn",
+        "clipAlt": "Scaliente im Einsatz: Werbeplattformen verbunden, der Gewinn steigt mit jeder Bestellung, eine Kampagne zum Stoppen, Produkte nach Marge sortiert, Bestand nachbestellt",
         "filmOpen": "Den ganzen Film ansehen (70 s, mit Ton)",
         "integrationsLabel": "Verbindet sich mit"
     },
@@ -240,20 +240,24 @@
                 "author": "Thomas B."
             }
         ],
-        "stats": {
-            "activeUsers": "Weltweit von E-Händlern genutzt",
-            "satisfaction": "4.9/5 Zufriedenheit",
-            "support": "Support in weniger als 2h"
-        }
+        "rating": "{value}/{best} aus {count} Bewertungen, von unserem Team bei Händlern eingeholt, die die App installiert haben."
     },
     "faq": {
         "badge": "Wichtige Fragen",
         "title": "Bevor Sie Ihre Daten verbinden",
         "subtitle": "Präzise Antworten zu Berechnung, Attribution und Einrichtung.",
         "questions": {
+            "definition": {
+                "q": "Was ist Scaliente?",
+                "a": "Scaliente ist eine Shopify-App, die den Nettogewinn eines Shops berechnet. Sie zieht vom Umsatz die Produktkosten, den Versand, die Zahlungsgebühren, die Steuern und die Werbung auf Meta, Google, TikTok, Pinterest und Snapchat ab. Danach zeigt sie den Gewinn jedes Tages, die Marge jedes Produkts und welche Kampagnen Sie stoppen oder ausbauen sollten."
+            },
             "profit": {
                 "q": "Wie berechnet Scaliente den Nettogewinn?",
-                "a": "Scaliente beginnt beim Umsatz und gleicht Werbeausgaben, Produktkosten, Versand, Zahlungsgebühren, Steuern und Ihre erfassten Ausgaben ab. Jeder Posten bleibt sichtbar, damit Sie die Berechnung prüfen können."
+                "a": "Scaliente geht vom Umsatz Ihrer Shopify-Bestellungen aus. Davon werden Produktkosten, Versand, Zahlungsgebühren, Steuern, Werbung und die von Ihnen erfassten Ausgaben abgezogen. Jeder Posten bleibt sichtbar, damit Sie die Berechnung prüfen können."
+            },
+            "audience": {
+                "q": "Für wen ist Scaliente gedacht?",
+                "a": "Für Shopify-Händler, die Werbung bezahlen und wissen wollen, was nach allen Kosten bleibt: Marken, Dropshipper, Shops mit mehreren Währungen. Ein Konto umfasst einen Shop mit Discovery, Lite oder Starter, drei mit Growth und fünf mit Scale."
             },
             "freshness": {
                 "q": "Wie oft werden Daten aktualisiert?",
@@ -268,12 +272,12 @@
                 "a": "Das Tracking nutzt Shopifys offizielle Web-Pixel-Erweiterung in der isolierten Shopify-Umgebung. Es injiziert keine Änderung in Ihr Theme."
             },
             "freePlan": {
-                "q": "Kann ich kostenlos starten?",
-                "a": "Ja. Discovery enthält bis zu 50 Bestellungen pro Monat, einen Shop und eine Werbeplattform – ohne Kreditkarte."
+                "q": "Was kostet Scaliente?",
+                "a": "Der Discovery-Plan ist kostenlos: 50 Bestellungen pro Monat, ein Shop und eine Werbeplattform, ohne Kreditkarte. Die bezahlten Pläne kosten 39 € pro Monat (Lite, 100 Bestellungen), 89 € (Starter, 300), 149 € (Growth, 1.500) und 249 € (Scale, unbegrenzt). Jeder Plan lässt sich 7 Tage testen, und bei jährlicher Zahlung sinkt der Preis um 20 %."
             },
             "adPlatforms": {
                 "q": "Welche Werbeplattformen werden unterstützt?",
-                "a": "Meta, Google Ads, TikTok Ads, Pinterest Ads und Snapchat Ads sind im Plattformregister von Scaliente verfügbar."
+                "a": "Fünf Plattformen: Meta, Google Ads, TikTok Ads, Pinterest Ads und Snapchat Ads. Discovery verbindet eine, Lite zwei, die Pläne Starter, Growth und Scale alle fünf."
             },
             "inbox": {
                 "q": "Ist der KI-Kundenservice in den Tarifen enthalten?",
@@ -301,8 +305,7 @@
         "title": "Ihren Umsatz kennen Sie. Sehen Sie jetzt, was bleibt.",
         "subtitle": "Verbinden Sie Shopify, konfigurieren Sie Kosten und prüfen Sie Ihren Gewinn in einer Oberfläche für klare Entscheidungen.",
         "button": "Kostenlos installieren",
-        "noCard": "Kostenloser Discovery-Plan: 50 Bestellungen pro Monat, ohne Kreditkarte.",
-        "socialProof": "Von 200+ E-Commerce-Händlern genutzt"
+        "noCard": "Kostenloser Discovery-Plan: 50 Bestellungen pro Monat, ohne Kreditkarte."
     },
     "exitPopup": {
         "title": "Warten Sie! Ein Geschenk bevor Sie gehen",
@@ -525,12 +528,12 @@
         "essentialOnly": "Nur wesentliche"
     },
     "metadata": {
-        "title": "Scaliente | Nettogewinn & Echter Gewinn Tracker für Shopify",
-        "description": "Führen Sie Shopify-Bestellungen, Werbeausgaben, Produktkosten, Versand, Gebühren und Steuern zusammen. Analysieren Sie Nettogewinn und Attribution in einer Oberfläche.",
-        "ogTitle": "Scaliente | Nettogewinn & Echter Gewinn Tracker",
-        "ogDescription": "Hören Sie auf zu raten. Scaliente zentralisiert Ihre Einnahmen und Ausgaben, um Ihren wahren Gewinn zu enthüllen.",
-        "twitterTitle": "Scaliente | Nettogewinn & Echter Gewinn Tracker",
-        "twitterDescription": "Bestellungen, Kosten und Werbeausgaben zusammengeführt für einen klaren Blick auf Nettogewinn und Attribution.",
+        "title": "Scaliente: Nettogewinn-Tracker für Shopify-Shops",
+        "description": "Scaliente zieht Produktkosten, Versand, Gebühren, Steuern und Werbung von Ihrem Shopify-Umsatz ab und zeigt Ihren Nettogewinn. Kostenloser Plan.",
+        "ogTitle": "Shopify zeigt Ihre Umsätze. Scaliente zeigt, was Ihnen bleibt.",
+        "ogDescription": "Die Shopify-App, die alle Kosten und Ihre Werbung abzieht und Ihren Nettogewinn anzeigt.",
+        "twitterTitle": "Shopify zeigt Ihre Umsätze. Scaliente zeigt, was Ihnen bleibt.",
+        "twitterDescription": "Die Shopify-App, die alle Kosten und Ihre Werbung abzieht und Ihren Nettogewinn anzeigt.",
         "keywords": [
             "E-Commerce Gewinn Tracker",
             "Shopify Gewinnrechner",
@@ -674,11 +677,11 @@
     "featurePages": {
         "profitDashboard": {
             "meta": {
-                "title": "Nettogewinn-Dashboard für Shopify | Scaliente",
+                "title": "Shopify-Nettogewinn im Dashboard | Scaliente",
                 "description": "Verfolgen Sie Ihren Shopify-Gewinn: Jede Bestellung berechnet den Nettogewinn neu, Werbeausgaben werden ein- bis zweimal täglich synchronisiert."
             },
             "hero": {
-                "title": "Ihr echter Gewinn, nicht der Shopify-Umsatz",
+                "title": "Ihr Nettogewinn, nicht Ihr Umsatz.",
                 "subtitle": "Sehen Sie genau, was nach allen Kosten übrig bleibt. Bestellungen in Echtzeit, Werbeausgaben täglich aktualisiert."
             },
             "problem": {
@@ -763,17 +766,17 @@
         },
         "adTracking": {
             "meta": {
-                "title": "Multi-Plattform Ads-Tracking für Shopify | Scaliente",
+                "title": "Shopify-Werbetracking für 5 Plattformen | Scaliente",
                 "description": "Zentralisieren Sie Meta, Google, TikTok, Pinterest und Snapchat. Sehen Sie echten ROAS und POAS in einem Dashboard."
             },
             "hero": {
-                "title": "5 Werbeplattformen. 1 Gewinn-Dashboard.",
-                "subtitle": "Verbinden Sie Meta, Google, TikTok, Pinterest und Snapchat. Sehen Sie Ihren echten ROAS und POAS."
+                "title": "Fünf Werbeplattformen, ein Gewinn.",
+                "subtitle": "Meta, Google, TikTok, Pinterest und Snapchat mit Ihren Shopify-Bestellungen abgeglichen: ROAS und Gewinn jeder Kampagne."
             },
             "problem": {
                 "badge": "Das Problem",
-                "title": "Werbeplattformen lügen über Ihren ROAS",
-                "subtitle": "Jede Plattform beansprucht den Verdienst. Keine zeigt das vollständige Bild.",
+                "title": "Jede Werbeplattform zählt Ihre Verkäufe anders",
+                "subtitle": "Dieselbe Bestellung kann von mehreren Plattformen beansprucht werden.",
                 "points": [
                     {
                         "title": "5 Dashboards, 5 verschiedene Geschichten",
@@ -852,12 +855,12 @@
         },
         "productAnalytics": {
             "meta": {
-                "title": "Produkt-Rentabilitäts-Analytics | Scaliente",
+                "title": "Shopify-Marge pro Produkt | Scaliente",
                 "description": "Analysieren Sie den Nettogewinn jedes Produkts. Identifizieren Sie Top-Performer und Verlustbringer in Ihrem Katalog."
             },
             "hero": {
-                "title": "Wissen Sie, welche Produkte Geld verdienen?",
-                "subtitle": "Identifizieren Sie Ihre Starprodukte und eliminieren Sie die Verlierer."
+                "title": "Die Marge jedes Produkts, nicht nur sein Umsatz.",
+                "subtitle": "Sehen Sie, welche Produkte Geld bringen, welche Geld kosten und für wie viele Tage der Bestand reicht."
             },
             "problem": {
                 "badge": "Das Problem",
@@ -941,12 +944,12 @@
         },
         "multiShop": {
             "meta": {
-                "title": "Multi-Shop-Verwaltung für Shopify | Scaliente",
-                "description": "Verwalten Sie bis zu 3 Shopify-Shops über ein einziges Scaliente-Konto. Konsolidierte Ansicht, sofortiger Wechsel."
+                "title": "Mehrere Shopify-Shops, ein Konto | Scaliente",
+                "description": "Bis zu 5 Shopify-Shops in einem Scaliente-Konto: konsolidierter Gewinn, getrennte Kosten, umgerechnete Währungen."
             },
             "hero": {
-                "title": "Mehrere Shops. Ein Dashboard.",
-                "subtitle": "Verwalten Sie alle Ihre Shopify-Shops über ein einziges Konto."
+                "title": "Mehrere Shops, ein Gewinn auf einen Blick.",
+                "subtitle": "Bis zu 5 Shopify-Shops in einem Konto: 3 mit Growth, 5 mit Scale."
             },
             "problem": {
                 "badge": "Das Problem",
@@ -971,7 +974,7 @@
                 "badge": "Die Lösung",
                 "title": "Alle Ihre Shops in",
                 "titleHighlight": "einem Konto",
-                "description": "Verbinden Sie bis zu 3 Shopify-Shops mit einem einzigen Scaliente-Konto. Sehen Sie den konsolidierten Gewinn aller Shops oder gehen Sie in jeden einzelnen Shop. Sofortiger Wechsel zwischen ihnen."
+                "description": "Verbinden Sie bis zu 5 Shopify-Shops mit einem Scaliente-Konto: 3 im Growth-Plan, 5 im Scale-Plan. Sehen Sie den konsolidierten Gewinn aller Shops oder die Details jedes einzelnen."
             },
             "features": [
                 {
@@ -1030,12 +1033,12 @@
         },
         "multiCurrency": {
             "meta": {
-                "title": "Multi-Währungs-Gewinnverfolgung | Scaliente",
+                "title": "Shopify-Gewinn in mehreren Währungen | Scaliente",
                 "description": "Automatische Währungsumrechnung mit täglichen EZB-Kursen. Verfolgen Sie Ihren Gewinn über mehrere Währungen präzise."
             },
             "hero": {
-                "title": "Multi-Währung, null Kopfschmerzen",
-                "subtitle": "Ausgaben in USD, Verkauf in EUR? Scaliente konvertiert alles automatisch."
+                "title": "Sie verkaufen in Euro und zahlen in Dollar. Der Gewinn stimmt.",
+                "subtitle": "Jede Bestellung und jede Ausgabe wird zum Kurs der Europäischen Zentralbank ihres Tages umgerechnet."
             },
             "problem": {
                 "badge": "Das Problem",
@@ -1119,12 +1122,12 @@
         },
         "reports": {
             "meta": {
-                "title": "Gewinnberichte für Shopify | Scaliente",
+                "title": "Monatliche Shopify-GuV | Scaliente",
                 "description": "Erstellen Sie detaillierte Gewinnberichte mit allen Kennzahlen. Export als CSV. Periodenvergleich."
             },
             "hero": {
-                "title": "Gewinnberichte, die wirklich helfen",
-                "subtitle": "Erstellen Sie detaillierte Berichte mit jeder benötigten Kennzahl. Jederzeit exportieren."
+                "title": "Ihre Gewinn- und Verlustrechnung, jeden Monat fertig.",
+                "subtitle": "Vom Umsatz zum Nettogewinn, Zeile für Zeile, für jeden Zeitraum."
             },
             "problem": {
                 "badge": "Das Problem",
@@ -1742,12 +1745,12 @@
         },
         "differentiators": {
             "freePlan": {
-                "title": "Großzügiger kostenloser Plan",
-                "desc": "Testen Sie ohne Zeitlimit mit 50 Bestellungen/Monat, ohne Kreditkarte. Unser kostenloser Plan ist dauerhaft — keine ablaufende Testversion."
+                "title": "Ein kostenloser Plan ohne Zeitlimit",
+                "desc": "50 Bestellungen pro Monat, ein Shop, ohne Kreditkarte. TrueProfit bietet eine 14-tägige Testphase, danach den ersten Plan für 35 $ pro Monat."
             },
             "noSurcharge": {
-                "title": "Kein Aufpreis pro Bestellung",
-                "desc": "Ein einziger, vorhersehbarer Preis. Keine Aufschläge pro Bestellung, die Ihre Rechnung mit wachsendem Volumen still in die Höhe treiben — Sie wissen immer genau, was Sie zahlen."
+                "title": "Keine Gebühren pro Bestellung",
+                "desc": "Der Preis Ihres Plans ist der Preis, den Sie zahlen. TrueProfit berechnet über dem Kontingent des Plans 0,07 $ bis 0,30 $ pro Bestellung."
             },
             "multiCurrency": {
                 "title": "Native Multi-Währung",
@@ -1756,6 +1759,7 @@
         },
         "tableToggle": "Detaillierten Vergleich anzeigen",
         "table": {
+            "note": "Preise am 11. Dezember 2026 auf den öffentlichen Seiten der Anbieter erfasst.",
             "feature": "Funktion",
             "freePlan": "Kostenloser Plan",
             "perOrderFee": "Keine Gebühr pro Bestellung",
@@ -1768,7 +1772,9 @@
             "europeanHosting": "Daten in Europa gehostet",
             "startingPrice": "Ab",
             "scalinetPrice": "0€/Monat",
-            "competitorPrice": "$49/Monat"
+            "competitorFreePlan": false,
+            "competitorPerOrderFee": false,
+            "competitorPrice": "35 $/Monat"
         },
         "whyScaliente": {
             "title": "Warum europäische E-Händler Scaliente wählen",
@@ -1779,7 +1785,7 @@
     "compareTripleWhale": {
         "meta": {
             "title": "Scaliente vs Triple Whale — Vergleich 2026 | Scaliente",
-            "description": "Detaillierter Vergleich zwischen Scaliente und Triple Whale. Kostenloser Plan, transparente Preise, Daten in Europa gehostet vs US-Premium-Lösung."
+            "description": "Scaliente und Triple Whale im Vergleich: kostenloser Plan, veröffentlichte Preise, Werbeplattformen, Währungen und Datenhosting."
         },
         "hero": {
             "title": "Scaliente vs Triple Whale",
@@ -1787,12 +1793,12 @@
         },
         "differentiators": {
             "freePlan": {
-                "title": "Kostenloser Plan verfügbar",
-                "desc": "Scaliente bietet einen dauerhaft kostenlosen Plan mit 50 Bestellungen/Monat. Triple Whale startet bei $100+/Monat ohne kostenlose Option."
+                "title": "Ein kostenloser Plan, der den Nettogewinn zeigt",
+                "desc": "Der Discovery-Plan umfasst 50 Bestellungen pro Monat, einen Shop und eine Werbeplattform, ohne Kreditkarte. Triple Whale bietet ebenfalls einen kostenlosen Plan."
             },
             "noSurcharge": {
-                "title": "Transparente, vorhersehbare Preise",
-                "desc": "Scaliente startet kostenlos, dann 39€/Monat, mit Pauschalpreis und ohne Gebühren pro Bestellung: Ihre Rechnung steigt nicht mit Ihrem Volumen. Triple Whale veröffentlicht seine Preise nicht auf der Website."
+                "title": "Veröffentlichte Preise",
+                "desc": "Die bezahlten Pläne von Scaliente kosten 39 € bis 249 € pro Monat, pauschal und ohne Gebühren pro Bestellung."
             },
             "multiCurrency": {
                 "title": "Native Multi-Währung (EZB)",
@@ -1813,21 +1819,12 @@
             "europeanHosting": "Daten in Europa gehostet",
             "startingPrice": "Ab",
             "scalinetPrice": "0€/Monat",
-            "competitorFreePlan": false,
-            "competitorPerOrderFee": false,
-            "competitorMultiCurrency": false,
-            "competitorMultiShop": true,
-            "competitorAdPlatforms": true,
-            "competitorRealtime": true,
-            "competitorMobileApp": true,
-            "competitorGdpr": false,
-            "competitorEuropeanHosting": false,
-            "competitorPrice": "Nicht veröffentlicht"
+            "competitorFreePlan": true
         },
         "whyScaliente": {
             "title": "Warum Scaliente statt Triple Whale wählen",
-            "p1": "Triple Whale ist ein etabliertes Tool auf dem US-Markt. Seine Preise werden nicht öffentlich veröffentlicht — man muss den Vertrieb kontaktieren. Scaliente zeigt seine Preise offen, startet bei 0€/Monat und rechnet pauschal ab, ohne Gebühren pro Bestellung.",
-            "p2": "Scaliente bietet den gleichen Kernwert — Echtzeit-Profit-Dashboard, 5 Werbeplattformen, Multi-Shop — mit vorhersehbarer Preisgestaltung ab 0€/Monat. Daten in Europa gehostet, native DSGVO-Konformität und automatische Multi-Währungsumrechnung mit EZB-Kursen."
+            "p1": "Triple Whale ist ein etabliertes Tool auf dem US-Markt mit Schwerpunkt auf Werbe-Attribution. Scaliente geht vom Nettogewinn aus: Produktkosten, Versand, Gebühren, Steuern und Werbung werden Zeile für Zeile abgezogen, und Sie können jede Berechnung prüfen.",
+            "p2": "Scaliente vereint fünf Werbeplattformen und mehrere Shops, rechnet Währungen zu Kursen der Europäischen Zentralbank um und hostet Ihre Daten in Europa. Die Preise sind öffentlich und beginnen bei 0 € pro Monat."
         }
     },
     "compareLifetimely": {
@@ -1842,7 +1839,7 @@
         "differentiators": {
             "freePlan": {
                 "title": "Dauerhaft kostenloser Plan",
-                "desc": "Testen Sie Scaliente ohne Zeitlimit mit 50 Bestellungen/Monat. Lifetimely bietet nur eine 14-tägige kostenlose Testversion."
+                "desc": "50 Bestellungen pro Monat, ein Shop, ohne Kreditkarte und ohne Zeitlimit. Lifetimely bietet ebenfalls einen kostenlosen Plan mit 50 Bestellungen pro Monat."
             },
             "noSurcharge": {
                 "title": "5 Werbeplattformen integriert",
@@ -1855,6 +1852,7 @@
         },
         "tableToggle": "Detaillierten Vergleich anzeigen",
         "table": {
+            "note": "Preise am 11. Dezember 2026 auf den öffentlichen Seiten der Anbieter erfasst.",
             "feature": "Funktion",
             "freePlan": "Kostenloser Plan",
             "perOrderFee": "Keine Gebühr pro Bestellung",
@@ -1867,20 +1865,13 @@
             "europeanHosting": "Daten in Europa gehostet",
             "startingPrice": "Ab",
             "scalinetPrice": "0€/Monat",
-            "competitorFreePlan": false,
+            "competitorFreePlan": true,
             "competitorPerOrderFee": true,
-            "competitorMultiCurrency": false,
-            "competitorMultiShop": false,
-            "competitorAdPlatforms": false,
-            "competitorRealtime": true,
-            "competitorMobileApp": false,
-            "competitorGdpr": true,
-            "competitorEuropeanHosting": false,
-            "competitorPrice": "$34/Monat"
+            "competitorPrice": "Kostenloser Plan, dann 49 $/Monat"
         },
         "whyScaliente": {
             "title": "Warum Scaliente statt Lifetimely wählen",
-            "p1": "Lifetimely glänzt bei der Customer-Lifetime-Value (LTV) Analyse und Kohorten. Wenn das Ihr Hauptbedürfnis ist, ist es eine ausgezeichnete Wahl. Aber für eine vollständige Gewinnverfolgung mit Multi-Plattform-Ads bietet Scaliente mehr.",
+            "p1": "Lifetimely ist auf Customer Lifetime Value und Kohorten spezialisiert. Wenn das Ihr wichtigster Bedarf ist, ist es eine gute Wahl. Scaliente geht vom Nettogewinn aus und sagt Ihnen für jede Kampagne, ob Sie sie stoppen oder ausbauen sollten.",
             "p2": "Scaliente integriert nativ 5 Werbeplattformen, unterstützt Multi-Währung mit EZB-Kursen und bietet einen dauerhaft kostenlosen Plan. Alles mit Ihren Daten in Europa und nativer DSGVO-Konformität."
         }
     },

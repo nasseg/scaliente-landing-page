@@ -24,12 +24,12 @@ describe('pixel attribution landing page', () => {
         expect(sitemap).toContain("'/features/pixel-attribution'");
     });
 
-    test('the page is a server component and only shows real anonymised product captures', () => {
+    test('the page is a server component and opens on the demo shop clip, never on a merchant capture', () => {
         const source = read('components/pixel/PixelAttributionPage.jsx');
 
         expect(source).not.toMatch(/^['"]use client['"]/);
-        expect(source).toContain('/desktop_dashboard_ads_overview_anonymized.png');
-        expect(source).toContain('/desktop_dashboard_overview_anonymized.png');
+        expect(source).toContain('<ClipPlayer name={clip.name}');
+        expect(source).not.toMatch(/\.png/);
         expect(source).not.toMatch(/mock|placeholder|fabricated/i);
     });
 

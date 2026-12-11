@@ -40,7 +40,7 @@ function DecisionLedger({ content }) {
                     <span className="flex h-10 w-10 items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-orange-600">
                         <Icon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                     </span>
-                    <h2 className="font-brand text-2xl font-semibold tracking-[-0.035em]">{title}</h2>
+                    <h2 className="text-2xl font-semibold tracking-[-0.035em]">{title}</h2>
                     <p className="max-w-xl text-sm leading-6 text-zinc-600">{desc}</p>
                     <span className="sr-only">{index + 1}</span>
                 </article>
@@ -56,13 +56,16 @@ function ComparisonTable({ content, competitorName }) {
         competitor: content?.table?.[competitor],
     })).filter(({ feature, competitor }) => feature && competitor !== undefined);
 
-    if (content?.table?.startingPrice) {
+    if (content?.table?.startingPrice && content.table.competitorPrice) {
         rows.push({
             feature: content.table.startingPrice,
             scaliente: content.table.scalinetPrice,
             competitor: content.table.competitorPrice,
         });
     }
+
+    // One line is not a comparison: without facts read at the source, the table stays out.
+    if (rows.length < 2) return null;
 
     return (
         <details className="group mt-16 border-y border-zinc-200" open>
@@ -89,6 +92,7 @@ function ComparisonTable({ content, competitorName }) {
                         ))}
                     </tbody>
                 </table>
+                <p className="mt-5 px-4 text-sm leading-6 text-zinc-600">{content?.table?.note}</p>
             </div>
         </details>
     );
@@ -102,19 +106,19 @@ export default function ComparisonContent({ content, competitorName, lang, slug 
     ].filter(([candidate]) => candidate !== slug);
 
     return (
-        <div className="space-y-3 bg-[#09090b] pb-3">
-            <section data-header-theme="light" className="rounded-[24px] bg-[#fafafa] px-5 py-20 text-zinc-950 sm:rounded-[36px] sm:px-8 sm:py-28">
+        <div className="space-y-3 bg-navy-950 pb-3">
+            <section data-header-theme="light" className="rounded-[24px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[36px] sm:px-8 sm:py-28">
                 <div className="mx-auto max-w-[1120px]">
-                    <p className="mb-8 text-xs font-semibold uppercase tracking-[0.18em] text-orange-600">Scaliente / {competitorName}</p>
+                    <p className="mb-8 text-sm font-semibold text-orange-600">Scaliente / {competitorName}</p>
                     <DecisionLedger content={content} />
                     <ComparisonTable content={content} competitorName={competitorName} />
                 </div>
             </section>
 
             {(content?.whyScaliente?.title || content?.whyScaliente?.p1) && (
-                <section data-header-theme="dark" className="bg-[#09090b] px-5 py-20 text-white sm:px-8 sm:py-28">
+                <section data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
                     <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-                        <h2 className="text-balance font-brand text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">{content.whyScaliente.title}</h2>
+                        <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl">{content.whyScaliente.title}</h2>
                         <div className="space-y-5 text-lg leading-8 text-zinc-400">
                             {content.whyScaliente.p1 && <p>{content.whyScaliente.p1}</p>}
                             {content.whyScaliente.p2 && <p>{content.whyScaliente.p2}</p>}
@@ -123,9 +127,9 @@ export default function ComparisonContent({ content, competitorName, lang, slug 
                 </section>
             )}
 
-            <section data-header-theme="light" className="rounded-[24px] bg-[#fafafa] px-5 py-16 text-zinc-950 sm:rounded-[36px] sm:px-8">
+            <section data-header-theme="light" className="rounded-[24px] bg-paper px-5 py-16 text-zinc-950 sm:rounded-[36px] sm:px-8">
                 <div className="mx-auto flex max-w-[1120px] flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
-                    <h2 className="font-brand text-2xl font-semibold tracking-[-0.035em]">{content?.seeAlso}</h2>
+                    <h2 className="text-2xl font-semibold tracking-[-0.035em]">{content?.seeAlso}</h2>
                     <div className="flex flex-wrap gap-x-6 gap-y-3">
                         {comparisons.map(([href, label]) => (
                             <Link key={href} href={`/${lang}/compare/${href}`} className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-700 transition-colors hover:text-orange-600">

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
 }
 
 function Heading({ children }) {
-    return <h2 className="font-brand text-3xl font-semibold tracking-[-0.04em] text-zinc-950">{children}</h2>;
+    return <h2 className="text-3xl font-semibold tracking-[-0.03em] text-zinc-950">{children}</h2>;
 }
 
 export default async function Page({ params }) {

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getDictionary } from '../../../i18n';
 import GuideArticle from '@/components/guides/GuideArticle';
-import { getGuideConfig, GUIDE_SLUGS } from '@/lib/guide-pages';
+import { getGuideConfig, GUIDE_SLUGS, GUIDES_UPDATED } from '@/lib/guide-pages';
 import { buildLocalizedAlternates } from '@/lib/localized-metadata';
 import { SITE_URL, localizedUrl } from '@/lib/site';
 
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
             type: 'article',
             publishedTime: '2026-07-23',
             modifiedTime: '2026-07-23',
-            images: [{ url: '/scalienteog.png', width: 1200, height: 630 }],
+            images: [{ url: `/film/partage-${lang}.jpg`, width: 1200, height: 630 }],
         },
     };
 }
@@ -48,8 +48,8 @@ export default async function GuidePage({ params }) {
         description: page.meta.description,
         mainEntityOfPage: url,
         inLanguage: lang,
-        datePublished: '2026-07-23',
-        dateModified: '2026-07-23',
+        datePublished: GUIDES_UPDATED,
+        dateModified: GUIDES_UPDATED,
         author: { '@id': `${SITE_URL}/#organization` },
         publisher: { '@id': `${SITE_URL}/#organization` },
         citation: page.sources.map((source) => source.url),

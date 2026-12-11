@@ -1,4 +1,10 @@
-import { resolvePublicLaunchContent } from '@/lib/public-launch-content';
+/** The flag is read when the module loads, so each case loads it afresh. */
+function loadResolver(flag) {
+    jest.resetModules();
+    if (flag === undefined) delete process.env.NEXT_PUBLIC_INBOX_PUBLIC;
+    else process.env.NEXT_PUBLIC_INBOX_PUBLIC = flag;
+    return require('@/lib/public-launch-content').resolvePublicLaunchContent;
+}
 
 describe('public launch content overlays', () => {
     test('deep-merges partial array entries instead of replacing the full nested array', () => {
@@ -19,7 +25,7 @@ describe('public launch content overlays', () => {
             },
         };
 
-        expect(resolvePublicLaunchContent(content)).toEqual({
+        expect(loadResolver('true')(content)).toEqual({
             faq: {
                 items: [
                     { question: 'Question 1', answer: 'Base answer 1' },
@@ -27,5 +33,11 @@ describe('public launch content overlays', () => {
                 ],
             },
         });
+    });
+
+    test('keeps the closed-beta copy unless the launch is switched on', () => {
+        const content = { beta: 'Closed beta', publicLaunch: { beta: null } };
+        expect(loadResolver(undefined)(content)).toEqual({ beta: 'Closed beta' });
+        expect(loadResolver('false')(content)).toEqual({ beta: 'Closed beta' });
     });
 });

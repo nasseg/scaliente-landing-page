@@ -59,7 +59,7 @@
         "ctaStart": "Install for free",
         "microText": "Free Discovery plan: 50 orders a month, no credit card.",
         "demoNote": "Figures from a demo shop.",
-        "clipAlt": "Scaliente demo: Shopify sales, costs taken out one by one, then the net profit",
+        "clipAlt": "Scaliente in use: ad platforms connected, profit rising with each order, a campaign to cut, products sorted by margin and stock reordered",
         "filmOpen": "Watch the full film (70 s, with sound)",
         "integrationsLabel": "Connects to"
     },
@@ -240,20 +240,24 @@
                 "author": "Jonas W."
             }
         ],
-        "stats": {
-            "activeUsers": "Trusted by store owners worldwide",
-            "satisfaction": "4.9/5 satisfaction",
-            "support": "Support in less than 2h"
-        }
+        "rating": "{value}/{best} from {count} reviews, collected by our team from merchants who installed the app."
     },
     "faq": {
         "badge": "Useful questions",
         "title": "Before connecting your data",
         "subtitle": "Precise answers about calculations, attribution and setup.",
         "questions": {
+            "definition": {
+                "q": "What is Scaliente?",
+                "a": "Scaliente is a Shopify app that calculates a store’s net profit. It takes product costs, shipping, payment fees, taxes and ad spend on Meta, Google, TikTok, Pinterest and Snapchat out of your sales. It then shows the profit of each day and the margin of each product, and tells you which campaigns to cut or scale."
+            },
             "profit": {
                 "q": "How does Scaliente calculate net profit?",
-                "a": "Scaliente starts with revenue and reconciles ad spend, product costs, shipping, payment fees, taxes and expenses you declare. Each line item remains visible so you can verify the calculation."
+                "a": "Scaliente starts from the revenue of your Shopify orders. It takes out product costs, shipping, payment fees, taxes, ad spend and the expenses you declare. Every line stays visible, so you can check the calculation."
+            },
+            "audience": {
+                "q": "Who is Scaliente for?",
+                "a": "Shopify merchants who pay for ads and want to know what is left once every cost is out: brands, dropshippers, stores selling in several currencies. One account tracks one store on Discovery, Lite or Starter, three on Growth and five on Scale."
             },
             "freshness": {
                 "q": "How often is data updated?",
@@ -268,12 +272,12 @@
                 "a": "Tracking uses Shopify's official Web Pixel extension, running in Shopify's isolated environment. It does not inject a modification into your theme."
             },
             "freePlan": {
-                "q": "Can I start for free?",
-                "a": "Yes. Discovery includes up to 50 orders per month, one store and one ad platform, with no credit card."
+                "q": "How much does Scaliente cost?",
+                "a": "The Discovery plan is free: 50 orders a month, one store and one ad platform, no credit card. Paid plans cost €39 a month (Lite, 100 orders), €89 (Starter, 300), €149 (Growth, 1,500) and €249 (Scale, unlimited). Each one has a 7-day trial, and paying yearly takes 20% off."
             },
             "adPlatforms": {
                 "q": "Which ad platforms are supported?",
-                "a": "Meta, Google Ads, TikTok Ads, Pinterest Ads and Snapchat Ads are available in Scaliente's platform registry."
+                "a": "Five platforms: Meta, Google Ads, TikTok Ads, Pinterest Ads and Snapchat Ads. Discovery connects one, Lite two, and the Starter, Growth and Scale plans all five."
             },
             "inbox": {
                 "q": "Is AI customer service included in the plans?",
@@ -301,8 +305,7 @@
         "title": "You know your revenue. Now see what remains.",
         "subtitle": "Connect Shopify, configure costs and review profit in an interface built for decisions.",
         "button": "Install for free",
-        "noCard": "Free Discovery plan: 50 orders a month, no credit card.",
-        "socialProof": "Trusted by 200+ e-commerce merchants"
+        "noCard": "Free Discovery plan: 50 orders a month, no credit card."
     },
     "exitPopup": {
         "title": "Wait! A gift before you go",
@@ -525,12 +528,12 @@
         "essentialOnly": "Essentials only"
     },
     "metadata": {
-        "title": "Scaliente | Net Profit & Real Profitability Tracker for Shopify",
-        "description": "Reconcile Shopify orders, ad spend, product costs, shipping, fees and taxes. Analyze net profit and attribution in one interface.",
-        "ogTitle": "Scaliente | Net Profit & Real Profitability Tracker",
-        "ogDescription": "Stop guessing your profitability. Scaliente centralizes your revenue and expenses to reveal your true profit.",
-        "twitterTitle": "Scaliente | Net Profit & Real Profitability Tracker",
-        "twitterDescription": "Reconcile orders, costs and ad spend to understand your net profit and attribution.",
+        "title": "Scaliente: net profit tracker for Shopify stores",
+        "description": "Scaliente takes product costs, shipping, fees, taxes and ad spend out of your Shopify sales, then shows your net profit. Free plan available.",
+        "ogTitle": "Shopify shows your sales. Scaliente shows what you keep.",
+        "ogDescription": "The Shopify app that takes out every cost and your ad spend, then shows your net profit.",
+        "twitterTitle": "Shopify shows your sales. Scaliente shows what you keep.",
+        "twitterDescription": "The Shopify app that takes out every cost and your ad spend, then shows your net profit.",
         "keywords": [
             "ecommerce profit tracker",
             "shopify profit calculator",
@@ -674,11 +677,11 @@
     "featurePages": {
         "profitDashboard": {
             "meta": {
-                "title": "Net Profit Dashboard for Shopify | Scaliente",
+                "title": "Shopify net profit dashboard | Scaliente",
                 "description": "Track Shopify profit as each order recalculates net profit, while advertising spend synchronizes once or twice daily."
             },
             "hero": {
-                "title": "Your Real Profit, Not Shopify Revenue",
+                "title": "Your net profit, not your revenue.",
                 "subtitle": "See exactly what you keep after every cost. Orders in real time, ad spend refreshed daily."
             },
             "problem": {
@@ -763,17 +766,17 @@
         },
         "adTracking": {
             "meta": {
-                "title": "Multi-Platform Ad Tracking for Shopify | Scaliente",
+                "title": "Shopify ad tracking across 5 platforms | Scaliente",
                 "description": "Centralize Meta, Google, TikTok, Pinterest, and Snapchat ad spend. See true ROAS and POAS in one dashboard."
             },
             "hero": {
-                "title": "5 Ad Platforms. 1 Profit Dashboard.",
-                "subtitle": "Connect Meta, Google, TikTok, Pinterest, and Snapchat. See your real ROAS and POAS."
+                "title": "Five ad platforms, one profit figure.",
+                "subtitle": "Meta, Google, TikTok, Pinterest and Snapchat matched with your Shopify orders: the ROAS and profit of every campaign."
             },
             "problem": {
                 "badge": "The Problem",
-                "title": "Ad Platforms Lie About Your ROAS",
-                "subtitle": "Each platform claims credit. None shows the full picture.",
+                "title": "Every ad platform counts your sales its own way",
+                "subtitle": "Several platforms can claim the same order.",
                 "points": [
                     {
                         "title": "5 dashboards, 5 different stories",
@@ -852,12 +855,12 @@
         },
         "productAnalytics": {
             "meta": {
-                "title": "Product Profitability Analytics | Scaliente",
+                "title": "Shopify profit margin by product | Scaliente",
                 "description": "Analyze the net profit of each product. Identify top performers and money losers in your catalog."
             },
             "hero": {
-                "title": "Know Which Products Make Money",
-                "subtitle": "Identify your star products and cut the losers."
+                "title": "The margin of every product, not just its sales.",
+                "subtitle": "See which products earn money, which ones cost you, and how many days of stock you have left."
             },
             "problem": {
                 "badge": "The Problem",
@@ -941,12 +944,12 @@
         },
         "multiShop": {
             "meta": {
-                "title": "Multi-Store Management for Shopify | Scaliente",
-                "description": "Manage up to 3 Shopify stores from a single Scaliente account. Consolidated view, instant switching."
+                "title": "Several Shopify stores, one account | Scaliente",
+                "description": "Track up to 5 Shopify stores from one Scaliente account: consolidated profit, separate costs, converted currencies."
             },
             "hero": {
-                "title": "Multiple Stores. One Dashboard.",
-                "subtitle": "Manage all your Shopify stores from a single account."
+                "title": "Several stores, one profit figure to read.",
+                "subtitle": "Bring up to 5 Shopify stores into one account: 3 with Growth, 5 with Scale."
             },
             "problem": {
                 "badge": "The Problem",
@@ -971,7 +974,7 @@
                 "badge": "The Solution",
                 "title": "All your stores in",
                 "titleHighlight": "one account",
-                "description": "Connect up to 3 Shopify stores to a single Scaliente account. See consolidated profit across all stores, or drill into any single store. Switch between them instantly."
+                "description": "Connect up to 5 Shopify stores to one Scaliente account: 3 on the Growth plan, 5 on the Scale plan. See the consolidated profit of every store, or the detail of each one."
             },
             "features": [
                 {
@@ -1030,12 +1033,12 @@
         },
         "multiCurrency": {
             "meta": {
-                "title": "Multi-Currency Profit Tracking | Scaliente",
+                "title": "Shopify profit across currencies | Scaliente",
                 "description": "Automatic currency conversion with daily ECB rates. Track profit across multiple currencies accurately."
             },
             "hero": {
-                "title": "Multi-Currency, Zero Headaches",
-                "subtitle": "Spending in USD, selling in EUR? Scaliente converts everything automatically."
+                "title": "You sell in euros and pay in dollars. The profit still adds up.",
+                "subtitle": "Every order and every expense is converted at the European Central Bank rate of the day it happened."
             },
             "problem": {
                 "badge": "The Problem",
@@ -1119,12 +1122,12 @@
         },
         "reports": {
             "meta": {
-                "title": "Profit Reports for Shopify | Scaliente",
+                "title": "Monthly Shopify P&L statement | Scaliente",
                 "description": "Generate detailed profit reports with all your metrics. Export to CSV. Compare periods."
             },
             "hero": {
-                "title": "Profit Reports That Actually Help",
-                "subtitle": "Generate detailed reports with every metric you need. Export anytime."
+                "title": "Your P&L statement, ready every month.",
+                "subtitle": "From revenue to net profit, line by line, over any period you choose."
             },
             "problem": {
                 "badge": "The Problem",
@@ -1742,12 +1745,12 @@
         },
         "differentiators": {
             "freePlan": {
-                "title": "Generous free plan",
-                "desc": "Test with no time limit at 50 orders/month, no credit card. Our free plan is permanent — not a trial that expires."
+                "title": "A free plan with no time limit",
+                "desc": "50 orders a month, one store, no credit card. TrueProfit offers a 14-day free trial, then a first plan at $35 a month."
             },
             "noSurcharge": {
-                "title": "No per-order surcharge",
-                "desc": "One predictable price, no surprises. No per-order fees that quietly inflate your bill as you scale — you always know exactly what you pay."
+                "title": "No per-order fees",
+                "desc": "The price of your plan is the price you pay. TrueProfit adds $0.07 to $0.30 per order beyond the quota of its plan."
             },
             "multiCurrency": {
                 "title": "Native multi-currency",
@@ -1756,6 +1759,7 @@
         },
         "tableToggle": "See detailed comparison",
         "table": {
+            "note": "Prices read on each vendor’s public pages on 11 December 2026.",
             "feature": "Feature",
             "freePlan": "Free plan",
             "perOrderFee": "No per-order fee",
@@ -1768,7 +1772,9 @@
             "europeanHosting": "Data hosted in Europe",
             "startingPrice": "Starting from",
             "scalinetPrice": "€0/month",
-            "competitorPrice": "$49/month"
+            "competitorFreePlan": false,
+            "competitorPerOrderFee": false,
+            "competitorPrice": "$35/month"
         },
         "whyScaliente": {
             "title": "Why European merchants choose Scaliente",
@@ -1779,7 +1785,7 @@
     "compareTripleWhale": {
         "meta": {
             "title": "Scaliente vs Triple Whale — 2026 Comparison | Scaliente",
-            "description": "Detailed comparison between Scaliente and Triple Whale. Free plan, transparent pricing, your data hosted in Europe vs US premium solution."
+            "description": "Scaliente and Triple Whale compared: free plan, published prices, ad platforms, currencies and data hosting."
         },
         "hero": {
             "title": "Scaliente vs Triple Whale",
@@ -1787,12 +1793,12 @@
         },
         "differentiators": {
             "freePlan": {
-                "title": "Free plan available",
-                "desc": "Scaliente offers a permanent free plan with 50 orders/month. Triple Whale starts at $100+/month with no free option."
+                "title": "A free plan that shows net profit",
+                "desc": "The Discovery plan includes 50 orders a month, one store and one ad platform, no credit card. Triple Whale also has a free plan."
             },
             "noSurcharge": {
-                "title": "Transparent, predictable pricing",
-                "desc": "Scaliente starts free, then €39/month, with flat pricing and no per-order fees: your bill doesn't climb as your volume grows. Triple Whale does not publish its pricing on its site."
+                "title": "Published prices",
+                "desc": "Scaliente’s paid plans run from €39 to €249 a month, flat, with no per-order fees."
             },
             "multiCurrency": {
                 "title": "Native multi-currency (ECB)",
@@ -1813,21 +1819,12 @@
             "europeanHosting": "Data hosted in Europe",
             "startingPrice": "Starting from",
             "scalinetPrice": "€0/month",
-            "competitorFreePlan": false,
-            "competitorPerOrderFee": false,
-            "competitorMultiCurrency": false,
-            "competitorMultiShop": true,
-            "competitorAdPlatforms": true,
-            "competitorRealtime": true,
-            "competitorMobileApp": true,
-            "competitorGdpr": false,
-            "competitorEuropeanHosting": false,
-            "competitorPrice": "Not published"
+            "competitorFreePlan": true
         },
         "whyScaliente": {
             "title": "Why choose Scaliente over Triple Whale",
-            "p1": "Triple Whale is an established tool on the US market. Its pricing is not published publicly — you have to go through a sales rep to get it. Scaliente lists its prices, starts at €0/month, and charges a flat rate with no per-order fees.",
-            "p2": "Scaliente delivers the same core value — real-time profit dashboard, 5 ad platforms, multi-store — with predictable pricing starting at €0/month. Your data is hosted in Europe, with native GDPR compliance and automatic multi-currency conversion at ECB rates."
+            "p1": "Triple Whale is an established tool on the US market, centred on ad attribution. Scaliente starts from net profit: product costs, shipping, fees, taxes and ad spend are taken out line by line, and you can check every calculation.",
+            "p2": "Scaliente brings together five ad platforms and several stores, converts currencies at European Central Bank rates and hosts your data in Europe. Its prices are public, starting at €0 a month."
         }
     },
     "compareLifetimely": {
@@ -1842,7 +1839,7 @@
         "differentiators": {
             "freePlan": {
                 "title": "Permanent free plan",
-                "desc": "Test Scaliente with no time limit at 50 orders/month. Lifetimely only offers a 14-day free trial."
+                "desc": "50 orders a month, one store, no credit card and no time limit. Lifetimely also has a free plan of 50 orders a month."
             },
             "noSurcharge": {
                 "title": "5 ad platforms integrated",
@@ -1855,6 +1852,7 @@
         },
         "tableToggle": "See detailed comparison",
         "table": {
+            "note": "Prices read on each vendor’s public pages on 11 December 2026.",
             "feature": "Feature",
             "freePlan": "Free plan",
             "perOrderFee": "No per-order fee",
@@ -1867,20 +1865,13 @@
             "europeanHosting": "Data hosted in Europe",
             "startingPrice": "Starting from",
             "scalinetPrice": "€0/month",
-            "competitorFreePlan": false,
+            "competitorFreePlan": true,
             "competitorPerOrderFee": true,
-            "competitorMultiCurrency": false,
-            "competitorMultiShop": false,
-            "competitorAdPlatforms": false,
-            "competitorRealtime": true,
-            "competitorMobileApp": false,
-            "competitorGdpr": true,
-            "competitorEuropeanHosting": false,
-            "competitorPrice": "$34/month"
+            "competitorPrice": "Free plan, then $49/month"
         },
         "whyScaliente": {
             "title": "Why choose Scaliente over Lifetimely",
-            "p1": "Lifetimely excels at customer lifetime value (LTV) analysis and cohorts. If that's your primary need, it's an excellent choice. But for complete profit tracking with multi-platform ads, Scaliente offers more.",
+            "p1": "Lifetimely specialises in customer lifetime value and cohorts. If that is your first need, it is a good choice. Scaliente starts from net profit and tells you, campaign by campaign, which one to cut and which one to scale.",
             "p2": "Scaliente natively integrates 5 ad platforms, supports multi-currency with ECB rates, and offers a permanent free plan. All with your data hosted in Europe and native GDPR compliance."
         }
     },

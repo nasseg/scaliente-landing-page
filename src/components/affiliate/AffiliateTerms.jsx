@@ -12,9 +12,9 @@ export default function AffiliateTerms({ content }) {
     return (
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <div>
-                <h2 className="text-balance font-brand text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">{content?.features?.title}</h2>
+                <h2 className="text-balance text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{content?.features?.title}</h2>
                 <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-zinc-200 bg-zinc-200">
-                    {terms.map((term) => <div key={term} className="bg-white p-5 font-brand text-2xl font-semibold tracking-[-0.035em] text-zinc-950">{term}</div>)}
+                    {terms.map((term) => <div key={term} className="bg-white p-5 text-2xl font-semibold tracking-[-0.035em] text-zinc-950">{term}</div>)}
                 </div>
             </div>
             <ul className="border-t border-zinc-200">
