@@ -30,16 +30,3 @@ export function buildComparisonMetadata({ lang, slug, page, fallbackDescription 
         },
     };
 }
-
-export function buildComparisonBreadcrumb({ lang, slug, title }) {
-    const url = localizedUrl(lang, `/compare/${slug}`);
-    return {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: localizedUrl(lang) },
-            { '@type': 'ListItem', position: 2, name: 'Compare', item: url },
-            { '@type': 'ListItem', position: 3, name: title },
-        ],
-    };
-}

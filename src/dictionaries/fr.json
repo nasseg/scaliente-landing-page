@@ -1,4 +1,9 @@
 {
+    "notFound": {
+        "title": "Cette page n’existe pas.",
+        "text": "L’adresse a changé ou contient une erreur.",
+        "home": "Revenir à l’accueil"
+    },
     "common": {
         "loading": "Chargement...",
         "error": "Une erreur est survenue",
@@ -17,40 +22,79 @@
     },
     "navbar": {
         "features": "Fonctionnalités",
+        "resources": "Ressources",
         "pricing": "Tarifs",
-        "comparison": "Comparaison",
         "faq": "FAQ",
-        "guides": "Guides",
         "login": "Connexion",
         "freeTrial": "Installer gratuitement",
         "navigationLabel": "Navigation principale",
         "mobileMenuLabel": "Menu principal",
         "openMenu": "Ouvrir le menu",
         "closeMenu": "Fermer le menu",
-        "dropdown": {
-            "overviewGroup": "Pilotage",
-            "acquisitionGroup": "Acquisition",
-            "operationsGroup": "Opérations",
-            "profitDashboard": "Dashboard Profit",
-            "profitDashboardDescription": "Revenus, coûts et profit net au même endroit.",
-            "adTracking": "Suivi Ads",
-            "adTrackingDescription": "Vos dépenses publicitaires rapprochées des ventes.",
-            "productAnalytics": "Analyse Produits",
-            "productAnalyticsDescription": "Marge et performance par produit.",
-            "multiShop": "Multi-Boutiques",
-            "multiShopDescription": "Pilotez plusieurs boutiques dans une seule vue.",
-            "multiCurrency": "Multi-Devises",
-            "multiCurrencyDescription": "Une lecture cohérente dans votre devise principale.",
-            "reports": "Rapports",
-            "reportsDescription": "Analysez, comparez et exportez vos données.",
-            "pixelAttribution": "Pixel & attribution",
-            "pixelAttributionDescription": "Suivez le parcours Shopify jusqu’à la commande.",
-            "aiCustomerService": "Service client IA",
-            "aiCustomerServiceDescription": "Réponses contextualisées, contrôle humain.",
-            "closedBeta": "Bêta fermée",
-            "roasCalculator": "Calculateur ROAS",
-            "roasCalculatorDescription": "Simulez votre seuil de rentabilité publicitaire."
-        }
+        "groups": {
+            "profit": "Bénéfice",
+            "acquisition": "Publicité",
+            "products": "Produits et stock",
+            "ai": "Intelligence artificielle",
+            "tools": "Apprendre et calculer",
+            "compare": "Comparer"
+        },
+        "items": {
+            "profit-dashboard": {
+                "label": "Bénéfice net",
+                "text": "Ventes, coûts et publicité sur un écran"
+            },
+            "reports": {
+                "label": "Compte de résultat",
+                "text": "Le relevé du mois, ligne par ligne"
+            },
+            "multi-shop": {
+                "label": "Plusieurs boutiques",
+                "text": "Jusqu’à 5 boutiques dans un compte"
+            },
+            "multi-currency": {
+                "label": "Plusieurs devises",
+                "text": "Converties au taux du jour"
+            },
+            "ad-tracking": {
+                "label": "Publicités",
+                "text": "Cinq régies face à vos ventes"
+            },
+            "pixel-attribution": {
+                "label": "Pixel et attribution",
+                "text": "La source de chaque commande"
+            },
+            "product-analytics": {
+                "label": "Marge par produit",
+                "text": "Ce qui rapporte, ce qui coûte"
+            },
+            "stock-forecast": {
+                "label": "Stock et factures",
+                "text": "La date de rupture de chaque produit"
+            },
+            "ai-connection": {
+                "label": "Claude et ChatGPT",
+                "text": "Votre IA lit vos chiffres"
+            },
+            "ai-customer-service": {
+                "label": "Service client",
+                "text": "Des réponses préparées avec le contexte"
+            },
+            "guides": {
+                "label": "Guides",
+                "text": "Bénéfice, ROAS et coûts expliqués"
+            },
+            "roas-calculator": {
+                "label": "Calculateur de ROAS",
+                "text": "Votre seuil de rentabilité, gratuit"
+            },
+            "affiliate": {
+                "label": "Programme partenaires",
+                "text": "Recommandez Scaliente"
+            }
+        },
+        "new": "Nouveau",
+        "closedBeta": "Bêta fermée"
     },
     "hero": {
         "title": "Shopify montre vos ventes.",
@@ -674,6 +718,14 @@
             "button": "Essayer Scaliente Gratuitement"
         }
     },
+    "featureCommon": {
+        "home": "Accueil",
+        "breadcrumb": "Fil d’Ariane",
+        "faqTitle": "Vos questions",
+        "faqSubtitle": "Les réponses courtes, vérifiées dans l’application.",
+        "relatedTitle": "À voir ensuite",
+        "guide": "Guide"
+    },
     "featurePages": {
         "profitDashboard": {
             "meta": {
@@ -684,6 +736,24 @@
                 "title": "Votre bénéfice net, pas votre chiffre d’affaires.",
                 "subtitle": "Voyez exactement ce qu'il vous reste après chaque coût. Commandes en temps réel, dépenses publicitaires actualisées chaque jour."
             },
+            "faq": [
+                {
+                    "q": "Shopify affiche-t-il déjà mon bénéfice ?",
+                    "a": "Shopify propose des rapports de marge à partir du coût par article que vous saisissez. La publicité achetée sur Meta, Google ou TikTok n’y figure pas. Scaliente la déduit aussi, avec la livraison, les frais de paiement, les taxes et vos dépenses fixes."
+                },
+                {
+                    "q": "Que se passe-t-il s’il manque un coût produit ?",
+                    "a": "Scaliente utilise le coût par défaut que vous avez réglé et signale le produit comme estimé. La page Santé du compte liste les réglages qui faussent vos chiffres."
+                },
+                {
+                    "q": "Les chiffres sont-ils en temps réel ?",
+                    "a": "Les commandes arrivent en direct depuis Shopify. Les dépenses publicitaires sont synchronisées une à deux fois par jour, et vous pouvez les rafraîchir à la main."
+                }
+            ],
+            "answer": {
+                "q": "Comment calculer le bénéfice net d’une boutique Shopify ?",
+                "a": "Partez du chiffre d’affaires, puis retirez les coûts produits, la livraison, les frais de paiement, les taxes, la publicité et les dépenses fixes. Exemple : sur 100 € de ventes, avec 35 € de produits, 8 € de livraison, 3 € de frais et 30 € de publicité, il reste 24 € avant taxes et dépenses fixes. Scaliente fait ce calcul pour chaque commande."
+            },
             "problem": {
                 "badge": "Le problème",
                 "title": "Le chiffre d'affaires n'est pas le profit",
@@ -691,7 +761,7 @@
                 "points": [
                     {
                         "title": "Le CA fait illusion, le profit non",
-                        "description": "Shopify affiche le chiffre d'affaires brut. Il ne soustrait jamais vos dépenses pub, coûts produit, livraison ou frais de paiement. Vous pensez être rentable jusqu'à ce que vous regardiez votre compte en banque."
+                        "description": "Shopify met en avant vos ventes. La publicité achetée ailleurs, une partie de la livraison et vos dépenses fixes n’y apparaissent pas. Vous pensez être rentable jusqu’au relevé bancaire."
                     },
                     {
                         "title": "Les frais cachés grignotent vos marges",
@@ -773,6 +843,24 @@
                 "title": "Cinq régies publicitaires, un seul bénéfice.",
                 "subtitle": "Meta, Google, TikTok, Pinterest et Snapchat rapprochés de vos commandes Shopify : le ROAS et le bénéfice de chaque campagne."
             },
+            "faq": [
+                {
+                    "q": "Quelle différence entre ROAS et POAS ?",
+                    "a": "Le ROAS divise les ventes attribuées par la dépense publicitaire. Le POAS divise le bénéfice par la même dépense. Avec 1 000 € de publicité, 3 000 € de ventes et 900 € de bénéfice avant publicité, le ROAS vaut 3 et le POAS 0,9 : la campagne perd 100 €."
+                },
+                {
+                    "q": "Comment Scaliente décide-t-il qu’une campagne est à couper ?",
+                    "a": "Il corrige le ROAS déclaré par la régie avec les ventes mesurées sur votre boutique, puis le compare à votre seuil de rentabilité. Sans suivi assez fiable ou sans dépense suffisante, il n’affiche aucun verdict."
+                },
+                {
+                    "q": "Scaliente modifie-t-il mes campagnes ?",
+                    "a": "Non. Scaliente lit vos dépenses et vos résultats. C’est vous qui coupez ou augmentez une campagne dans votre régie."
+                }
+            ],
+            "answer": {
+                "q": "Comment savoir si une publicité est rentable ?",
+                "a": "Comparez son ROAS à votre seuil de rentabilité, pas à celui d’une autre boutique. Si vos coûts prennent 60 % du prix de vente, il reste 40 € pour 100 € vendus : sous un ROAS de 2,5, la campagne perd de l’argent. Scaliente calcule ce seuil à partir de vos coûts et le compare à chaque campagne."
+            },
             "problem": {
                 "badge": "Le problème",
                 "title": "Chaque régie compte vos ventes à sa façon",
@@ -807,7 +895,7 @@
                 {
                     "icon": "Target",
                     "title": "ROAS & POAS réels",
-                    "description": "ROAS basé sur le vrai revenu, POAS basé sur le profit réel après tous les coûts. Fini les métriques gonflées."
+                    "description": "Le ROAS part des ventes mesurées sur votre boutique, le POAS du bénéfice après coûts."
                 },
                 {
                     "icon": "Activity",
@@ -856,11 +944,29 @@
         "productAnalytics": {
             "meta": {
                 "title": "Marge par produit Shopify | Scaliente",
-                "description": "Analysez le profit net de chaque produit. Identifiez vos meilleurs produits et ceux qui perdent de l'argent."
+                "description": "Marge de chaque produit, variante et collection Shopify. Voyez ce qui rapporte, ce qui coûte, et ce qu’il reste une fois la publicité payée."
             },
             "hero": {
                 "title": "La marge de chaque produit, pas seulement ses ventes.",
                 "subtitle": "Voyez quels produits vous rapportent, lesquels vous coûtent, et combien de jours de stock il vous reste."
+            },
+            "faq": [
+                {
+                    "q": "Mon produit le plus vendu est-il le plus rentable ?",
+                    "a": "Pas forcément. Un produit vendu 50 € avec 35 € de coûts rapporte 15 € ; un autre vendu 30 € avec 8 € de coûts en rapporte 22. Triez vos produits par marge pour le voir."
+                },
+                {
+                    "q": "La marge inclut-elle les frais de paiement et la TVA ?",
+                    "a": "Non. La marge produit vaut chiffre d’affaires moins coût d’achat moins livraison. Les frais de paiement et les taxes sont déduits dans votre bénéfice net."
+                },
+                {
+                    "q": "Puis-je voir la marge par variante ?",
+                    "a": "Oui. Le tableau se lit par produit, par variante ou par collection. Un produit peut appartenir à plusieurs collections : le total des collections dépasse alors votre chiffre d’affaires."
+                }
+            ],
+            "answer": {
+                "q": "Comment connaître la marge d’un produit Shopify ?",
+                "a": "La marge d’un produit est son chiffre d’affaires moins son coût d’achat et sa livraison. Scaliente la calcule par produit, par variante et par collection, avec les mêmes coûts que votre bénéfice. Si vos publicités Meta sont suivies, il affiche aussi ce qu’il reste une fois la publicité du produit payée."
             },
             "problem": {
                 "badge": "Le problème",
@@ -883,15 +989,15 @@
             },
             "solution": {
                 "badge": "La solution",
-                "title": "Marge nette par produit,",
+                "title": "La marge de chaque produit,",
                 "titleHighlight": "calculée automatiquement",
-                "description": "Scaliente calcule le profit réel de chaque produit en déduisant son coût, la livraison allouée et les frais de paiement. Voyez exactement quels SKU portent votre résultat et lesquels le plombent."
+                "description": "Scaliente part des ventes de chaque produit et en retire son coût d’achat et sa livraison. Vous voyez quels produits portent votre résultat et lesquels le plombent."
             },
             "features": [
                 {
                     "icon": "Package",
-                    "title": "Marge nette par produit",
-                    "description": "Chaque produit affiche son CA, coût, allocation livraison, frais et marge nette résultante. Aucun calcul manuel nécessaire."
+                    "title": "Marge par produit",
+                    "description": "Unités vendues, chiffre d’affaires, coût d’achat, livraison et marge, sur une même ligne."
                 },
                 {
                     "icon": "TrendingUp",
@@ -950,6 +1056,24 @@
             "hero": {
                 "title": "Plusieurs boutiques, un seul bénéfice à lire.",
                 "subtitle": "Réunissez jusqu’à 5 boutiques Shopify dans un même compte : 3 avec Growth, 5 avec Scale."
+            },
+            "faq": [
+                {
+                    "q": "Combien de boutiques puis-je connecter ?",
+                    "a": "Une avec Discovery, Lite et Starter, trois avec Growth et cinq avec Scale."
+                },
+                {
+                    "q": "Mes boutiques vendent dans des devises différentes. Le total est-il juste ?",
+                    "a": "Oui. Chaque montant est converti dans votre devise principale aux taux de la Banque centrale européenne avant d’être additionné."
+                },
+                {
+                    "q": "Puis-je donner accès à mon équipe ?",
+                    "a": "Oui. Starter compte 2 utilisateurs par boutique, Growth 5, et Scale n’a pas de limite."
+                }
+            ],
+            "answer": {
+                "q": "Comment suivre plusieurs boutiques Shopify au même endroit ?",
+                "a": "Connectez chaque boutique au même compte Scaliente : vous lisez le bénéfice de chacune, ou celui de toutes ensemble. Chaque boutique garde ses coûts, ses frais et ses régies. Les devises différentes sont converties avant l’addition. Growth suit jusqu’à 3 boutiques, Scale jusqu’à 5."
             },
             "problem": {
                 "badge": "Le problème",
@@ -1040,6 +1164,24 @@
                 "title": "Vous vendez en euros, vous payez en dollars. Le compte est juste.",
                 "subtitle": "Chaque commande et chaque dépense est convertie au taux de la Banque centrale européenne du jour où elle a eu lieu."
             },
+            "faq": [
+                {
+                    "q": "D’où viennent les taux de change ?",
+                    "a": "De la Banque centrale européenne, qui les publie chaque jour ouvré. Scaliente les récupère automatiquement."
+                },
+                {
+                    "q": "Mes anciens rapports changent-ils quand le taux bouge ?",
+                    "a": "Non. Une opération passée garde le taux de sa date."
+                },
+                {
+                    "q": "Faut-il configurer les devises ?",
+                    "a": "Non. Scaliente lit la devise de votre boutique dans Shopify et celle de chaque compte publicitaire dans sa régie."
+                }
+            ],
+            "answer": {
+                "q": "Comment calculer un bénéfice quand les ventes et la publicité sont en devises différentes ?",
+                "a": "Convertissez chaque montant au taux du jour de l’opération, puis additionnez. Une moyenne mensuelle fausse le résultat dès que le taux bouge. Scaliente applique à chaque commande et à chaque dépense le taux publié ce jour-là par la Banque centrale européenne, puis affiche tout dans votre devise."
+            },
             "problem": {
                 "badge": "Le problème",
                 "title": "Les écarts de devises corrompent vos données",
@@ -1129,6 +1271,24 @@
                 "title": "Votre compte de résultat, prêt chaque mois.",
                 "subtitle": "Du chiffre d’affaires au bénéfice net, ligne par ligne, sur la période de votre choix."
             },
+            "faq": [
+                {
+                    "q": "Puis-je exporter mes rapports ?",
+                    "a": "Oui, en CSV à partir du plan Lite. Un mois terminé se télécharge aussi en PDF."
+                },
+                {
+                    "q": "Puis-je contrôler la facture de mon fournisseur ?",
+                    "a": "Oui. Pour un mois terminé, Scaliente calcule ce que votre fournisseur aurait dû facturer, commande par commande, d’après les coûts que vous avez réglés."
+                },
+                {
+                    "q": "Sur quelle période puis-je remonter ?",
+                    "a": "30 jours avec Discovery, 90 jours avec Lite, et sans limite à partir de Starter."
+                }
+            ],
+            "answer": {
+                "q": "Que contient un compte de résultat Shopify ?",
+                "a": "Le chiffre d’affaires, puis chaque coût retiré l’un après l’autre : produits, livraison, frais de paiement, taxes, publicité, dépenses fixes. La dernière ligne est le bénéfice net. Scaliente établit ce relevé pour la période de votre choix et vérifie que chaque sous-total tombe juste."
+            },
             "problem": {
                 "badge": "Le problème",
                 "title": "Construire des rapports manuellement prend des heures",
@@ -1207,6 +1367,238 @@
             "finalCta": {
                 "title": "Arrêtez de perdre des heures sur des rapports manuels",
                 "subtitle": "Connectez Shopify et générez des rapports de profit en quelques secondes."
+            }
+        },
+        "stockForecast": {
+            "meta": {
+                "title": "Prévision de stock Shopify et factures fournisseur | Scaliente",
+                "description": "Jours de stock restants, date de rupture et quantité à commander pour chaque produit Shopify. Vos factures fournisseur sont lues pour vous.",
+                "keywords": [
+                    "prévision stock shopify",
+                    "rupture de stock shopify",
+                    "réapprovisionnement shopify",
+                    "facture fournisseur stock",
+                    "gestion stock shopify"
+                ]
+            },
+            "hero": {
+                "title": "Sachez quand recommander, avant la rupture.",
+                "subtitle": "Pour chaque produit suivi : les jours de stock restants, la date de rupture prévue et la quantité à commander."
+            },
+            "answer": {
+                "q": "Comment prévoir une rupture de stock sur Shopify ?",
+                "a": "Divisez le stock restant par les ventes moyennes par jour. Avec 120 pièces et 8 ventes par jour, il reste 15 jours ; si votre fournisseur livre en 20 jours, il est déjà tard. Scaliente fait ce calcul pour chaque produit suivi et compare le résultat à votre délai fournisseur."
+            },
+            "problem": {
+                "title": "Une rupture coûte des ventes, un surstock coûte de la trésorerie",
+                "subtitle": "Les deux viennent de la même question sans réponse : pour combien de jours ai-je du stock ?",
+                "points": [
+                    {
+                        "title": "Le stock affiché ne dit pas quand commander",
+                        "description": "Une quantité seule ne suffit pas. Il faut la rapporter à vos ventes et au délai de votre fournisseur."
+                    },
+                    {
+                        "title": "La facture fournisseur se recopie à la main",
+                        "description": "Ligne par ligne, référence par référence. Une erreur de quantité fausse tout le stock."
+                    },
+                    {
+                        "title": "La publicité continue sur un produit épuisé",
+                        "description": "Vous payez des clics vers une page où il n’y a plus rien à acheter."
+                    }
+                ]
+            },
+            "solution": {
+                "title": "Le stock qu’il vous reste,",
+                "titleHighlight": "en jours",
+                "description": "Vous déclarez votre stock de départ. Scaliente y ajoute vos achats et en retire vos ventes Shopify. Chaque chiffre s’explique ligne par ligne."
+            },
+            "features": [
+                {
+                    "icon": "CalendarRange",
+                    "title": "Date de rupture prévue",
+                    "description": "Calculée au rythme de vos ventes récentes, produit par produit."
+                },
+                {
+                    "icon": "Package",
+                    "title": "Quantité à commander",
+                    "description": "D’après votre délai fournisseur, votre stock de sécurité et votre cycle de commande."
+                },
+                {
+                    "icon": "FileText",
+                    "title": "Factures fournisseur lues",
+                    "description": "Déposez un PDF ou une photo. Scaliente extrait les lignes et les rapproche de vos produits."
+                },
+                {
+                    "icon": "Shield",
+                    "title": "Rien sans votre accord",
+                    "description": "Une facture n’entre en stock qu’une fois vos lignes confirmées."
+                },
+                {
+                    "icon": "RefreshCw",
+                    "title": "Corrigé tout seul",
+                    "description": "Une commande annulée ou remboursée met le stock à jour sans saisie."
+                },
+                {
+                    "icon": "AlertTriangle",
+                    "title": "Fiabilité affichée",
+                    "description": "Un produit trop récent est marqué comme estimé. Sans vente, Scaliente ne donne pas de date."
+                }
+            ],
+            "howItWorks": {
+                "title": "En place en",
+                "titleHighlight": "trois étapes",
+                "steps": [
+                    {
+                        "title": "Déclarez votre stock",
+                        "description": "Saisissez les quantités ou importez un fichier CSV."
+                    },
+                    {
+                        "title": "Réglez votre délai fournisseur",
+                        "description": "Délai de livraison, stock de sécurité, cycle de commande."
+                    },
+                    {
+                        "title": "Commandez au bon moment",
+                        "description": "Les produits à recommander remontent en premier."
+                    }
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Scaliente modifie-t-il mes quantités dans Shopify ?",
+                    "a": "Non, jamais. Scaliente peut comparer ses chiffres à ceux de Shopify et vous montrer les écarts, sans rien changer."
+                },
+                {
+                    "q": "Combien de produits puis-je suivre ?",
+                    "a": "50 variantes avec Lite, 300 avec Starter, 2 000 avec Growth, et sans limite avec Scale. Le suivi du stock n’est pas inclus dans Discovery."
+                },
+                {
+                    "q": "Combien de factures sont lues chaque mois ?",
+                    "a": "5 avec Lite, 20 avec Starter, 100 avec Growth, et sans limite avec Scale."
+                },
+                {
+                    "q": "Est-ce utile en dropshipping ?",
+                    "a": "Pas pour les produits que vous ne stockez pas : le suivi s’active produit par produit, et les autres n’apparaissent jamais dans les alertes."
+                }
+            ],
+            "finalCta": {
+                "title": "Votre prochaine rupture a déjà une date.",
+                "subtitle": "Connectez Shopify et voyez combien de jours il reste à chaque produit."
+            }
+        },
+        "aiConnection": {
+            "meta": {
+                "title": "Connecter Shopify à Claude et ChatGPT (MCP) | Scaliente",
+                "description": "Posez vos questions à Claude ou ChatGPT : bénéfice, marges, campagnes, stock. Scaliente leur donne vos chiffres, en lecture seule.",
+                "keywords": [
+                    "mcp shopify",
+                    "claude shopify",
+                    "chatgpt shopify",
+                    "connecter shopify à claude",
+                    "serveur mcp e-commerce"
+                ]
+            },
+            "hero": {
+                "title": "Demandez vos chiffres à Claude ou à ChatGPT.",
+                "subtitle": "Votre IA lit votre bénéfice, vos marges, vos campagnes et votre stock dans Scaliente. Elle ne peut rien modifier."
+            },
+            "answer": {
+                "q": "Comment connecter sa boutique Shopify à Claude ou ChatGPT ?",
+                "a": "Avec un serveur MCP, le protocole que ces assistants utilisent pour lire un outil. Scaliente en fournit un : vous copiez son adresse dans votre assistant, vous vous connectez, vous autorisez la lecture. Votre IA répond ensuite avec les mêmes chiffres que votre tableau de bord Scaliente."
+            },
+            "problem": {
+                "title": "Une IA sans vos chiffres vous répond en général",
+                "subtitle": "Elle connaît le e-commerce, pas votre boutique.",
+                "points": [
+                    {
+                        "title": "Copier des tableaux prend du temps",
+                        "description": "Exporter, coller, expliquer les colonnes, puis recommencer la semaine suivante."
+                    },
+                    {
+                        "title": "Les ventes seules trompent",
+                        "description": "Sans vos coûts ni votre publicité, l’IA commente un chiffre d’affaires, pas un bénéfice."
+                    },
+                    {
+                        "title": "Donner tous les accès fait peur",
+                        "description": "Vous voulez des réponses, pas un assistant qui change un prix."
+                    }
+                ]
+            },
+            "solution": {
+                "title": "Vos vrais chiffres,",
+                "titleHighlight": "dans votre IA",
+                "description": "Scaliente donne à votre assistant le bénéfice, le compte de résultat, les campagnes, les produits et le stock des boutiques auxquelles vous avez accès. Rien d’autre."
+            },
+            "features": [
+                {
+                    "icon": "CircleDollarSign",
+                    "title": "Bénéfice et compte de résultat",
+                    "description": "« Combien ai-je vraiment gagné en novembre ? »"
+                },
+                {
+                    "icon": "Target",
+                    "title": "Campagnes",
+                    "description": "« Quelle campagne Meta dois-je couper ? »"
+                },
+                {
+                    "icon": "Package",
+                    "title": "Produits et stock",
+                    "description": "« Quels produits seront en rupture ce mois-ci ? »"
+                },
+                {
+                    "icon": "Shield",
+                    "title": "Lecture seule",
+                    "description": "Aucun réglage, aucun coût, aucune campagne ne peut être modifié depuis votre IA."
+                },
+                {
+                    "icon": "Users",
+                    "title": "Vos clients restent privés",
+                    "description": "Noms, e-mails, téléphones et adresses ne sont jamais transmis."
+                },
+                {
+                    "icon": "RefreshCw",
+                    "title": "Accès coupé en un clic",
+                    "description": "Vous voyez chaque IA connectée et sa dernière lecture, et vous la révoquez quand vous voulez."
+                }
+            ],
+            "howItWorks": {
+                "title": "Connectée en",
+                "titleHighlight": "trois étapes",
+                "steps": [
+                    {
+                        "title": "Copiez l’adresse",
+                        "description": "Elle se trouve dans Réglages, Connexions IA."
+                    },
+                    {
+                        "title": "Ajoutez-la à votre assistant",
+                        "description": "Claude, ChatGPT, Cursor ou VS Code."
+                    },
+                    {
+                        "title": "Autorisez, puis demandez",
+                        "description": "Connectez-vous à Scaliente, vérifiez ce que l’IA demande à lire, et posez votre question."
+                    }
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Quels assistants fonctionnent ?",
+                    "a": "Claude (web, application et Claude Code), ChatGPT selon votre offre OpenAI, Cursor et VS Code."
+                },
+                {
+                    "q": "Mon IA peut-elle changer un prix ou une campagne ?",
+                    "a": "Non. L’accès est en lecture seule."
+                },
+                {
+                    "q": "Est-ce inclus dans mon plan ?",
+                    "a": "Oui, dans tous les plans payants, à partir de Lite à 39 € par mois. Discovery ne l’inclut pas."
+                },
+                {
+                    "q": "Qu’est-ce qu’un serveur MCP ?",
+                    "a": "MCP est un protocole ouvert qui permet à un assistant de lire les données d’un outil après votre accord. Le serveur est le côté de l’outil : ici, Scaliente."
+                }
+            ],
+            "finalCta": {
+                "title": "Posez votre première question.",
+                "subtitle": "Installez Scaliente, choisissez un plan payant, et connectez votre assistant en quelques minutes."
             }
         },
         "pixelAttribution": {

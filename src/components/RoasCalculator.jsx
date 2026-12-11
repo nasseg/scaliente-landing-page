@@ -78,7 +78,7 @@ export default function RoasCalculator({ content, lang }) {
 
     return (
         <section className="bg-paper px-5 py-16 text-zinc-950 sm:px-8 sm:py-24">
-            <div className="mx-auto grid max-w-[1180px] gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+            <div className="mx-auto grid max-w-[1336px] gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
                 <RoasForm content={content} state={state} update={update} applyCountry={applyCountry} applyPreset={applyPreset} symbol={symbol} />
                 <RoasResults content={content} values={values} results={results} symbol={symbol} copied={copied} onCopy={copyResults} resultsRef={resultsRef} />
             </div>

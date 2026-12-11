@@ -106,9 +106,9 @@ export default function ComparisonContent({ content, competitorName, lang, slug 
     ].filter(([candidate]) => candidate !== slug);
 
     return (
-        <div className="space-y-3 bg-navy-950 pb-3">
-            <section data-header-theme="light" className="rounded-[24px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[36px] sm:px-8 sm:py-28">
-                <div className="mx-auto max-w-[1120px]">
+        <div className="bg-paper">
+            <section data-header-theme="light" className="bg-paper px-5 py-20 text-ink sm:px-8 sm:py-28">
+                <div className="mx-auto max-w-[1336px]">
                     <p className="mb-8 text-sm font-semibold text-orange-600">Scaliente / {competitorName}</p>
                     <DecisionLedger content={content} />
                     <ComparisonTable content={content} competitorName={competitorName} />
@@ -117,7 +117,7 @@ export default function ComparisonContent({ content, competitorName, lang, slug 
 
             {(content?.whyScaliente?.title || content?.whyScaliente?.p1) && (
                 <section data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
-                    <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+                    <div className="mx-auto grid max-w-[1336px] gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
                         <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl">{content.whyScaliente.title}</h2>
                         <div className="space-y-5 text-lg leading-8 text-zinc-400">
                             {content.whyScaliente.p1 && <p>{content.whyScaliente.p1}</p>}
@@ -127,8 +127,8 @@ export default function ComparisonContent({ content, competitorName, lang, slug 
                 </section>
             )}
 
-            <section data-header-theme="light" className="rounded-[24px] bg-paper px-5 py-16 text-zinc-950 sm:rounded-[36px] sm:px-8">
-                <div className="mx-auto flex max-w-[1120px] flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
+            <section data-header-theme="light" className="bg-paper px-5 py-16 text-ink sm:px-8">
+                <div className="mx-auto flex max-w-[1336px] flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
                     <h2 className="text-2xl font-semibold tracking-[-0.035em]">{content?.seeAlso}</h2>
                     <div className="flex flex-wrap gap-x-6 gap-y-3">
                         {comparisons.map(([href, label]) => (

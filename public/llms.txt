@@ -2,7 +2,7 @@
 
 > Scaliente is a Shopify app that calculates a store's net profit. It takes product costs, shipping, payment fees, taxes and ad spend on Meta, Google, TikTok, Pinterest and Snapchat out of sales, then shows the profit of each day and the margin of each product, and tells merchants which campaigns to cut or scale.
 
-Last updated: 2026-12-11. Languages: French, English, German. The closed-beta AI Inbox is not part of any plan.
+Last updated: 2026-12-11. Languages: French, English, German. The AI Inbox is not part of any plan.
 
 ## Who it is for
 Shopify merchants who pay for ads and want to know what is left once every cost is deducted: brands, dropshippers, and stores selling in several currencies.
@@ -14,7 +14,7 @@ Shopify merchants who pay for ads and want to know what is left once every cost 
 - Supplier invoices: the merchant uploads an invoice, Scaliente reads it, the merchant confirms, stock is updated (paid plans).
 - Monthly statement: from revenue to net profit, line by line.
 - Pixel: Shopify Web Pixel attribution from the day it is activated. Below 60% coverage, Scaliente falls back on Shopify's last click.
-- AI connection: Claude or ChatGPT can read the merchant's Scaliente figures. Read-only, included in every paid plan.
+- AI connection: an MCP server (https://app.scaliente.com/api/mcp) lets Claude, ChatGPT, Cursor or VS Code read the merchant's profit, P&L, campaigns, products and stock. Read-only, customer personal data is never sent, included in every paid plan.
 - Currencies: converted at European Central Bank daily rates.
 
 ## Data freshness
@@ -39,6 +39,8 @@ Every paid plan has a 7-day trial. Paying yearly takes 20% off. There are no per
 - [Ad tracking](https://www.scaliente.com/en/features/ad-tracking)
 - [Product margins](https://www.scaliente.com/en/features/product-analytics)
 - [Pixel and attribution](https://www.scaliente.com/en/features/pixel-attribution)
+- [Stock forecast and supplier invoices](https://www.scaliente.com/en/features/stock-forecast)
+- [Connect Shopify to Claude and ChatGPT (MCP server)](https://www.scaliente.com/en/features/ai-connection)
 - [Reports](https://www.scaliente.com/en/features/reports)
 - [Several stores](https://www.scaliente.com/en/features/multi-shop)
 - [Several currencies](https://www.scaliente.com/en/features/multi-currency)

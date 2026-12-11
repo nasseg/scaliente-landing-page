@@ -39,11 +39,11 @@ describe('what search engines and AI answers read', () => {
         });
     });
 
-    test('llms.txt carries the same plans and never sells the closed-beta Inbox', () => {
+    test('llms.txt carries the same plans and keeps the Inbox out of them', () => {
         const text = fs.readFileSync(path.join(PUBLIC, 'llms.txt'), 'utf8');
         [FREE_PLAN, ...PAID_PLANS].forEach(({ name, monthly }) => expect(text).toMatch(new RegExp(`\\| ${name} \\| €${monthly}`)));
         expect(text.match(/inbox/gi)).toHaveLength(1);
-        expect(text).toContain('closed-beta AI Inbox is not part of any plan');
+        expect(text).toContain('The AI Inbox is not part of any plan');
     });
 
     test.each(['fr', 'en', 'de'])('every %s page shares an image that exists', (lang) => {

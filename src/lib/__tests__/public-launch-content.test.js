@@ -35,9 +35,9 @@ describe('public launch content overlays', () => {
         });
     });
 
-    test('keeps the closed-beta copy unless the launch is switched on', () => {
+    test('shows the launch copy by default and the closed-beta copy when the flag is off', () => {
         const content = { beta: 'Closed beta', publicLaunch: { beta: null } };
-        expect(loadResolver(undefined)(content)).toEqual({ beta: 'Closed beta' });
+        expect(loadResolver(undefined)(content)).toEqual({ beta: null });
         expect(loadResolver('false')(content)).toEqual({ beta: 'Closed beta' });
     });
 });

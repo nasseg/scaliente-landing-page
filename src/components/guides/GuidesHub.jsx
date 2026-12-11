@@ -25,10 +25,10 @@ export default function GuidesHub({ content, navbar, footer, common, lang }) {
     return (
         <div className="min-h-screen bg-navy-950 font-sans text-white selection:bg-orange-500/30">
             <Navbar content={navbar} lang={lang} />
-            <PageHero eyebrow={content.hub.eyebrow} title={content.hub.title} subtitle={content.hub.subtitle} lang={lang} />
+            <PageHero title={content.hub.title} subtitle={content.hub.subtitle} />
 
-            <main data-header-theme="light" className="flow rounded-t-[28px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-t-[40px] sm:px-8 sm:py-28">
-                <div className="mx-auto max-w-[1240px]">
+            <main data-header-theme="light" className="flow bg-paper px-5 py-20 text-zinc-950 sm:px-8 sm:py-28">
+                <div className="mx-auto max-w-[1336px]">
                     <div className="grid gap-8 border-b border-zinc-200 pb-14 lg:grid-cols-[0.7fr_1.3fr]">
                         <p className="text-sm font-semibold text-orange-600">{content.hub.indexLabel}</p>
                         <p className="max-w-3xl text-pretty text-2xl leading-9 tracking-[-0.025em] text-zinc-700">{content.hub.intro}</p>
@@ -68,7 +68,7 @@ export default function GuidesHub({ content, navbar, footer, common, lang }) {
                     </section>
                 </div>
             </main>
-            <Footer content={footer} lang={lang} />
+            <Footer content={footer} navContent={navbar} lang={lang} />
         </div>
     );
 }

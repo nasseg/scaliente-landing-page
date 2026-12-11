@@ -18,18 +18,16 @@ export default function GuideArticle({ page, guides, config, navbar, footer, lan
             <Navbar content={navbar} lang={lang} />
             <article>
                 <PageHero
-                    eyebrow={page.eyebrow}
                     title={page.title}
                     subtitle={page.summary}
-                    lang={lang}
                     before={(
-                        <Link href={`/${lang}/guides`} className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm text-mist transition-colors hover:text-white">
+                        <Link href={`/${lang}/guides`} className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm text-mist transition-colors hover:text-white">
                             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                             {common.backToGuides}
                         </Link>
                     )}
                 >
-                    <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+                    <dl className="mt-7 flex flex-wrap justify-center gap-x-10 gap-y-3 text-sm">
                         {[[common.updatedLabel, page.updated], [common.readTimeLabel, page.readTime]].map(([label, value]) => (
                             <div key={label} className="flex gap-2">
                                 <dt className="text-mist">{label}</dt>
@@ -39,8 +37,8 @@ export default function GuideArticle({ page, guides, config, navbar, footer, lan
                     </dl>
                 </PageHero>
 
-                <div data-header-theme="light" className="rounded-t-[28px] bg-paper px-5 py-16 text-zinc-950 sm:rounded-t-[40px] sm:px-8 sm:py-24">
-                    <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[240px_minmax(0,760px)] lg:justify-between lg:gap-20">
+                <div data-header-theme="light" className="bg-paper px-5 py-16 text-zinc-950 sm:px-8 sm:py-24">
+                    <div className="mx-auto grid max-w-[1336px] gap-12 lg:grid-cols-[240px_minmax(0,760px)] lg:justify-between lg:gap-20">
                         <aside className="lg:sticky lg:top-28 lg:self-start">
                             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">{common.contentsLabel}</p>
                             <nav aria-label={common.contentsLabel} className="mt-5 border-l border-zinc-200">
@@ -113,7 +111,7 @@ export default function GuideArticle({ page, guides, config, navbar, footer, lan
                         </div>
                     </div>
 
-                    <section className="mx-auto mt-20 max-w-[1240px] border-t border-zinc-200 pt-12">
+                    <section className="mx-auto mt-20 max-w-[1336px] border-t border-zinc-200 pt-12">
                         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">{common.relatedLabel}</p>
                         <div className="mt-7 grid gap-px overflow-hidden rounded-[18px] border border-zinc-200 bg-zinc-200 md:grid-cols-3">
                             {related.map((item) => (
@@ -127,7 +125,7 @@ export default function GuideArticle({ page, guides, config, navbar, footer, lan
                     </section>
                 </div>
             </article>
-            <Footer content={footer} lang={lang} />
+            <Footer content={footer} navContent={navbar} lang={lang} />
         </div>
     );
 }

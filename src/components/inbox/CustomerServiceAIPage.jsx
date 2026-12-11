@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import {
     ArrowRight,
     BadgeCheck,
@@ -23,7 +22,9 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import WaterRipple from '@/components/media/WaterRipple';
+import CTA from '@/components/CTA';
+import PageHero from '@/components/ui/PageHero';
+import ProofStrip from '@/components/ui/ProofStrip';
 
 const ICONS = {
     BrainCircuit,
@@ -94,66 +95,37 @@ function ProductScreenshot({ src, alt, label, priority = false, dark = false }) 
     );
 }
 
-function Hero({ content }) {
+/** The page's only action: an access to the closed beta, or the activation once it is open. */
+function AccessLink({ href, location, children }) {
     return (
-        <section data-header-theme="dark" data-ripple-stage="" className="relative isolate overflow-hidden bg-navy-950 text-white">
-            <WaterRipple origin={[0.84, 0.46]} reach={1.5} className="water-under-text" />
+        <a href={href} data-analytics="beta_access_click" data-analytics-location={location} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-flame-solid px-6 font-semibold text-white transition-colors hover:bg-flame-deep max-sm:w-full">
+            {children}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+    );
+}
 
-            <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-5 pb-16 pt-32 sm:px-8 sm:pb-20 sm:pt-36 lg:min-h-[760px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:pt-28">
-                <div className="relative z-10 max-w-[720px]">
-                    <Kicker dark>{content.eyebrow}</Kicker>
-                    <h1 className="mt-6 text-balance text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
-                        {content.title}
-                    </h1>
-                    <p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-zinc-300 sm:text-xl">
-                        {content.subtitle}
-                    </p>
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                        <a
-                            href={content.primaryHref}
-                            data-analytics="beta_access_click"
-                            data-analytics-location="inbox_ai_hero"
-                            className="inline-flex min-h-13 items-center justify-center gap-2 rounded-[12px] bg-flame-solid px-6 font-semibold text-white shadow-[0_16px_44px_rgba(255,77,0,.22)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-flame-deep"
-                        >
-                            {content.primaryCta}
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                        <Link
-                            href="#workflow"
-                            className="inline-flex min-h-13 items-center justify-center rounded-[12px] border border-white/[0.15] px-6 font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.05] hover:text-white"
-                        >
-                            {content.secondaryCta}
-                        </Link>
-                    </div>
-                </div>
-
-                <ProductScreenshot
-                    src="/inbox-ai-demo-anonymized.png"
-                    alt={content.visualAlt}
-                    label={content.visualLabel}
-                    priority
-                    dark
-                />
-            </div>
-
-            <div className="relative border-t border-white/[0.09]">
-                <div className="mx-auto grid max-w-[1400px] divide-y divide-white/[0.09] px-5 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:px-8 lg:grid-cols-4">
-                    {content.proof.map((item) => (
-                        <div key={item.label} className="py-5 sm:px-6 first:pl-0 last:pr-0">
-                            <p className="text-xl font-semibold tracking-[-0.025em] text-white">{item.value}</p>
-                            <p className="mt-1 text-xs leading-5 text-mist">{item.label}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
+function Hero({ breadcrumbs, content }) {
+    return (
+        <>
+            <PageHero
+                before={breadcrumbs}
+                title={content.title}
+                subtitle={content.subtitle}
+                description={content.eyebrow}
+                media={<ProductScreenshot src="/inbox-ai-demo-anonymized.png" alt={content.visualAlt} label={content.visualLabel} priority dark />}
+            >
+                <div className="mt-7 max-sm:w-full"><AccessLink href={content.primaryHref} location="inbox_ai_hero">{content.primaryCta}</AccessLink></div>
+            </PageHero>
+            <ProofStrip items={content.proof} />
+        </>
     );
 }
 
 function ProblemSection({ content }) {
     return (
-        <section data-header-theme="light" className="rounded-[26px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[38px] sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+        <section data-header-theme="light" className="bg-paper px-5 py-20 text-ink sm:px-8 sm:py-28">
+            <div className="mx-auto max-w-[1336px]">
                 <SectionIntro eyebrow={content.eyebrow} title={content.title} description={content.description} />
                 <div className="mt-16 grid border-y border-zinc-200 lg:grid-cols-3">
                     {content.items.map((item, index) => {
@@ -178,7 +150,7 @@ function ProblemSection({ content }) {
 function WorkflowSection({ content }) {
     return (
         <section id="workflow" data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+            <div className="mx-auto max-w-[1336px]">
                 <SectionIntro dark eyebrow={content.eyebrow} title={content.title} description={content.description} />
                 <div className="mt-16 grid border-t border-white/[0.12] lg:grid-cols-4">
                     {content.steps.map((step, index) => {
@@ -207,8 +179,8 @@ function WorkflowSection({ content }) {
 
 function ContextSection({ content }) {
     return (
-        <section data-header-theme="light" className="rounded-[26px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[38px] sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+        <section data-header-theme="light" className="bg-paper px-5 py-20 text-ink sm:px-8 sm:py-28">
+            <div className="mx-auto max-w-[1336px]">
                 <div className="grid items-start gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
                     <div className="lg:sticky lg:top-28">
                         <Kicker>{content.eyebrow}</Kicker>
@@ -242,8 +214,8 @@ function ContextSection({ content }) {
 
 function ControlSection({ content }) {
     return (
-        <section data-header-theme="dark" data-ripple-stage="" className="relative isolate overflow-hidden bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
-            <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+        <section data-header-theme="dark" className="relative isolate overflow-hidden bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
+            <div className="relative mx-auto grid max-w-[1336px] items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
                 <ProductScreenshot src="/inbox-ai-risk-review-anonymized.png" alt={content.visualAlt} label={content.visualLabel} dark />
                 <div>
                     <Kicker dark>{content.eyebrow}</Kicker>
@@ -267,8 +239,8 @@ function ControlSection({ content }) {
 
 function TeamSection({ content }) {
     return (
-        <section data-header-theme="light" className="rounded-[26px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[38px] sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+        <section data-header-theme="light" className="bg-paper px-5 py-20 text-ink sm:px-8 sm:py-28">
+            <div className="mx-auto max-w-[1336px]">
                 <SectionIntro eyebrow={content.eyebrow} title={content.title} description={content.description} />
                 <div className="mt-16 grid border-y border-zinc-200 md:grid-cols-2 lg:grid-cols-3">
                     {content.items.map((item, index) => {
@@ -293,7 +265,7 @@ function TeamSection({ content }) {
 function LearningSection({ content }) {
     return (
         <section data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+            <div className="mx-auto max-w-[1336px]">
                 <SectionIntro dark eyebrow={content.eyebrow} title={content.title} description={content.description} />
                 <div className="mt-16 grid border-y border-white/[0.12] lg:grid-cols-2">
                     <div className="py-8 lg:border-r lg:border-white/[0.12] lg:pr-12">
@@ -330,8 +302,8 @@ function LearningSection({ content }) {
 
 function AvailabilityAndFaq({ availability, faq }) {
     return (
-        <section id="pricing" data-header-theme="light" className="rounded-[26px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[38px] sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+        <section id="pricing" data-header-theme="light" className="bg-paper px-5 py-20 text-ink sm:px-8 sm:py-28">
+            <div className="mx-auto max-w-[1336px]">
                 <div className="grid gap-16 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
                     <div>
                         <Kicker>{availability.eyebrow}</Kicker>
@@ -379,39 +351,12 @@ function AvailabilityAndFaq({ availability, faq }) {
     );
 }
 
-function FinalCta({ content }) {
-    return (
-        <section data-header-theme="dark" data-ripple-stage="" className="relative isolate overflow-hidden bg-navy-950 px-5 py-24 text-white sm:px-8 sm:py-32">
-            <WaterRipple origin={[0.84, 0.5]} reach={1.9} className="water-under-text" />
-            <div className="relative mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-                <div>
-                    <Kicker dark>{content.eyebrow}</Kicker>
-                    <h2 className="mt-6 max-w-4xl text-balance text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.035em]">{content.title}</h2>
-                    <p className="mt-6 max-w-2xl text-lg leading-8 text-mist">{content.subtitle}</p>
-                </div>
-                <div className="lg:justify-self-end">
-                    <a
-                        href={content.href}
-                        data-analytics="beta_access_click"
-                        data-analytics-location="inbox_ai_final"
-                        className="inline-flex min-h-14 items-center justify-center gap-2 rounded-[12px] bg-flame-solid px-7 font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-flame-deep"
-                    >
-                        {content.button}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                    <p className="mt-4 max-w-sm text-sm leading-6 text-mist">{content.note}</p>
-                </div>
-            </div>
-        </section>
-    );
-}
-
-export default function CustomerServiceAIPage({ page, navbar, footer, lang }) {
+export default function CustomerServiceAIPage({ breadcrumbs, page, navbar, footer, lang }) {
     return (
         <div className="min-h-screen bg-navy-950 font-sans selection:bg-orange-500/30">
             <Navbar content={navbar} lang={lang} />
-            <Hero content={page.hero} />
-            <main className="flow space-y-3 bg-navy-950 pb-3">
+            <Hero breadcrumbs={breadcrumbs} content={page.hero} />
+            <main className="flow bg-paper">
                 <ProblemSection content={page.problem} />
                 <WorkflowSection content={page.workflow} />
                 <ContextSection content={page.context} />
@@ -419,9 +364,12 @@ export default function CustomerServiceAIPage({ page, navbar, footer, lang }) {
                 <TeamSection content={page.team} />
                 <LearningSection content={page.learning} />
                 <AvailabilityAndFaq availability={page.availability} faq={page.faq} />
-                <FinalCta content={page.finalCta} />
             </main>
-            <Footer content={footer} lang={lang} />
+            <CTA
+                content={{ title: page.finalCta.title, subtitle: page.finalCta.subtitle, noCard: page.finalCta.note }}
+                action={<AccessLink href={page.finalCta.href} location="inbox_ai_final">{page.finalCta.button}</AccessLink>}
+            />
+            <Footer content={footer} navContent={navbar} lang={lang} />
         </div>
     );
 }

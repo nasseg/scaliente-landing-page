@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Navbar from '@/components/Navbar';
+import { COMPARISON_PAGES } from '@/lib/comparison-pages';
+import { FEATURE_SLUGS } from '@/lib/feature-page-visuals';
 
 jest.mock('@/components/LanguageSelector', () => function LanguageSelectorMock() {
     return <button type="button">FR</button>;
@@ -27,8 +29,8 @@ beforeEach(() => {
 
 const content = {
     features: 'Features', comparison: 'Compare', pricing: 'Pricing', faq: 'FAQ',
-    login: 'Login', freeTrial: 'Free trial', openMenu: 'Open menu', closeMenu: 'Close menu',
-    dropdown: {},
+    resources: 'Resources', login: 'Login', freeTrial: 'Free trial', openMenu: 'Open menu', closeMenu: 'Close menu',
+    navigationLabel: 'Main navigation', mobileMenuLabel: 'Main menu',
 };
 
 test('focuses and traps the mobile menu, then restores focus on Escape', async () => {
@@ -62,10 +64,10 @@ test('updates its theme when the top observer crosses a light section', async ()
     });
 });
 
-test('opens the desktop product menu on hover and closes it after the pointer leaves', () => {
+test('opens the features menu on hover and closes it after the pointer leaves', () => {
     jest.useFakeTimers();
     render(<Navbar content={content} lang="fr" />);
-    const menuRegion = screen.getByTestId('desktop-product-menu');
+    const menuRegion = screen.getByTestId('menu-features');
     const trigger = screen.getByRole('button', { name: 'Features' });
 
     fireEvent.pointerEnter(menuRegion);
@@ -77,4 +79,31 @@ test('opens the desktop product menu on hover and closes it after the pointer le
     act(() => jest.advanceTimersByTime(1));
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     jest.useRealTimers();
+});
+
+test('links every feature, tool and comparison page', () => {
+    const { container } = render(<Navbar content={content} lang="fr" />);
+    const hrefs = [...container.querySelectorAll('a[href^="/fr/"]')].map((link) => link.getAttribute('href'));
+    FEATURE_SLUGS.forEach((slug) => expect(hrefs).toContain(`/fr/features/${slug}`));
+    Object.keys(COMPARISON_PAGES).forEach((slug) => expect(hrefs).toContain(`/fr/compare/${slug}`));
+    ['guides', 'tools/roas-calculator', 'affiliate'].forEach((path) => expect(hrefs).toContain(`/fr/${path}`));
+});
+
+test('takes back the tone of the outer section once an inner one has gone by', async () => {
+    render(
+        <>
+            <Navbar content={content} lang="fr" />
+            <div data-header-theme="light" data-testid="outer">
+                <div data-header-theme="dark" data-testid="inner" />
+            </div>
+        </>
+    );
+    const [outer, inner] = [screen.getByTestId('outer'), screen.getByTestId('inner')];
+    const observer = global.__headerObservers.find(({ elements }) => elements.includes(inner));
+    const bar = screen.getByRole('navigation');
+
+    act(() => observer.callback([{ isIntersecting: true, target: outer }, { isIntersecting: true, target: inner }]));
+    await waitFor(() => expect(bar).toHaveAttribute('data-theme', 'dark'));
+    act(() => observer.callback([{ isIntersecting: false, target: inner }]));
+    await waitFor(() => expect(bar).toHaveAttribute('data-theme', 'light'));
 });

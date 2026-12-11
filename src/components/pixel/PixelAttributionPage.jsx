@@ -1,11 +1,7 @@
-import ClipPlayer from '@/components/media/ClipPlayer';
 import CTA from '@/components/CTA';
 import StickyMobileCTA from '@/components/StickyMobileCTA';
-import Link from 'next/link';
 import {
     Activity,
-    ArrowDownRight,
-    ArrowRight,
     BadgeCheck,
     BarChart3,
     Check,
@@ -25,7 +21,9 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import WaterRipple from '@/components/media/WaterRipple';
+import HeroClip from '@/components/media/HeroClip';
+import PageHero from '@/components/ui/PageHero';
+import ProofStrip from '@/components/ui/ProofStrip';
 
 const ICONS = {
     Activity,
@@ -72,55 +70,26 @@ function SectionIntro({ eyebrow, title, description, dark = false }) {
     );
 }
 
-function PixelHero({ content, clip, player, lang }) {
+function PixelHero({ breadcrumbs, content, clip, player, lang }) {
     return (
-        <section data-header-theme="dark" data-ripple-stage="" className="relative isolate overflow-hidden bg-navy-950 text-white">
-            <WaterRipple reach={1.8} />
-
-            <div className="relative mx-auto grid max-w-[1400px] items-center gap-14 px-5 pb-20 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:min-h-[760px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:pt-28">
-                <div className="relative z-10 max-w-[760px]">
-                    <Kicker dark>{content.eyebrow}</Kicker>
-                    <h1 className="mt-6 text-balance text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
-                        {content.title}
-                    </h1>
-                    <p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-zinc-300 sm:text-xl">{content.subtitle}</p>
-                    <p className="mt-3 max-w-xl text-sm leading-6 text-mist sm:text-base">{content.note}</p>
-                    <p className="mt-5 inline-flex items-center gap-2 border-l-2 border-orange-500 pl-3 text-sm font-semibold text-orange-200">
-                        <BadgeCheck className="h-4 w-4 shrink-0 text-orange-400" aria-hidden="true" />
-                        {content.offer}
-                    </p>
-
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                        <a href={SHOPIFY_APP_URL} data-analytics="primary_cta_click" data-analytics-location="pixel_hero" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-[12px] bg-flame-solid px-6 font-semibold text-white shadow-[0_16px_44px_rgba(255,77,0,.24)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-flame-deep">
-                            {content.primaryCta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                        <Link href="#how-it-works" className="inline-flex min-h-13 items-center justify-center rounded-[12px] border border-white/[0.15] px-6 font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.05] hover:text-white">
-                            {content.secondaryCta}
-                        </Link>
-                    </div>
-                </div>
-
-                <ClipPlayer name={clip.name} lang={lang} alt={clip.alt} labels={player} priority sizes="(min-width: 1024px) 55vw, 100vw" className="rounded-2xl border border-white/10" />
-            </div>
-
-            <div className="relative border-t border-white/[0.09]">
-                <div className="mx-auto grid max-w-[1400px] divide-y divide-white/[0.09] px-5 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:px-8 lg:grid-cols-4">
-                    {content.proof.map((item) => (
-                        <div key={item.label} className="py-5 sm:px-6 first:pl-0 last:pr-0">
-                            <p className="text-xl font-semibold tracking-[-0.025em] text-white">{item.value}</p>
-                            <p className="mt-1 text-xs leading-5 text-mist">{item.label}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
+        <>
+            <PageHero
+                before={breadcrumbs}
+                title={content.title}
+                subtitle={content.subtitle}
+                description={content.note}
+                action={{ label: content.primaryCta, note: content.offer, location: 'pixel_hero' }}
+                media={<HeroClip clip={clip} player={player} lang={lang} />}
+            />
+            <ProofStrip items={content.proof} />
+        </>
     );
 }
 
 function Architecture({ content }) {
     return (
-        <section id="how-it-works" data-header-theme="light" className="rounded-[26px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[38px] sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+        <section id="how-it-works" data-header-theme="light" className="bg-paper px-5 py-20 text-ink sm:px-8 sm:py-28">
+            <div className="mx-auto max-w-[1336px]">
                 <SectionIntro eyebrow={content.eyebrow} title={content.title} description={content.description} />
                 <div className="mt-16 grid overflow-hidden border-y border-zinc-200 lg:grid-cols-4">
                     {content.steps.map((step, index) => {
@@ -146,7 +115,7 @@ function Architecture({ content }) {
 function EventLedger({ content }) {
     return (
         <section data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+            <div className="mx-auto max-w-[1336px]">
                 <SectionIntro dark eyebrow={content.eyebrow} title={content.title} description={content.description} />
                 <div className="mt-16 grid border-t border-white/[0.12] sm:grid-cols-2 lg:grid-cols-5">
                     {content.items.map((item, index) => (
@@ -167,8 +136,8 @@ function EventLedger({ content }) {
 
 function ModelSection({ content }) {
     return (
-        <section data-header-theme="light" className="rounded-[26px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[38px] sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+        <section data-header-theme="light" className="bg-paper px-5 py-20 text-ink sm:px-8 sm:py-28">
+            <div className="mx-auto max-w-[1336px]">
                 <SectionIntro eyebrow={content.eyebrow} title={content.title} description={content.description} />
                 <div className="mt-16 grid border-t border-zinc-200 md:grid-cols-2 lg:grid-cols-3">
                     {content.items.map((item, index) => (
@@ -197,7 +166,7 @@ function ModelSection({ content }) {
 function ProfitDifference({ content }) {
     return (
         <section data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+            <div className="mx-auto max-w-[1336px]">
                 <SectionIntro dark eyebrow={content.eyebrow} title={content.title} description={content.description} />
                 <div className="mt-16 grid border-y border-white/[0.12] lg:grid-cols-2">
                     <div className="py-8 lg:border-r lg:border-white/[0.12] lg:pr-12">
@@ -223,8 +192,8 @@ function ProfitDifference({ content }) {
 
 function SetupAndFaq({ setup, faq }) {
     return (
-        <section data-header-theme="light" className="rounded-[26px] bg-paper px-5 py-20 text-zinc-950 sm:rounded-[38px] sm:px-8 sm:py-28">
-            <div className="mx-auto max-w-[1240px]">
+        <section data-header-theme="light" className="bg-paper px-5 py-20 text-ink sm:px-8 sm:py-28">
+            <div className="mx-auto max-w-[1336px]">
                 <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
                     <div>
                         <Kicker>{setup.eyebrow}</Kicker>
@@ -258,13 +227,12 @@ function SetupAndFaq({ setup, faq }) {
     );
 }
 
-export default function PixelAttributionPage({ page, dict, clip, lang }) {
+export default function PixelAttributionPage({ breadcrumbs, page, dict, clip, lang }) {
     return (
         <div className="min-h-screen bg-navy-950 font-sans selection:bg-orange-500/30">
             <Navbar content={dict.navbar} lang={lang} />
-            <PixelHero content={page.hero} clip={clip} player={dict.home.player} lang={lang} />
-            <div data-hero-end="" />
-            <main className="flow space-y-3 bg-navy-950 pb-3">
+            <PixelHero breadcrumbs={breadcrumbs} content={page.hero} clip={clip} player={dict.home.player} lang={lang} />
+            <main className="flow bg-paper">
                 <Architecture content={page.architecture} />
                 <EventLedger content={page.events} />
                 <ModelSection content={page.models} />
@@ -272,7 +240,7 @@ export default function PixelAttributionPage({ page, dict, clip, lang }) {
                 <SetupAndFaq setup={page.setup} faq={page.faq} />
             </main>
             <CTA content={{ ...dict.cta, title: page.finalCta.title, subtitle: page.finalCta.subtitle }} />
-            <Footer content={dict.footer} lang={lang} />
+            <Footer content={dict.footer} navContent={dict.navbar} lang={lang} />
             <StickyMobileCTA label={dict.hero.ctaStart} />
         </div>
     );

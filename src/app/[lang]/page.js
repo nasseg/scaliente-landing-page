@@ -13,6 +13,7 @@ import Footer from '@/components/Footer';
 import StickyMobileCTA from '@/components/StickyMobileCTA';
 import { CONTENT_UPDATED, FILM_PUBLISHED, FILM_YOUTUBE_IDS, SITE_URL, localizedUrl } from '@/lib/site';
 import { FREE_PLAN, PAID_PLANS } from '@/lib/plans';
+import { buildFaqSchema } from '@/lib/faq-schema';
 import { RATING } from '@/lib/rating';
 import { resolvePublicLaunchContent } from '@/lib/public-launch-content';
 
@@ -101,16 +102,7 @@ export default async function Home({ params }) {
     ],
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage: lang,
-    mainEntity: faqQuestions.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  };
+  const faqSchema = buildFaqSchema(lang, faqQuestions);
 
   return (
     <div className="home min-h-screen font-sans selection:bg-white/25">
@@ -135,7 +127,6 @@ export default async function Home({ params }) {
       {/* The product, on the film's navy ground */}
       <div data-header-theme="dark">
         <HomeHero content={dict.hero} player={home.player} lang={lang} />
-        <div data-hero-end />
         <FeatureSection
           id="profit-truth"
           content={home.profit}
@@ -170,7 +161,7 @@ export default async function Home({ params }) {
         <CTA content={dict.cta} />
       </div>
 
-      <Footer content={dict.footer} lang={lang} />
+      <Footer content={dict.footer} navContent={dict.navbar} lang={lang} />
       <StickyMobileCTA label={dict.hero.ctaStart} />
     </div>
   );

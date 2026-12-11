@@ -59,7 +59,7 @@ export default function AffiliateForm({ content, lang = 'fr' }) {
     const change = (event) => setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
 
     return (
-        <div className="mx-auto grid max-w-[1120px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+        <div className="mx-auto grid max-w-[1336px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
             <div>
                 <p className="text-sm font-semibold text-orange-600">05 / Candidature</p>
                 <h2 className="mt-6 text-balance text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{content?.form?.title}</h2>

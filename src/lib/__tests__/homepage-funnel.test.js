@@ -151,8 +151,8 @@ describe('verified review content is immutable during the redesign', () => {
     });
 
     test('keeps the three structured-data blocks of the home page', () => {
-        ['"SoftwareApplication"', '"HowTo"', '"FAQPage"'].forEach((type) => {
-            expect(pageSource).toContain(`"@type": ${type}`);
+        ['"@type": "SoftwareApplication"', '"@type": "HowTo"', 'buildFaqSchema(lang, faqQuestions)'].forEach((block) => {
+            expect(pageSource).toContain(block);
         });
     });
 });

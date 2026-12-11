@@ -19,12 +19,12 @@ describe('AI customer service landing page', () => {
 
         expect(route).toContain("slug === 'ai-customer-service'");
         expect(route).toContain('CustomerServiceAIPage');
-        expect(route).toContain('FAQPage');
-        expect(route).toContain('BreadcrumbList');
+        expect(route).toContain('buildFaqSchema(lang');
+        expect(route).toContain('featureTrail(dict, lang, slug)');
         expect(route).toContain('SoftwareApplication');
         expect(route).toContain('resolvePublicLaunchContent');
         expect(route).toContain('INBOX_PUBLIC');
-        expect(sitemap).toContain("'/features/ai-customer-service'");
+        expect(sitemap).toContain('FEATURE_SLUGS.map');
     });
 
     test('the page is server-rendered and uses only real anonymised Inbox captures', () => {

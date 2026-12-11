@@ -10,7 +10,7 @@ export default function AffiliateTerms({ content }) {
     ];
 
     return (
-        <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div className="mx-auto grid max-w-[1336px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
             <div>
                 <h2 className="text-balance text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{content?.features?.title}</h2>
                 <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-zinc-200 bg-zinc-200">

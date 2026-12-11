@@ -16,7 +16,7 @@ const CTAButton = ({
         lg: 'min-h-14 px-7 py-4 text-base',
     };
     const variants = {
-        primary: 'bg-flame-solid text-white hover:bg-flame-deep active:bg-flame-deep shadow-[0_14px_35px_-18px_rgba(255,77,0,0.9)] hover:-translate-y-0.5',
+        primary: 'bg-flame-solid text-white hover:bg-flame-deep active:bg-flame-deep hover:-translate-y-0.5',
         secondary: 'border border-white/20 bg-black/20 text-white hover:border-white/45 hover:bg-white/[0.06]',
         ghost: 'border border-zinc-300 text-zinc-900 hover:border-zinc-900 hover:bg-zinc-900 hover:text-white',
     };

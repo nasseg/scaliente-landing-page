@@ -1,6 +1,6 @@
 export default function AffiliateFAQ({ content }) {
     return (
-        <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+        <div className="mx-auto grid max-w-[1336px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
             <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">{content?.faq?.title}</h2>
             <div className="border-t border-white/[0.12]">
                 {(content?.faq?.items || []).map((item) => (

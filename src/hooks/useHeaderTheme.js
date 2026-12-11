@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
+const BAR_HEIGHT = 56;
+
+/** The tone of the section under the header. A themed section inside another one wins while it is there. */
 export default function useHeaderTheme() {
     const [theme, setTheme] = useState('dark');
 
@@ -9,16 +12,13 @@ export default function useHeaderTheme() {
         const regions = [...document.querySelectorAll('[data-header-theme]')];
         if (!regions.length || typeof IntersectionObserver === 'undefined') return undefined;
 
-        const bottomMargin = Math.max(0, window.innerHeight - 56);
+        const under = new Set();
         const observer = new IntersectionObserver((entries) => {
-            const active = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top))[0];
-
-            if (active) {
-                setTheme(active.target.dataset.headerTheme === 'light' ? 'light' : 'dark');
-            }
-        }, { rootMargin: `0px 0px -${bottomMargin}px 0px`, threshold: 0 });
+            entries.forEach(({ target, isIntersecting }) => under[isIntersecting ? 'add' : 'delete'](target));
+            // Document order puts an inner section after the one around it.
+            const active = regions.filter((region) => under.has(region)).at(-1);
+            if (active) setTheme(active.dataset.headerTheme === 'light' ? 'light' : 'dark');
+        }, { rootMargin: `0px 0px -${Math.max(0, window.innerHeight - BAR_HEIGHT)}px 0px`, threshold: 0 });
 
         regions.forEach((region) => observer.observe(region));
         return () => observer.disconnect();

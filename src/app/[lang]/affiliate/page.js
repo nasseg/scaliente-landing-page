@@ -60,7 +60,7 @@ export default async function AffiliatePage({ params }) {
             />
             <Navbar content={dict.navbar} common={dict.common} lang={lang} isHomePage={false} />
 
-            <AffiliateHero content={content} lang={lang} />
+            <AffiliateHero content={content} />
 
             {/* Alternating sections: light / frosted dark */}
             <div className="alternating-sections">
@@ -100,7 +100,7 @@ export default async function AffiliatePage({ params }) {
                 </Section>
             </div>
 
-            <Footer content={dict.footer} lang={lang} />
+            <Footer content={dict.footer} navContent={dict.navbar} lang={lang} />
         </div>
     );
 }

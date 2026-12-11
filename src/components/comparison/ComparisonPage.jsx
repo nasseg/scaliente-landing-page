@@ -1,22 +1,16 @@
 import ContentPageLayout from '@/components/layouts/ContentPageLayout';
 import ComparisonContent from '@/components/ComparisonContent';
-import { buildComparisonBreadcrumb, COMPARISON_PAGES } from '@/lib/comparison-pages';
+import { COMPARISON_PAGES } from '@/lib/comparison-pages';
 
 export default function ComparisonPage({ dict, lang, slug }) {
     const config = COMPARISON_PAGES[slug];
     const content = dict[config.dictionaryKey];
-    const title = content?.meta?.title || `Scaliente vs ${config.competitorName}`;
 
     return (
-        <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(buildComparisonBreadcrumb({ lang, slug, title })) }}
-            />
             <ContentPageLayout
                 lang={lang}
                 dict={dict}
-                heroEyebrow={`Scaliente / ${config.competitorName}`}
+                trail={[{ label: dict.navbar.groups.compare, href: `/${lang}/compare/${slug}` }, { label: `Scaliente vs ${config.competitorName}`, href: `/${lang}/compare/${slug}` }]}
                 heroTitle={content?.hero?.title}
                 heroSubtitle={content?.hero?.subtitle}
                 heroDescription={content?.hero?.description}
@@ -24,6 +18,5 @@ export default function ComparisonPage({ dict, lang, slug }) {
             >
                 <ComparisonContent content={content} competitorName={config.competitorName} lang={lang} slug={slug} />
             </ContentPageLayout>
-        </>
     );
 }

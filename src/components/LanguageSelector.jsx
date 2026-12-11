@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Globe, Check } from 'lucide-react';
 
 const languages = [
@@ -12,16 +13,11 @@ const languages = [
 const LanguageSelector = ({ currentLang, position = 'bottom', theme = 'dark' }) => {
     const [isOpen, setIsOpen] = useState(false);
     const pathname = usePathname();
-    const router = useRouter();
     const dropdownRef = useRef(null);
 
     const isLight = theme === 'light';
 
-    const handleLanguageChange = (langCode) => {
-        setIsOpen(false);
-        if (langCode === currentLang) return;
-        router.push(pathname.replace(`/${currentLang}`, `/${langCode}`));
-    };
+    const inLanguage = (code) => (pathname || `/${currentLang}`).replace(`/${currentLang}`, `/${code}`);
 
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -57,15 +53,16 @@ const LanguageSelector = ({ currentLang, position = 'bottom', theme = 'dark' }) 
             {isOpen && (
                 <ul
                     className={`absolute ${position === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'} right-0 z-50 w-40 overflow-hidden rounded-xl border py-1 shadow-xl ${
-                        isLight ? 'border-zinc-200 bg-white' : 'border-white/10 bg-[var(--nav-dark,#111113)]'
+                        isLight ? 'border-zinc-200 bg-white' : 'border-white/10 bg-navy-900'
                     }`}
                 >
                     {languages.map((language) => (
                         <li key={language.code}>
-                            <button
-                                type="button"
+                            <Link
+                                href={inLanguage(language.code)}
+                                hrefLang={language.code}
                                 lang={language.code}
-                                onClick={() => handleLanguageChange(language.code)}
+                                onClick={() => setIsOpen(false)}
                                 aria-current={currentLang === language.code ? 'true' : undefined}
                                 className={`flex min-h-11 w-full items-center justify-between px-4 text-left text-sm transition-colors ${
                                     isLight ? 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950' : 'text-zinc-200 hover:bg-white/[0.06] hover:text-white'
@@ -73,7 +70,7 @@ const LanguageSelector = ({ currentLang, position = 'bottom', theme = 'dark' }) 
                             >
                                 {language.label}
                                 {currentLang === language.code && <Check size={14} aria-hidden="true" />}
-                            </button>
+                            </Link>
                         </li>
                     ))}
                 </ul>

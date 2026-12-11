@@ -79,17 +79,16 @@ export default async function RoasCalculatorPage({ params }) {
             <PageHero
                 title={dict.calculator?.hero?.title}
                 subtitle={dict.calculator?.hero?.subtitle}
-                lang={lang}
             />
 
             {/* Calculator */}
             <div data-header-theme="light" className="bg-paper text-zinc-900">
-                <RoasCalculator content={dict.calculator} common={dict.common} lang={lang} />
+                <RoasCalculator content={dict.calculator} common={dict.common} />
             </div>
 
             {/* SEO Content */}
             <div data-header-theme="light" className="bg-paper px-5 py-20 text-zinc-900 sm:px-8 sm:py-28">
-                <div className="mx-auto grid max-w-[1180px] gap-10 border-t border-zinc-200 pt-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+                <div className="mx-auto grid max-w-[1336px] gap-10 border-t border-zinc-200 pt-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
                     <h2 className="text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em]">{dict.calculator?.seo?.title}</h2>
                     <div className="space-y-5 text-lg leading-8 text-zinc-600">
                         <p>{dict.calculator?.seo?.p1}</p>
@@ -101,7 +100,7 @@ export default async function RoasCalculatorPage({ params }) {
 
             {/* CTA */}
             <div data-header-theme="dark" className="bg-navy-950 px-5 py-20 text-white sm:px-8 sm:py-28">
-                <div className="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+                <div className="mx-auto grid max-w-[1336px] gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
                     <div>
                         <h2 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl">{dict.calculator?.cta?.title}</h2>
                         <p className="mt-6 text-lg text-zinc-400">{dict.calculator?.cta?.subtitle}</p>
@@ -113,7 +112,7 @@ export default async function RoasCalculatorPage({ params }) {
                 </div>
             </div>
 
-            <Footer content={dict.footer} lang={lang} />
+            <Footer content={dict.footer} navContent={dict.navbar} lang={lang} />
         </div>
     );
 }

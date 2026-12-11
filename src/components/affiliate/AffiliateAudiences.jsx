@@ -5,7 +5,7 @@ const ICONS = [Megaphone, PenTool, Building2, Store];
 export default function AffiliateAudiences({ content }) {
     const items = Object.values(content?.audiences?.items || {});
     return (
-        <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-[1336px] px-5 py-20 sm:px-8 sm:py-28">
             <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
                 <p className="text-sm font-semibold text-orange-400">03 / Profils</p>
                 <h2 className="max-w-4xl text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">{content?.audiences?.title}</h2>

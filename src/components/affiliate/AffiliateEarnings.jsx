@@ -1,6 +1,6 @@
 export default function AffiliateEarnings({ content }) {
     return (
-        <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-[1336px] px-5 py-20 sm:px-8 sm:py-28">
             <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
                 <div>
                     <p className="text-sm font-semibold text-orange-600">02 / Tiers</p>

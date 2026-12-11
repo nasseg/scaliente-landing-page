@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { writeFile, mkdir } from 'fs/promises';
+import { writeFile,  } from 'fs/promises';
 import { execSync } from 'child_process';
 import path from 'path';
 

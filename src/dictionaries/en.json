@@ -1,4 +1,9 @@
 {
+    "notFound": {
+        "title": "This page does not exist.",
+        "text": "The address has changed or contains a typo.",
+        "home": "Back to the home page"
+    },
     "common": {
         "loading": "Loading...",
         "error": "An error occurred",
@@ -17,40 +22,79 @@
     },
     "navbar": {
         "features": "Features",
+        "resources": "Resources",
         "pricing": "Pricing",
-        "comparison": "Compare",
         "faq": "FAQ",
-        "guides": "Guides",
         "login": "Login",
         "freeTrial": "Install for free",
         "navigationLabel": "Main navigation",
         "mobileMenuLabel": "Main menu",
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
-        "dropdown": {
-            "overviewGroup": "Overview",
-            "acquisitionGroup": "Acquisition",
-            "operationsGroup": "Operations",
-            "profitDashboard": "Profit Dashboard",
-            "profitDashboardDescription": "Revenue, costs and net profit in one place.",
-            "adTracking": "Ad Tracking",
-            "adTrackingDescription": "Match ad spend with sales.",
-            "productAnalytics": "Product Analytics",
-            "productAnalyticsDescription": "Margin and performance by product.",
-            "multiShop": "Multi-Store",
-            "multiShopDescription": "Run multiple stores from one view.",
-            "multiCurrency": "Multi-Currency",
-            "multiCurrencyDescription": "A consistent view in your main currency.",
-            "reports": "Reports",
-            "reportsDescription": "Analyse, compare and export your data.",
-            "pixelAttribution": "Pixel & attribution",
-            "pixelAttributionDescription": "Follow the Shopify journey through checkout.",
-            "aiCustomerService": "AI customer service",
-            "aiCustomerServiceDescription": "Contextual drafts, human control.",
-            "closedBeta": "Closed beta",
-            "roasCalculator": "ROAS Calculator",
-            "roasCalculatorDescription": "Estimate your advertising break-even point."
-        }
+        "groups": {
+            "profit": "Profit",
+            "acquisition": "Advertising",
+            "products": "Products and stock",
+            "ai": "Artificial intelligence",
+            "tools": "Learn and calculate",
+            "compare": "Compare"
+        },
+        "items": {
+            "profit-dashboard": {
+                "label": "Net profit",
+                "text": "Sales, costs and ads on one screen"
+            },
+            "reports": {
+                "label": "P&L statement",
+                "text": "The month, line by line"
+            },
+            "multi-shop": {
+                "label": "Several stores",
+                "text": "Up to 5 stores in one account"
+            },
+            "multi-currency": {
+                "label": "Several currencies",
+                "text": "Converted at the day’s rate"
+            },
+            "ad-tracking": {
+                "label": "Ads",
+                "text": "Five platforms against your sales"
+            },
+            "pixel-attribution": {
+                "label": "Pixel and attribution",
+                "text": "Where each order comes from"
+            },
+            "product-analytics": {
+                "label": "Margin by product",
+                "text": "What earns, what costs"
+            },
+            "stock-forecast": {
+                "label": "Stock and invoices",
+                "text": "Every product’s stock-out date"
+            },
+            "ai-connection": {
+                "label": "Claude and ChatGPT",
+                "text": "Your AI reads your figures"
+            },
+            "ai-customer-service": {
+                "label": "Customer service",
+                "text": "Replies prepared with context"
+            },
+            "guides": {
+                "label": "Guides",
+                "text": "Profit, ROAS and costs explained"
+            },
+            "roas-calculator": {
+                "label": "ROAS calculator",
+                "text": "Your break-even point, free"
+            },
+            "affiliate": {
+                "label": "Partner program",
+                "text": "Recommend Scaliente"
+            }
+        },
+        "new": "New",
+        "closedBeta": "Closed beta"
     },
     "hero": {
         "title": "Shopify shows your sales.",
@@ -674,6 +718,14 @@
             "button": "Try Scaliente for Free"
         }
     },
+    "featureCommon": {
+        "home": "Home",
+        "breadcrumb": "Breadcrumb",
+        "faqTitle": "Your questions",
+        "faqSubtitle": "Short answers, checked in the app.",
+        "relatedTitle": "See next",
+        "guide": "Guide"
+    },
     "featurePages": {
         "profitDashboard": {
             "meta": {
@@ -684,6 +736,24 @@
                 "title": "Your net profit, not your revenue.",
                 "subtitle": "See exactly what you keep after every cost. Orders in real time, ad spend refreshed daily."
             },
+            "faq": [
+                {
+                    "q": "Does Shopify already show my profit?",
+                    "a": "Shopify offers margin reports based on the cost per item you enter. Ads bought on Meta, Google or TikTok are not in them. Scaliente takes them out too, along with shipping, payment fees, taxes and your fixed expenses."
+                },
+                {
+                    "q": "What happens when a product cost is missing?",
+                    "a": "Scaliente uses the default cost you have set and marks the product as estimated. The Account health page lists the settings that distort your figures."
+                },
+                {
+                    "q": "Are the figures live?",
+                    "a": "Orders arrive live from Shopify. Ad spend is synchronised once or twice a day, and you can refresh it yourself."
+                }
+            ],
+            "answer": {
+                "q": "How do you calculate the net profit of a Shopify store?",
+                "a": "Start from revenue, then take out product costs, shipping, payment fees, taxes, ad spend and fixed expenses. Example: on €100 of sales, with €35 of products, €8 of shipping, €3 of fees and €30 of ads, €24 is left before taxes and fixed expenses. Scaliente runs this calculation for every order."
+            },
             "problem": {
                 "badge": "The Problem",
                 "title": "Revenue Is Not Profit",
@@ -691,7 +761,7 @@
                 "points": [
                     {
                         "title": "Revenue looks great, profit doesn't",
-                        "description": "Shopify reports gross revenue. It never subtracts your ad spend, product costs, shipping, or payment fees. You think you're profitable until you check your bank account."
+                        "description": "Shopify puts your sales first. Ads bought elsewhere, part of your shipping and your fixed expenses are not there. You think you are profitable until the bank statement arrives."
                     },
                     {
                         "title": "Hidden fees erode your margins",
@@ -773,6 +843,24 @@
                 "title": "Five ad platforms, one profit figure.",
                 "subtitle": "Meta, Google, TikTok, Pinterest and Snapchat matched with your Shopify orders: the ROAS and profit of every campaign."
             },
+            "faq": [
+                {
+                    "q": "What is the difference between ROAS and POAS?",
+                    "a": "ROAS divides attributed sales by ad spend. POAS divides profit by the same spend. With €1,000 of ads, €3,000 of sales and €900 of profit before ads, ROAS is 3 and POAS is 0.9: the campaign loses €100."
+                },
+                {
+                    "q": "How does Scaliente decide a campaign should be cut?",
+                    "a": "It corrects the ROAS declared by the platform with the sales measured on your store, then compares it with your break-even point. Without reliable enough tracking or enough spend, it shows no verdict."
+                },
+                {
+                    "q": "Does Scaliente change my campaigns?",
+                    "a": "No. Scaliente reads your spend and results. You are the one who cuts or scales a campaign, in your ad account."
+                }
+            ],
+            "answer": {
+                "q": "How do you know whether an ad is profitable?",
+                "a": "Compare its ROAS with your own break-even point, not with another store’s. If your costs take 60% of the selling price, €40 is left out of every €100 sold: below a ROAS of 2.5, the campaign loses money. Scaliente works out that threshold from your costs and compares it with every campaign."
+            },
             "problem": {
                 "badge": "The Problem",
                 "title": "Every ad platform counts your sales its own way",
@@ -807,7 +895,7 @@
                 {
                     "icon": "Target",
                     "title": "True ROAS & POAS",
-                    "description": "ROAS based on real revenue, POAS based on actual profit after all costs. No more inflated platform metrics."
+                    "description": "ROAS starts from the sales measured on your store, POAS from the profit after costs."
                 },
                 {
                     "icon": "Activity",
@@ -856,11 +944,29 @@
         "productAnalytics": {
             "meta": {
                 "title": "Shopify profit margin by product | Scaliente",
-                "description": "Analyze the net profit of each product. Identify top performers and money losers in your catalog."
+                "description": "Margin of every Shopify product, variant and collection. See what earns, what costs, and what is left once the ads are paid."
             },
             "hero": {
                 "title": "The margin of every product, not just its sales.",
                 "subtitle": "See which products earn money, which ones cost you, and how many days of stock you have left."
+            },
+            "faq": [
+                {
+                    "q": "Is my best-selling product the most profitable?",
+                    "a": "Not necessarily. A product sold at €50 with €35 of costs earns €15; another sold at €30 with €8 of costs earns €22. Sort your products by margin to see it."
+                },
+                {
+                    "q": "Does the margin include payment fees and VAT?",
+                    "a": "No. Product margin is revenue minus purchase cost minus shipping. Payment fees and taxes are taken out in your net profit."
+                },
+                {
+                    "q": "Can I see the margin of each variant?",
+                    "a": "Yes. The table reads by product, by variant or by collection. A product can belong to several collections, so the collections can add up to more than your revenue."
+                }
+            ],
+            "answer": {
+                "q": "How do you find the margin of a Shopify product?",
+                "a": "The margin of a product is its revenue minus its purchase cost and its shipping. Scaliente calculates it by product, by variant and by collection, with the same costs as your profit. If your Meta ads are tracked, it also shows what is left once the product’s advertising is paid."
             },
             "problem": {
                 "badge": "The Problem",
@@ -883,15 +989,15 @@
             },
             "solution": {
                 "badge": "The Solution",
-                "title": "Net margin per product,",
+                "title": "The margin of every product,",
                 "titleHighlight": "calculated automatically",
-                "description": "Scaliente calculates the real profit of every product by deducting its cost, allocated shipping, and payment fees. See exactly which SKUs drive your bottom line and which ones drag it down."
+                "description": "Scaliente starts from each product’s sales and takes out its purchase cost and its shipping. You see which products carry your result and which ones drag it down."
             },
             "features": [
                 {
                     "icon": "Package",
-                    "title": "Per-product net margin",
-                    "description": "Each product shows its revenue, cost, shipping allocation, fees, and resulting net margin. No manual calculation needed."
+                    "title": "Margin by product",
+                    "description": "Units sold, revenue, purchase cost, shipping and margin, on a single line."
                 },
                 {
                     "icon": "TrendingUp",
@@ -950,6 +1056,24 @@
             "hero": {
                 "title": "Several stores, one profit figure to read.",
                 "subtitle": "Bring up to 5 Shopify stores into one account: 3 with Growth, 5 with Scale."
+            },
+            "faq": [
+                {
+                    "q": "How many stores can I connect?",
+                    "a": "One with Discovery, Lite and Starter, three with Growth and five with Scale."
+                },
+                {
+                    "q": "My stores sell in different currencies. Is the total right?",
+                    "a": "Yes. Every amount is converted into your main currency at European Central Bank rates before being added up."
+                },
+                {
+                    "q": "Can I give my team access?",
+                    "a": "Yes. Starter includes 2 users per store, Growth 5, and Scale has no limit."
+                }
+            ],
+            "answer": {
+                "q": "How do you track several Shopify stores in one place?",
+                "a": "Connect each store to the same Scaliente account: you read the profit of each one, or of all of them together. Every store keeps its own costs, fees and ad accounts. Different currencies are converted before being added up. Growth tracks up to 3 stores, Scale up to 5."
             },
             "problem": {
                 "badge": "The Problem",
@@ -1040,6 +1164,24 @@
                 "title": "You sell in euros and pay in dollars. The profit still adds up.",
                 "subtitle": "Every order and every expense is converted at the European Central Bank rate of the day it happened."
             },
+            "faq": [
+                {
+                    "q": "Where do the exchange rates come from?",
+                    "a": "From the European Central Bank, which publishes them every business day. Scaliente fetches them automatically."
+                },
+                {
+                    "q": "Do my past reports change when the rate moves?",
+                    "a": "No. A past operation keeps the rate of its date."
+                },
+                {
+                    "q": "Do I need to set up currencies?",
+                    "a": "No. Scaliente reads your store’s currency in Shopify and each ad account’s currency on its platform."
+                }
+            ],
+            "answer": {
+                "q": "How do you calculate profit when sales and ads are in different currencies?",
+                "a": "Convert each amount at the rate of the day it happened, then add up. A monthly average skews the result as soon as the rate moves. Scaliente applies to every order and every expense the rate published that day by the European Central Bank, then shows everything in your currency."
+            },
             "problem": {
                 "badge": "The Problem",
                 "title": "Currency Mismatches Corrupt Your Data",
@@ -1129,6 +1271,24 @@
                 "title": "Your P&L statement, ready every month.",
                 "subtitle": "From revenue to net profit, line by line, over any period you choose."
             },
+            "faq": [
+                {
+                    "q": "Can I export my reports?",
+                    "a": "Yes, as CSV from the Lite plan. A finished month can also be downloaded as a PDF."
+                },
+                {
+                    "q": "Can I check my supplier’s invoice?",
+                    "a": "Yes. For a finished month, Scaliente works out what your supplier should have charged, order by order, from the costs you have set."
+                },
+                {
+                    "q": "How far back can I go?",
+                    "a": "30 days with Discovery, 90 days with Lite, and no limit from Starter."
+                }
+            ],
+            "answer": {
+                "q": "What is in a Shopify P&L statement?",
+                "a": "Revenue, then every cost taken out one after the other: products, shipping, payment fees, taxes, ads, fixed expenses. The last line is net profit. Scaliente draws up this statement for the period you choose and checks that every subtotal adds up."
+            },
             "problem": {
                 "badge": "The Problem",
                 "title": "Building Reports Manually Wastes Hours",
@@ -1207,6 +1367,238 @@
             "finalCta": {
                 "title": "Stop wasting hours on manual reports",
                 "subtitle": "Connect Shopify and generate profit reports in seconds."
+            }
+        },
+        "stockForecast": {
+            "meta": {
+                "title": "Shopify stock forecast and supplier invoices | Scaliente",
+                "description": "Days of stock left, stock-out date and quantity to order for every Shopify product. Your supplier invoices are read for you.",
+                "keywords": [
+                    "shopify stock forecast",
+                    "shopify inventory forecasting",
+                    "shopify reorder point",
+                    "supplier invoice ocr",
+                    "shopify out of stock"
+                ]
+            },
+            "hero": {
+                "title": "Know when to reorder, before you run out.",
+                "subtitle": "For every product you track: days of stock left, expected stock-out date and quantity to order."
+            },
+            "answer": {
+                "q": "How do you predict a stock-out on Shopify?",
+                "a": "Divide the stock you have left by your average sales per day. With 120 units and 8 sales a day, you have 15 days; if your supplier delivers in 20, it is already late. Scaliente does this for every product you track and compares the result with your supplier’s lead time."
+            },
+            "problem": {
+                "title": "Running out costs sales, overstocking costs cash",
+                "subtitle": "Both come from the same unanswered question: how many days of stock do I have?",
+                "points": [
+                    {
+                        "title": "A quantity does not tell you when to order",
+                        "description": "A number on its own is not enough. It has to be read against your sales and your supplier’s lead time."
+                    },
+                    {
+                        "title": "Supplier invoices are typed in by hand",
+                        "description": "Line by line, reference by reference. One wrong quantity skews the whole stock."
+                    },
+                    {
+                        "title": "Ads keep running on a sold-out product",
+                        "description": "You pay for clicks to a page with nothing left to buy."
+                    }
+                ]
+            },
+            "solution": {
+                "title": "The stock you have left,",
+                "titleHighlight": "in days",
+                "description": "You declare your opening stock. Scaliente adds your purchases and takes out your Shopify sales. Every figure can be explained line by line."
+            },
+            "features": [
+                {
+                    "icon": "CalendarRange",
+                    "title": "Expected stock-out date",
+                    "description": "Based on the pace of your recent sales, product by product."
+                },
+                {
+                    "icon": "Package",
+                    "title": "Quantity to order",
+                    "description": "From your supplier’s lead time, your safety stock and your ordering cycle."
+                },
+                {
+                    "icon": "FileText",
+                    "title": "Supplier invoices read",
+                    "description": "Drop a PDF or a photo. Scaliente extracts the lines and matches them with your products."
+                },
+                {
+                    "icon": "Shield",
+                    "title": "Nothing without your approval",
+                    "description": "An invoice only enters stock once you have confirmed its lines."
+                },
+                {
+                    "icon": "RefreshCw",
+                    "title": "Corrects itself",
+                    "description": "A cancelled or refunded order updates the stock with nothing to type."
+                },
+                {
+                    "icon": "AlertTriangle",
+                    "title": "Reliability shown",
+                    "description": "A product that is too recent is marked as estimated. Without sales, Scaliente gives no date."
+                }
+            ],
+            "howItWorks": {
+                "title": "Set up in",
+                "titleHighlight": "three steps",
+                "steps": [
+                    {
+                        "title": "Declare your stock",
+                        "description": "Type in the quantities or import a CSV file."
+                    },
+                    {
+                        "title": "Set your supplier’s lead time",
+                        "description": "Delivery time, safety stock, ordering cycle."
+                    },
+                    {
+                        "title": "Order at the right time",
+                        "description": "Products to reorder come first."
+                    }
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Does Scaliente change my quantities in Shopify?",
+                    "a": "No, never. Scaliente can compare its figures with Shopify’s and show you the differences, without changing anything."
+                },
+                {
+                    "q": "How many products can I track?",
+                    "a": "50 variants with Lite, 300 with Starter, 2,000 with Growth, and no limit with Scale. Stock tracking is not included in Discovery."
+                },
+                {
+                    "q": "How many invoices are read each month?",
+                    "a": "5 with Lite, 20 with Starter, 100 with Growth, and no limit with Scale."
+                },
+                {
+                    "q": "Is it useful for dropshipping?",
+                    "a": "Not for products you do not hold: tracking is switched on product by product, and the others never show up in alerts."
+                }
+            ],
+            "finalCta": {
+                "title": "Your next stock-out already has a date.",
+                "subtitle": "Connect Shopify and see how many days each product has left."
+            }
+        },
+        "aiConnection": {
+            "meta": {
+                "title": "Connect Shopify to Claude and ChatGPT (MCP) | Scaliente",
+                "description": "Ask Claude or ChatGPT about your profit, margins, campaigns and stock. Scaliente gives them your figures, read-only.",
+                "keywords": [
+                    "shopify mcp",
+                    "claude shopify",
+                    "chatgpt shopify",
+                    "connect shopify to claude",
+                    "ecommerce mcp server"
+                ]
+            },
+            "hero": {
+                "title": "Ask Claude or ChatGPT for your figures.",
+                "subtitle": "Your AI reads your profit, margins, campaigns and stock in Scaliente. It cannot change anything."
+            },
+            "answer": {
+                "q": "How do you connect a Shopify store to Claude or ChatGPT?",
+                "a": "With an MCP server, the protocol these assistants use to read a tool. Scaliente provides one: you copy its address into your assistant, sign in and allow it to read. Your AI then answers with the same figures as your Scaliente dashboard."
+            },
+            "problem": {
+                "title": "An AI without your figures gives general answers",
+                "subtitle": "It knows e-commerce, not your store.",
+                "points": [
+                    {
+                        "title": "Copying tables takes time",
+                        "description": "Export, paste, explain the columns, then start again next week."
+                    },
+                    {
+                        "title": "Sales alone mislead",
+                        "description": "Without your costs or your ads, the AI comments on revenue, not on profit."
+                    },
+                    {
+                        "title": "Handing over full access is scary",
+                        "description": "You want answers, not an assistant that changes a price."
+                    }
+                ]
+            },
+            "solution": {
+                "title": "Your real figures,",
+                "titleHighlight": "inside your AI",
+                "description": "Scaliente gives your assistant the profit, P&L, campaigns, products and stock of the stores you have access to. Nothing else."
+            },
+            "features": [
+                {
+                    "icon": "CircleDollarSign",
+                    "title": "Profit and P&L",
+                    "description": "“How much did I really make in November?”"
+                },
+                {
+                    "icon": "Target",
+                    "title": "Campaigns",
+                    "description": "“Which Meta campaign should I cut?”"
+                },
+                {
+                    "icon": "Package",
+                    "title": "Products and stock",
+                    "description": "“Which products will run out this month?”"
+                },
+                {
+                    "icon": "Shield",
+                    "title": "Read-only",
+                    "description": "No setting, no cost and no campaign can be changed from your AI."
+                },
+                {
+                    "icon": "Users",
+                    "title": "Your customers stay private",
+                    "description": "Names, emails, phone numbers and addresses are never sent."
+                },
+                {
+                    "icon": "RefreshCw",
+                    "title": "Access cut in one click",
+                    "description": "You see every connected AI and its last reading, and you revoke it whenever you want."
+                }
+            ],
+            "howItWorks": {
+                "title": "Connected in",
+                "titleHighlight": "three steps",
+                "steps": [
+                    {
+                        "title": "Copy the address",
+                        "description": "You will find it in Settings, AI connections."
+                    },
+                    {
+                        "title": "Add it to your assistant",
+                        "description": "Claude, ChatGPT, Cursor or VS Code."
+                    },
+                    {
+                        "title": "Allow, then ask",
+                        "description": "Sign in to Scaliente, check what the AI asks to read, and ask your question."
+                    }
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Which assistants work?",
+                    "a": "Claude (web, app and Claude Code), ChatGPT depending on your OpenAI plan, Cursor and VS Code."
+                },
+                {
+                    "q": "Can my AI change a price or a campaign?",
+                    "a": "No. Access is read-only."
+                },
+                {
+                    "q": "Is it included in my plan?",
+                    "a": "Yes, in every paid plan, from Lite at €39 a month. Discovery does not include it."
+                },
+                {
+                    "q": "What is an MCP server?",
+                    "a": "MCP is an open protocol that lets an assistant read a tool’s data once you have agreed. The server is the tool’s side: here, Scaliente."
+                }
+            ],
+            "finalCta": {
+                "title": "Ask your first question.",
+                "subtitle": "Install Scaliente, choose a paid plan, and connect your assistant in a few minutes."
             }
         },
         "pixelAttribution": {

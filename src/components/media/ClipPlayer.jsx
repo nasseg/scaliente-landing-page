@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import Image, { getImageProps } from 'next/image';
 import { Pause, Play } from 'lucide-react';
 import { canAutoplay, claimClip, registerClip, reportClip } from '@/lib/clipPlayback';
-import WaterRipple from '@/components/media/WaterRipple';
 
 const NEAR_VIEWPORT = '400px 0px';
 const PHONE = '(max-width: 639px)'; // below Tailwind's `sm`, like the square frame
@@ -48,7 +47,6 @@ function Poster({ base, phoneBase, alt, width, height, priority, sizes }) {
  * sources are attached once the page is idle (`priority`), the clip nears the viewport, or the
  * visitor presses play. With `autoplay`, it starts by itself unless the visitor asked for reduced
  * motion or data saving. `phoneName` is the same clip composed in a square: phones get it instead.
- * With `melt`, the edges dissolve into the water behind (WaterRipple) instead of showing a frame.
  */
 export default function ClipPlayer({
     name,
@@ -61,7 +59,6 @@ export default function ClipPlayer({
     autoplay = true,
     priority = false,
     sizes = '(min-width: 1024px) 50vw, 100vw',
-    melt = false,
     className = '',
 }) {
     const id = useId();
@@ -138,8 +135,7 @@ export default function ClipPlayer({
     const idle = !revealed && needsVisitor;
 
     return (
-        <div ref={rootRef} data-ripple-source="" className={`relative ${phoneBase ? 'aspect-square sm:aspect-video' : 'aspect-video'} ${melt ? '' : 'overflow-hidden bg-navy-900'} ${className}`}>
-            <div className={melt ? 'melt absolute inset-0' : 'contents'}>
+        <div ref={rootRef} className={`relative ${phoneBase ? 'aspect-square sm:aspect-video' : 'aspect-video'} overflow-hidden bg-navy-900 ${className}`}>
             <Poster base={base} phoneBase={phoneBase} alt={alt} width={width} height={height} priority={priority} sizes={sizes} />
             {attached && (
                 <video
@@ -163,7 +159,6 @@ export default function ClipPlayer({
                     <source src={`${base}.mp4`} type="video/mp4" />
                 </video>
             )}
-            </div>
             {showControl && (
                 <button
                     type="button"

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import ClipPlayer from '@/components/media/ClipPlayer';
-import WaterRipple from '@/components/media/WaterRipple';
 
 /**
  * One product capability: what it settles, in words, beside the clip that shows it.
@@ -13,8 +12,7 @@ export default function FeatureSection({ id, content, clip, link, player, lang, 
     const textColumn = flip ? 'lg:col-start-8' : 'lg:col-start-1';
 
     return (
-        <section id={id} data-ripple-stage="" aria-labelledby={`${id}-title`} className="relative isolate overflow-hidden border-t border-white/[0.08] py-20 text-white sm:py-28">
-            <WaterRipple reach={1.25} force={0.8} />
+        <section id={id} aria-labelledby={`${id}-title`} className="relative isolate overflow-hidden border-t border-white/[0.08] py-20 text-white sm:py-28">
             <div className="mx-auto grid w-full max-w-[1400px] gap-y-8 px-5 sm:px-8 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-14 lg:gap-y-0">
                 <div className={`rise lg:col-span-5 lg:row-start-1 lg:self-end ${textColumn}`}>
                     {content?.badge && (
@@ -24,7 +22,7 @@ export default function FeatureSection({ id, content, clip, link, player, lang, 
                     <p className="mt-5 text-pretty text-base leading-7 text-mist sm:text-lg sm:leading-8">{content?.description}</p>
                 </div>
 
-                <div className={`surface min-w-0 lg:col-span-7 lg:row-span-2 lg:row-start-1 lg:self-center ${flip ? 'lg:col-start-1' : 'lg:col-start-6'}`}>
+                <div className={`surface relative min-w-0 lg:col-span-7 lg:row-span-2 lg:row-start-1 lg:self-center ${flip ? 'lg:col-start-1' : 'lg:col-start-6'}`}>
                     <ClipPlayer
                         name={clip}
                         lang={lang}

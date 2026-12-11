@@ -1,13 +1,20 @@
+import { notFound } from 'next/navigation';
 import { getDictionary } from '../../../i18n';
 import ContentPageLayout from '@/components/layouts/ContentPageLayout';
+import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import FeaturePageContent from '@/components/features/FeaturePageContent';
 import PixelAttributionPage from '@/components/pixel/PixelAttributionPage';
 import CustomerServiceAIPage from '@/components/inbox/CustomerServiceAIPage';
-import { FEATURE_SLUGS, featureClip, slugToFeatureKey } from '@/lib/feature-page-visuals';
+import { FEATURE_SLUGS, featureClip, featureGuide, slugToFeatureKey } from '@/lib/feature-page-visuals';
 import { buildLocalizedAlternates } from '@/lib/localized-metadata';
+import { buildFaqSchema } from '@/lib/faq-schema';
+import { getGuideConfig } from '@/lib/guide-pages';
+import { featureLink, relatedFeatures } from '@/lib/navigation';
 import { localizedUrl } from '@/lib/site';
 import { INBOX_PUBLIC } from '@/lib/public-release-flags';
 import { resolvePublicLaunchContent } from '@/lib/public-launch-content';
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
     const langs = ['fr', 'en', 'de'];
@@ -43,6 +50,22 @@ export async function generateMetadata({ params }) {
     };
 }
 
+function featureTrail(dict, lang, slug) {
+    return [
+        { label: dict.navbar.features, href: `/${lang}/#profit-truth` },
+        { label: featureLink(dict.navbar, lang, slug).label, href: `/${lang}/features/${slug}` },
+    ];
+}
+
+function relatedLinks(dict, lang, slug) {
+    const guideSlug = featureGuide(slug);
+    const guide = dict.guides.pages[getGuideConfig(guideSlug).dictionaryKey];
+    return [
+        ...relatedFeatures(slug).map((other) => featureLink(dict.navbar, lang, other)),
+        { slug: 'guides', href: `/${lang}/guides/${guideSlug}`, label: guide.title, text: guide.summary },
+    ];
+}
+
 export default async function FeaturePage({ params }) {
     const { lang, slug } = await params;
     const dict = await getDictionary(lang);
@@ -52,28 +75,14 @@ export default async function FeaturePage({ params }) {
         : rawPage;
 
     if (!page) {
-        return <div>Feature not found</div>;
+        notFound();
     }
 
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Scaliente", item: localizedUrl(lang) },
-            { "@type": "ListItem", position: 2, name: page?.meta?.title || slug, item: localizedUrl(lang, `/features/${slug}`) },
-        ],
-    };
+    const { home, breadcrumb } = dict.featureCommon;
+    const breadcrumbs = <Breadcrumbs label={breadcrumb} steps={[{ label: home, href: `/${lang}` }, ...featureTrail(dict, lang, slug)]} />;
 
     if (slug === 'pixel-attribution' || slug === 'ai-customer-service') {
-        const faqSchema = {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: (page.faq?.items || []).map((item) => ({
-                "@type": "Question",
-                name: item.question,
-                acceptedAnswer: { "@type": "Answer", text: item.answer },
-            })),
-        };
+        const faqSchema = buildFaqSchema(lang, (page.faq?.items || []).map(({ question, answer }) => ({ q: question, a: answer })));
         const inboxApplicationSchema = slug === 'ai-customer-service' ? {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
@@ -98,14 +107,13 @@ export default async function FeaturePage({ params }) {
 
         return (
             <>
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
                 {inboxApplicationSchema && (
                     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(inboxApplicationSchema) }} />
                 )}
                 {slug === 'pixel-attribution'
-                    ? <PixelAttributionPage page={page} dict={dict} clip={featureClip(slug, dict)} lang={lang} />
-                    : <CustomerServiceAIPage page={page} navbar={dict.navbar} footer={dict.footer} lang={lang} />}
+                    ? <PixelAttributionPage breadcrumbs={breadcrumbs} page={page} dict={dict} clip={featureClip(slug, dict)} lang={lang} />
+                    : <CustomerServiceAIPage breadcrumbs={breadcrumbs} page={page} navbar={dict.navbar} footer={dict.footer} lang={lang} />}
             </>
         );
     }
@@ -114,7 +122,7 @@ export default async function FeaturePage({ params }) {
         <>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqSchema(lang, [page.answer, ...page.faq])) }}
             />
             <ContentPageLayout
                 lang={lang}
@@ -123,9 +131,10 @@ export default async function FeaturePage({ params }) {
                 heroSubtitle={page.hero?.subtitle || page.subtitle}
                 heroClip={featureClip(slug, dict)}
                 heroLocation={`feature_${slug}`}
+                trail={featureTrail(dict, lang, slug)}
                 cta={page.finalCta && { title: page.finalCta.title, subtitle: page.finalCta.subtitle }}
             >
-                <FeaturePageContent page={page} />
+                <FeaturePageContent page={page} common={dict.featureCommon} related={relatedLinks(dict, lang, slug)} />
             </ContentPageLayout>
         </>
     );
