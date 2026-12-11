@@ -13,7 +13,7 @@ html,
 body {
   overflow-x: clip;
   color: #fafafa;
-  background: #0a1226;
+  background: #0b1733;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -87,7 +87,7 @@ textarea:focus-visible {
 
 .alternating-sections > *:nth-child(odd) {
   --section-bg: #f5f6f8;
-  --text-primary: #0a1226;
+  --text-primary: #0b1733;
   --text-secondary: #62626b;
   --text-muted: #52525b;
   --card-bg: #ffffff;
@@ -99,7 +99,7 @@ textarea:focus-visible {
 }
 
 .alternating-sections > *:nth-child(even) {
-  --section-bg: #0a1226;
+  --section-bg: #0b1733;
   --text-primary: #ffffff;
   --text-secondary: #b4b4bc;
   --text-muted: #8b8b95;
@@ -114,10 +114,10 @@ textarea:focus-visible {
 /* The film's palette. Navy ground, two greys, and the orange of the logo as the only colour:
    light behind the product, actions, small marks. */
 @theme {
-  --color-navy-950: #0a1226;
-  --color-navy-900: #0c1427;
-  --color-navy-800: #111c36;
-  --color-navy-700: #1c2947;
+  --color-navy-950: #0b1733;
+  --color-navy-900: #101f42;
+  --color-navy-800: #15274f;
+  --color-navy-700: #213564;
   /* The signature: #ff4d00. White text needs the solid step (4.6:1), orange text on navy uses `signal`. */
   --color-flame: #ff4d00;
   --color-flame-solid: #d63e00;
@@ -133,18 +133,58 @@ textarea:focus-visible {
   --color-orange-700: #b83700;
   --color-orange-800: #8f2c00;
   --color-orange-950: #3d1200;
-  --color-zinc-950: #0a1226;
-  --color-mist: #a3acc0;
-  --color-haze: #7f89a3;
+  --color-zinc-950: #0b1733;
+  --color-mist: #b7c0d6;
+  --color-haze: #8d98b6;
   --color-signal: #ff7a3d;
   --color-paper: #f5f6f8;
-  --color-ink: #0a1226;
+  --color-ink: #0b1733;
   --color-ink-soft: #4a556b;
   --color-line: #e2e5eb;
 }
 
+/* What changes with the ground: a section written with these colours reads on navy and on paper. */
+@theme inline {
+  --color-tone: var(--tone-text);
+  --color-soft: var(--tone-soft);
+  --color-faint: var(--tone-faint);
+  --color-rule: var(--tone-rule);
+  --color-card: var(--tone-card);
+  --color-mark: var(--tone-mark);
+}
+
+[data-header-theme="dark"] {
+  --tone-ground: var(--color-navy-950);
+  --tone-text: #ffffff;
+  --tone-soft: var(--color-mist);
+  --tone-faint: var(--color-haze);
+  --tone-rule: rgba(255, 255, 255, 0.1);
+  --tone-card: var(--color-navy-900);
+  --tone-mark: var(--color-signal);
+}
+
+[data-header-theme="light"] {
+  --tone-ground: var(--color-paper);
+  --tone-text: var(--color-ink);
+  --tone-soft: var(--color-ink-soft);
+  --tone-faint: #5f6a82;
+  --tone-rule: var(--color-line);
+  --tone-card: #ffffff;
+  --tone-mark: var(--color-flame-solid);
+}
+
+/* The home page alternates navy and paper. Two sections on the same ground keep a rule between them. */
+.band {
+  background: var(--tone-ground);
+  color: var(--tone-text);
+}
+
+.band > :first-child {
+  border-top-width: 0;
+}
+
 .home {
-  background: #0a1226;
+  background: var(--color-navy-950);
 }
 
 /* The stroke of the logo, drawn under the last word of a headline. */

@@ -11,6 +11,7 @@ export default function InstallButton({ children, location, tone = 'onDark', pla
     return (
         <a
             href={APP_STORE_URL}
+            data-primary-action=""
             data-analytics={plan ? 'pricing_cta_click' : 'primary_cta_click'}
             data-analytics-location={location}
             data-analytics-plan={plan}

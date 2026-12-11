@@ -16,7 +16,7 @@ export default function NotFoundContent({ translations }) {
                 title={title}
                 subtitle={text}
             >
-                <Link href={`/${lang}`} className="mt-8 rounded-xl bg-white px-6 py-3 text-base font-semibold text-navy-950 transition-colors hover:bg-paper">{home}</Link>
+                <Link href={`/${lang}`} data-primary-action="" className="mt-8 rounded-xl bg-white px-6 py-3 text-base font-semibold text-navy-950 transition-colors hover:bg-paper">{home}</Link>
             </PageHero>
         </main>
     );

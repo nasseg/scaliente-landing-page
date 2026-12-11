@@ -124,9 +124,11 @@ export default async function Home({ params }) {
       />
       <Navbar content={dict.navbar} common={dict.common} lang={lang} />
 
-      {/* The product, on the film's navy ground */}
-      <div data-header-theme="dark">
+      {/* Navy and paper in turn, down to the proof, the prices and the objections. */}
+      <div data-header-theme="dark" className="band">
         <HomeHero content={dict.hero} player={home.player} lang={lang} />
+      </div>
+      <div data-header-theme="light" className="band">
         <FeatureSection
           id="profit-truth"
           content={home.profit}
@@ -135,6 +137,8 @@ export default async function Home({ params }) {
           player={home.player}
           lang={lang}
         />
+      </div>
+      <div data-header-theme="dark" className="band">
         <FeatureSection
           id="attribution"
           content={home.ads}
@@ -144,14 +148,20 @@ export default async function Home({ params }) {
           lang={lang}
           flip
         />
+      </div>
+      <div data-header-theme="light" className="band">
         <MoreFeatures content={home.more} player={home.player} lang={lang} />
+      </div>
+      <div data-header-theme="dark" className="band">
         <FeatureSection id="ai-connection" content={home.ai} clip="ia" player={home.player} lang={lang} />
+      </div>
+      <div data-header-theme="light" className="band">
         <InboxSection content={inboxStoryContent} lang={lang} />
+      </div>
+      <div data-header-theme="dark" className="band">
         <HowItWorks content={dict.howItWorks} cta={dict.hero.ctaStart} note={dict.hero.microText} />
       </div>
-
-      {/* Proof, price and objections, on paper */}
-      <div data-header-theme="light" className="bg-paper text-ink">
+      <div data-header-theme="light" className="band">
         <Testimonials content={dict.testimonials} founderStory={dict.founderStory} lang={lang} />
         <Pricing content={dict.pricing} common={dict.common} lang={lang} />
         <FAQ content={faqContent} />

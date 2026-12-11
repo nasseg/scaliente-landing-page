@@ -1,11 +1,11 @@
-// The field of dots behind the hero,s: a regular grid, and rings that are born at its
+// The field of dots behind the heroes: a regular grid, and rings that are born at its
 // centre, widen toward the sides and go out before the edges. A dot shines while a ring crosses
 // it. Nothing here touches the page: DotRings.jsx draws what these functions say.
 
 /** CSS pixels between two dots. */
-export const PITCH = 5;
+export const PITCH = 6;
 /** Seconds a ring lives. */
-export const LIFE = 15;
+export const LIFE = 7;
 /** Rings out at once: the youngest is still faint under the text, two show beside it. */
 export const RINGS = 3;
 
@@ -13,39 +13,43 @@ const BIRTH = LIFE / RINGS;
 // The field opens with its first ring about to leave the title, not with seconds of nothing, and
 // takes OPEN seconds to come up.
 const HEAD = LIFE * 0.36;
-const OPEN = 1.2;
+const OPEN = 0.8;
 /** The still image shown where nothing may move: a ring leaving the text, one near the sides. */
 export const STILL = LIFE * 0.84 - HEAD;
 // Reach runs from 0 at the centre to 1 at the field's nearest edge; no ring gets past EDGE.
 const EDGE = 0.94;
-// The centre sits behind the title, a little above the middle of the field.
-const ORIGIN = 0.46;
-// A ring is at least this much wider than tall.
-const ASPECT = 1.6;
+// Height of the centre: on a narrow field behind the button, or near the foot of one that has none; on
+// a wide one behind the title, a little above the middle.
+const ORIGIN = [0.92, 0.46];
+// A ring's width over its height, on a narrow field and on a wide one.
+const ASPECT = [2.5, 1.6];
+// On a narrow field the rings run this far past the sides: flat waves leaving the screen, never a
+// closed circle.
+const PAST = 1.8;
 // A ring's half widths, in reach, ahead of its crest and behind it; both grow as it goes.
-const FRONT = [0.05, 0.08];
-const WAKE = [0.05, 0.1];
+const FRONT = [0.08, 0.15];
+const WAKE = [0.1, 0.22];
 // The fewest dots across a band, ahead of the crest and behind it, for it to read as a ring: a
 // narrow field's rings are thickened to it.
 const THIN = [3.5, 4.5];
 // A ring's strength over its life: it shows early but stays at UNDER while behind the text, is
 // whole once beside it, and fades from FALL on.
-const UNDER = 0.25;
+const UNDER = 0.22;
 const BORN = 0.1;
-const RISE = [0.28, 0.52];
+const RISE = [0.36, 0.6];
 const FALL = 0.84;
 // A ring shows as two arcs, one on each side of the text, and nothing above or below it. BESIDE
 // is where an arc starts and where it is whole, as the squared cosine of the angle from the
 // horizontal.
 const BESIDE = [0.25, 0.8];
-// A field too narrow to leave room beside the text lies under it everywhere: its rings keep the
+// A field too narrow to leave room beside the text sends its rings out from the button, whole, at the
 // share NARROW of their brightness. ROOM is the width where that starts to lift and where it is
 // over.
-const NARROW = 0.65;
+const NARROW = 0.62;
 const ROOM = [480, 1024];
 // How much of a ring's profile the grain can hold back, and how softly a dot comes on.
-const HOLD = 0.7;
-const SOFT = 0.5;
+const HOLD = 0.5;
+const SOFT = 0.75;
 // Dots of the coarsest grain stay this much dimmer than the finest.
 const DIM = 0.25;
 // Dots across which the grain's patches run.
@@ -53,26 +57,29 @@ const PATCH = 7;
 
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
-export function fieldOf(width, height) {
+/** `button` is the height of the button's centre, in CSS pixels from the top of the field. */
+export function fieldOf(width, height, button = height * ORIGIN[0]) {
     const cx = width / 2;
-    const cy = height * ORIGIN;
-    const ry = Math.min(cx / ASPECT, cy, height - cy);
     const [narrow, wide] = ROOM;
-    const room = NARROW + (1 - NARROW) * smooth((width - narrow) / (wide - narrow));
-    return { width, height, cx, cy, rx: cx, ry, room };
+    const beside = smooth((width - narrow) / (wide - narrow));
+    const between = ([from, to]) => from + (to - from) * beside;
+    const cy = between([button, height * ORIGIN[1]]);
+    const rx = cx * between([PAST, 1]);
+    const ry = Math.min(rx / between(ASPECT), cy);
+    return { width, height, cx, cy, rx, ry, beside, room: between([NARROW, 1]) };
 }
 
 export function reachOf(x, y, field) {
     return Math.hypot((x - field.cx) / field.rx, (y - field.cy) / field.ry);
 }
 
-/** How clear a dot may get, 0 to 1: nothing above and below the centre, the most beside it. */
+/** How clear a dot may get, 0 to 1: on a wide field, nothing above and below the centre, the most beside it. */
 export function clearOf(x, y, field) {
     const dx = ((x - field.cx) / field.rx) ** 2;
     const dy = ((y - field.cy) / field.ry) ** 2;
     if (dx + dy === 0) return 0;
     const [from, to] = BESIDE;
-    return smooth((dx / (dx + dy) - from) / (to - from));
+    return 1 - field.beside * (1 - smooth((dx / (dx + dy) - from) / (to - from)));
 }
 
 function hash(col, row) {
@@ -106,8 +113,8 @@ export function ringsAt(seconds, field) {
     const youngest = Math.floor(clock / BIRTH);
     for (let n = youngest; n >= 0 && n > youngest - RINGS; n--) {
         const life = (clock - n * BIRTH) / LIFE;
-        const rise =
-            UNDER * smooth(life / BORN) + (1 - UNDER) * smooth((life - RISE[0]) / (RISE[1] - RISE[0]));
+        const beside = smooth((life - RISE[0]) / (RISE[1] - RISE[0]));
+        const rise = smooth(life / BORN) * (1 - field.beside * (1 - UNDER) * (1 - beside));
         const strength = open * rise * (1 - smooth((life - FALL) / (1 - FALL)));
         if (strength <= 0) continue;
         rings.push({

@@ -11,7 +11,7 @@ const CARDS = [
 /** Three more capabilities, each with its clip. */
 export default function MoreFeatures({ content, player, lang }) {
     return (
-        <section id="more" aria-labelledby="more-title" className="border-t border-white/[0.08] py-20 text-white sm:py-28">
+        <section id="more" aria-labelledby="more-title" className="border-t border-rule py-20 sm:py-28">
             <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
                 <h2 id="more-title" className="rise max-w-3xl text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{content?.title}</h2>
 
@@ -26,10 +26,10 @@ export default function MoreFeatures({ content, player, lang }) {
                                     alt={card?.alt}
                                     labels={player}
                                     sizes="(min-width: 768px) 400px, 100vw"
-                                    className="rounded-xl border border-white/10"
+                                    className="rounded-xl border border-rule shadow-[0_20px_44px_-24px_rgba(11,23,51,0.5)]"
                                 />
                                 <h3 className="mt-5 text-lg font-semibold tracking-[-0.015em]">{card?.title}</h3>
-                                <p className="mt-2 text-sm leading-6 text-mist">{card?.text}</p>
+                                <p className="mt-2 text-sm leading-6 text-soft">{card?.text}</p>
                                 {href && card?.link && (
                                     <Link href={`/${lang}${href}`} className="group mt-auto inline-flex min-h-11 items-center gap-2 pt-2 text-sm font-semibold underline-offset-4 hover:underline">
                                         {card.link}
@@ -40,7 +40,7 @@ export default function MoreFeatures({ content, player, lang }) {
                         );
                     })}
                 </ul>
-                <p className="mt-10 text-sm text-haze">{content?.note}</p>
+                <p className="mt-10 text-sm text-faint">{content?.note}</p>
             </div>
         </section>
     );

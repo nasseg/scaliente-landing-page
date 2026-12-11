@@ -98,7 +98,7 @@ function ProductScreenshot({ src, alt, label, priority = false, dark = false }) 
 /** The page's only action: an access to the closed beta, or the activation once it is open. */
 function AccessLink({ href, location, children }) {
     return (
-        <a href={href} data-analytics="beta_access_click" data-analytics-location={location} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-flame-solid px-6 font-semibold text-white transition-colors hover:bg-flame-deep max-sm:w-full">
+        <a href={href} data-primary-action="" data-analytics="beta_access_click" data-analytics-location={location} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-flame-solid px-6 font-semibold text-white transition-colors hover:bg-flame-deep max-sm:w-full">
             {children}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>

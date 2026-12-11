@@ -4,23 +4,33 @@
 import { useEffect, useRef } from 'react';
 import { dotsOf, fieldOf, ringsAt, STILL, shine } from '@/lib/heroDotsField';
 
-// Thirty images a second, whatever the screen's own rate; the slack absorbs a frame's jitter.
-const FRAME = 1000 / 30;
+// Sixty images a second at most, whatever the screen's own rate; the slack absorbs a frame's jitter.
+const FRAME = 1000 / 60;
 const SLACK = 4;
 // Brightness is drawn in this many flat steps: one opacity a step, never one a dot.
 const STEPS = 6;
+// Side of a dot, in CSS pixels.
+const DOT = 1.5;
 // Device pixels drawn for one CSS pixel, at most.
 const SHARPEST = 2;
 
 const ratioNow = () => Math.min(devicePixelRatio || 1, SHARPEST);
+
+// Where the opening's button sits in the canvas: the waves of a phone leave from it.
+function buttonIn(canvas) {
+    const button = canvas.parentElement?.querySelector('[data-primary-action]');
+    if (!button) return undefined;
+    const { top, height } = button.getBoundingClientRect();
+    return top + height / 2 - canvas.getBoundingClientRect().top;
+}
 
 // Sizes the canvas to its box, which clears it, and lays the dots out on whole device pixels.
 function sheetOf(canvas) {
     const ratio = ratioNow();
     canvas.width = Math.round(canvas.clientWidth * ratio);
     canvas.height = Math.round(canvas.clientHeight * ratio);
-    const dots = dotsOf(fieldOf(canvas.clientWidth, canvas.clientHeight));
-    const size = Math.max(1, Math.round(ratio));
+    const dots = dotsOf(fieldOf(canvas.clientWidth, canvas.clientHeight, buttonIn(canvas)));
+    const size = Math.max(1, Math.round(ratio * DOT));
     const left = new Int16Array(dots.count);
     const top = new Int16Array(dots.count);
     for (let i = 0; i < dots.count; i++) {
@@ -127,5 +137,5 @@ export default function DotRings() {
         if (!canvas || !ctx || typeof ResizeObserver === 'undefined') return undefined;
         return play(canvas, ctx);
     }, []);
-    return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 size-full text-flame" />;
+    return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 size-full text-flame [mask-image:linear-gradient(transparent,#000_12%,#000_84%,transparent)]" />;
 }

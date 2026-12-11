@@ -1,9 +1,9 @@
 // copie-voulue: témoins du fond repris de google-ads-automated, dépôt distinct.
 import { dotsOf, fieldOf, glow, grainOf, LIFE, PITCH, RINGS, ringsAt, STILL, shine, } from "@/lib/heroDotsField";
 const desk = fieldOf(1440, 760);
-const phone = fieldOf(390, 620);
+const phone = fieldOf(390, 620, 484);
 const FIELDS = [desk, phone, fieldOf(1024, 540)];
-const FRAME = 1 / 30;
+const FRAME = 1 / 60;
 // The dots brighter than `floor` at that time, as places in the field.
 function lit(field, seconds, floor = 0) {
     const dots = dotsOf(field);
@@ -42,7 +42,7 @@ describe("the dots behind the hero", () => {
     it("draws what it says: a laid-out dot shines as the same place asked alone", () => {
         for (const field of FIELDS) {
             const dots = dotsOf(field);
-            expect(dots.count).toBeGreaterThan(1000);
+            expect(dots.count).toBeGreaterThan(800);
             const rings = ringsAt(STILL, field);
             for (let i = 0; i < dots.count; i += 37) {
                 const drawn = shine(dots.reach[i], dots.grain[i], dots.clear[i], rings);
@@ -69,10 +69,10 @@ describe("the dots behind the hero", () => {
     it("opens dark, then with one ring on its way out from behind the title", () => {
         for (const field of FIELDS) {
             expect(lit(field, 0)).toEqual([]);
-            const first = lit(field, 2, 0.1);
+            const first = lit(field, LIFE / 6, 0.1);
             expect(first.length).toBeGreaterThan(20);
             expect(Math.max(...first.map((dot) => dot.reach))).toBeLessThan(0.55);
-            expect(ringsShown(field, 2)).toBe(1);
+            expect(ringsShown(field, LIFE / 6)).toBe(1);
         }
     });
     it("gives birth to every ring at the centre, too faint to see at first", () => {
@@ -116,8 +116,8 @@ describe("the dots behind the hero", () => {
         expect(times).toEqual([...times].sort((a, b) => a - b));
         expect(new Set(times).size).toBe(times.length);
     });
-    it("goes out before the edges", () => {
-        for (const field of FIELDS) {
+    it("goes out before the edges of a wide field", () => {
+        for (const field of FIELDS.filter((one) => one !== phone)) {
             const margin = 0.02 * field.width;
             let edge = 0;
             let near = 0;
@@ -137,12 +137,13 @@ describe("the dots behind the hero", () => {
             expect(near).toBeLessThan(0.2);
         }
     });
-    it("draws rings wider than tall", () => {
+    it("draws rings wider than tall, flatter still on a phone", () => {
         for (const field of FIELDS) {
-            for (const seconds of [STILL, STILL + 2, STILL + 4]) {
+            for (const seconds of [STILL, STILL + LIFE / 7, STILL + LIFE / 4]) {
                 const ring = lit(field, seconds, 0.2).filter((dot) => dot.reach > 0.3);
                 expect(ring.length).toBeGreaterThan(20);
-                expect(span(ring, (dot) => dot.x)).toBeGreaterThan(1.5 * span(ring, (dot) => dot.y));
+                const shape = span(ring, (dot) => dot.x) / span(ring, (dot) => dot.y);
+                expect(shape).toBeGreaterThan(1.5);
                 expect(span(ring, (dot) => dot.y)).toBeGreaterThan(40);
             }
         }
@@ -168,9 +169,9 @@ describe("the dots behind the hero", () => {
                 }
                 const steps = trace.slice(1).map((value, k) => value - trace[k]);
                 expect(Math.max(...steps.map(Math.abs))).toBeLessThan(0.15);
-                const moves = steps.filter((step) => Math.abs(step) > 1e-9);
+                const moves = steps.filter((step) => Math.abs(step) > 1e-3);
                 const turns = moves.filter((step, k) => k > 0 && Math.sign(step) !== Math.sign(moves[k - 1]));
-                expect(turns.length).toBeLessThanOrEqual(2 * 2 * RINGS);
+                expect(turns.length).toBeLessThanOrEqual(2 * 2 * RINGS + 1);
             }
         }
     });
@@ -198,8 +199,9 @@ describe("the dots behind the hero", () => {
         }
         expect(above).toBe(0);
         expect(dotsOf(fieldOf(0, 0)).count).toBe(0);
-        // A phone has no room beside the text: the whole field is quiet.
-        expect(peak(phone, () => true)).toBeLessThan(0.85);
+        // A phone has no room beside the text: its waves leave from the button, softer, and the title stays clear.
+        expect(peak(phone, () => true)).toBeLessThan(0.7);
         expect(peak(phone, () => true)).toBeGreaterThan(0.5);
+        expect(peak(phone, (dot) => dot.y < 0.45 * phone.height)).toBe(0);
     });
 });

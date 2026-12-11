@@ -15,7 +15,7 @@ export default function AffiliateHero({ content }) {
             title={`${content?.hero?.titleWhite} ${content?.hero?.titleOrange}`}
             subtitle={content?.hero?.subtitle}
         >
-            <a href="#application-form" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-[10px] bg-flame-solid px-6 font-semibold text-white transition-colors hover:bg-flame-deep">
+            <a href="#application-form" data-primary-action="" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-[10px] bg-flame-solid px-6 font-semibold text-white transition-colors hover:bg-flame-deep">
                 {content?.hero?.cta}<ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <dl className="mt-12 grid w-full max-w-3xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
