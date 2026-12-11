@@ -2168,6 +2168,7 @@
             "competitorPerOrderFee": false,
             "competitorPrice": "35 $/Monat"
         },
+        "seeAlso": "Weitere Vergleiche",
         "whyScaliente": {
             "title": "Warum europäische E-Händler Scaliente wählen",
             "p1": "Scaliente wurde speziell für europäische E-Commerce-Händler entwickelt. Daten in Europa gehostet, native DSGVO-Konformität, Multi-Währungsunterstützung mit Kursen der Europäischen Zentralbank.",
@@ -2213,6 +2214,7 @@
             "scalinetPrice": "0€/Monat",
             "competitorFreePlan": true
         },
+        "seeAlso": "Weitere Vergleiche",
         "whyScaliente": {
             "title": "Warum Scaliente statt Triple Whale wählen",
             "p1": "Triple Whale ist ein etabliertes Tool auf dem US-Markt mit Schwerpunkt auf Werbe-Attribution. Scaliente geht vom Nettogewinn aus: Produktkosten, Versand, Gebühren, Steuern und Werbung werden Zeile für Zeile abgezogen, und Sie können jede Berechnung prüfen.",
@@ -2261,6 +2263,7 @@
             "competitorPerOrderFee": true,
             "competitorPrice": "Kostenloser Plan, dann 49 $/Monat"
         },
+        "seeAlso": "Weitere Vergleiche",
         "whyScaliente": {
             "title": "Warum Scaliente statt Lifetimely wählen",
             "p1": "Lifetimely ist auf Customer Lifetime Value und Kohorten spezialisiert. Wenn das Ihr wichtigster Bedarf ist, ist es eine gute Wahl. Scaliente geht vom Nettogewinn aus und sagt Ihnen für jede Kampagne, ob Sie sie stoppen oder ausbauen sollten.",

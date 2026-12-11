@@ -8,7 +8,7 @@ import InstallButton from '@/components/home/InstallButton';
  */
 export default function PageHero({ title, subtitle, description, action, before, children, media }) {
     return (
-        <section data-header-theme="dark" className="bg-navy-950 text-white">
+        <section data-header-theme="dark" className="bg-navy-950 pb-[var(--sheet-radius)] text-white">
             <div className="relative isolate">
                 <DotRings />
                 <div className="home-enter mx-auto flex max-w-[1400px] flex-col items-center px-5 pb-10 pt-24 text-center sm:px-8 sm:pb-12 sm:pt-28">

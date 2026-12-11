@@ -2168,6 +2168,7 @@
             "competitorPerOrderFee": false,
             "competitorPrice": "$35/month"
         },
+        "seeAlso": "Other comparisons",
         "whyScaliente": {
             "title": "Why European merchants choose Scaliente",
             "p1": "Scaliente was built specifically for European e-commerce merchants. Your data is hosted in Europe, with native GDPR compliance and multi-currency support using European Central Bank rates.",
@@ -2213,6 +2214,7 @@
             "scalinetPrice": "€0/month",
             "competitorFreePlan": true
         },
+        "seeAlso": "Other comparisons",
         "whyScaliente": {
             "title": "Why choose Scaliente over Triple Whale",
             "p1": "Triple Whale is an established tool on the US market, centred on ad attribution. Scaliente starts from net profit: product costs, shipping, fees, taxes and ad spend are taken out line by line, and you can check every calculation.",
@@ -2261,6 +2263,7 @@
             "competitorPerOrderFee": true,
             "competitorPrice": "Free plan, then $49/month"
         },
+        "seeAlso": "Other comparisons",
         "whyScaliente": {
             "title": "Why choose Scaliente over Lifetimely",
             "p1": "Lifetimely specialises in customer lifetime value and cohorts. If that is your first need, it is a good choice. Scaliente starts from net profit and tells you, campaign by campaign, which one to cut and which one to scale.",

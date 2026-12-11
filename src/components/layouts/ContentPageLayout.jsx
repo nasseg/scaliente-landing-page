@@ -20,7 +20,7 @@ export default function ContentPageLayout({ lang, dict, trail, heroTitle, heroSu
                 media={heroClip && <HeroClip clip={heroClip} player={dict.home.player} lang={lang} />}
                 action={{ label: dict.hero.ctaStart, note: dict.hero.microText, location: heroLocation }}
             />
-            <div data-header-theme="light" className="flow bg-paper text-ink">{children}</div>
+            <div data-header-theme="light" className="flow bg-paper pb-[var(--sheet-radius)] text-ink">{children}</div>
             <div data-header-theme="dark">
                 <CTA content={{ ...dict.cta, ...cta }} />
             </div>

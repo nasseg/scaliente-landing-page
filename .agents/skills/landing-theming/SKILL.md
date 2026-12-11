@@ -14,6 +14,13 @@ A section inside a band writes `text-tone`, `text-soft`, `text-faint`,
 `text-mark`, `border-rule`, `bg-card`, never `text-white` or `border-white/…`:
 it then reads on both grounds and can change place. Tokens: `globals.css`.
 
+Where the ground changes, the next region rises over the last one as a sheet
+with rounded top corners: a `globals.css` rule on
+`[data-header-theme] + [data-header-theme]` of the other tone, on every page.
+The region before a sheet keeps `var(--sheet-radius)` of padding at its foot
+(`.band` does it, `PageHero` and `ContentPageLayout` too); Lightning CSS drops a
+`:has(+ …)` rule, so this padding is written, not derived.
+
 Testimonials, Pricing and FAQ are written for paper only (`text-ink-soft`,
 `border-line`, `bg-white`): keep them in a light band.
 
