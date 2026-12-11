@@ -189,10 +189,10 @@ describe('pricing copy matches the app', () => {
         expect(copy).toMatch(/illimit|unlimited|unbegrenzt/i);
     });
 
-    test.each(LANGS)('scale states that seven stores are included in %s', (lang) => {
+    test.each(LANGS)('scale states the five-store limit of the app in %s', (lang) => {
         const copy = flat[lang]['pricing.plans.scale.features.shops'];
         expect(typeof copy).toBe('string');
-        expect(copy).toContain('7');
+        expect(copy).toContain('5');
     });
 
     // aiInsights is false on free, true from lite upwards.
