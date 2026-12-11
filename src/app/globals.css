@@ -283,11 +283,21 @@ textarea:focus-visible {
   animation: film-beat 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* On a phone the frame fills the width: the wave shows above and below it, as flat arcs across the screen. */
 @media (max-width: 639px) {
   .film-beat {
     width: 130%;
-    aspect-ratio: 3;
+    aspect-ratio: 1.6;
+    animation: film-beat-flat 2.4s cubic-bezier(0.25, 0.6, 0.35, 1) both;
   }
+}
+
+/* Only the arcs past the frame show on a phone: the wave starts near its rim and stays lit longer. */
+@keyframes film-beat-flat {
+  0% { transform: scale(0.7); opacity: 0; }
+  10% { opacity: 1; }
+  60% { opacity: 0.85; }
+  100% { transform: scale(2.3); opacity: 0; }
 }
 
 @keyframes film-beat {

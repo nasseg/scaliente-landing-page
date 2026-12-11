@@ -6,10 +6,12 @@ import InstallButton from '@/components/home/InstallButton';
  * `action` ({ label, note, location }) is the install button. `before` goes above the title, `children`
  * under the text, `media` in the window's place. `backdrop` is `rings`, the dots lit by rings behind
  * the title, or `film`, a still field over the whole opening for a film that brings its own beat.
+ * `continued` is for an opening followed by more of the same ground (the home's integrations): it
+ * leaves no room for a sheet and less air under the media.
  */
-export default function PageHero({ title, subtitle, description, action, before, children, media, backdrop = 'rings' }) {
+export default function PageHero({ title, subtitle, description, action, before, children, media, backdrop = 'rings', continued = false }) {
     return (
-        <section data-header-theme="dark" className="hero-light relative isolate overflow-x-clip bg-navy-950 pb-[var(--sheet-radius)] text-white">
+        <section data-header-theme="dark" className={`hero-light relative isolate overflow-x-clip bg-navy-950 text-white ${continued ? '' : 'pb-[var(--sheet-radius)]'}`}>
             {backdrop === 'film' && <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0 -z-10" />}
             {/* Above the film's waves, which reach up past the frame. */}
             <div className="relative isolate z-10">
@@ -28,7 +30,7 @@ export default function PageHero({ title, subtitle, description, action, before,
                     {children}
                 </div>
             </div>
-            {media && <div className="home-enter-late mx-auto max-w-[1180px] px-5 pb-14 sm:px-8 sm:pb-20">{media}</div>}
+            {media && <div className={`home-enter-late mx-auto max-w-[1180px] px-5 sm:px-8 ${continued ? 'pb-8 sm:pb-12' : 'pb-14 sm:pb-20'}`}>{media}</div>}
             <div data-hero-end="" />
         </section>
     );
