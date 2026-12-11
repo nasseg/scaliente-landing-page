@@ -2,8 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { APP_STORE_URL } from '@/lib/site';
 
 const TONES = {
-    // On the navy ground the action is white, as on the film's end card.
-    onDark: 'bg-white text-navy-950 hover:bg-zinc-200 focus-visible:outline-white',
+    onDark: 'bg-flame-solid text-white shadow-[0_10px_34px_-8px_rgba(255,77,0,0.65)] hover:bg-flame-deep focus-visible:outline-white',
     onLight: 'bg-navy-950 text-white hover:bg-navy-700 focus-visible:outline-navy-950',
 };
 

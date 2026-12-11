@@ -5,13 +5,13 @@ const FAQ = ({ content }) => {
 
     return (
         <section id="faq" aria-labelledby="faq-title" className="border-t border-line py-20 sm:py-28">
-            <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
-                <div className="lg:col-span-4">
+            <div className="mx-auto grid w-full max-w-[1400px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
+                <div className="rise lg:col-span-4">
                     <h2 id="faq-title" className="text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{content?.title}</h2>
                     <p className="mt-4 text-pretty leading-7 text-ink-soft">{content?.subtitle}</p>
                 </div>
 
-                <div className="border-b border-line lg:col-span-8">
+                <div className="rise-each border-b border-line lg:col-span-8">
                     {faqs.map((faq, index) => (
                         <details key={faq.q} open={index === 0} className="faq-item group border-t border-line">
                             <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-950">

@@ -10,7 +10,7 @@ export default function InboxSection({ content, lang }) {
 
     return (
         <section id="inbox-beta" aria-labelledby="inbox-title" className="border-t border-white/[0.08] py-20 text-white sm:py-28">
-            <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
+            <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
                 <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-14">
                     <div className="lg:col-span-7">
                         {content?.beta && (

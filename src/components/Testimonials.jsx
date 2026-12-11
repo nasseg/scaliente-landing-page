@@ -1,25 +1,25 @@
 import { Star } from 'lucide-react';
+import { ratingLine } from '@/lib/rating';
 
 // Stars as published with each review.
 const RATINGS = [5, 4, 5];
 
-const Testimonials = ({ content, founderStory }) => {
+const Testimonials = ({ content, founderStory, lang }) => {
     const reviews = content?.reviews || [];
     const founder = founderStory?.founderStory;
-    const stats = Object.values(content?.stats || {});
 
     return (
         <section id="testimonials" aria-labelledby="testimonials-title" className="py-20 sm:py-28">
-            <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-                <h2 id="testimonials-title" className="text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
+            <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
+                <h2 id="testimonials-title" className="rise text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
                     {content?.title?.main} {content?.title?.highlight}
                 </h2>
                 <p className="mt-4 max-w-2xl text-pretty leading-7 text-ink-soft">{content?.subtitle}</p>
 
-                <ul className="mt-12 grid gap-5 lg:grid-cols-3">
+                <ul className="rise-each mt-12 grid gap-5 lg:grid-cols-3">
                     {reviews.map((review, index) => (
                         <li key={review.author} className="flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-7">
-                            <span className="flex gap-0.5 text-ink" aria-hidden="true">
+                            <span className="flex gap-0.5 text-flame" aria-hidden="true">
                                 {Array.from({ length: RATINGS[index] ?? 5 }, (_, star) => (
                                     <Star key={star} className="h-3.5 w-3.5 fill-current" />
                                 ))}
@@ -43,7 +43,7 @@ const Testimonials = ({ content, founderStory }) => {
                     </figure>
                 )}
 
-                {stats.length > 0 && <p className="mt-6 text-sm text-ink-soft">{stats.join(' · ')}</p>}
+                {content?.rating && <p className="mt-6 text-sm text-ink-soft">{ratingLine(content.rating, lang)}</p>}
             </div>
         </section>
     );

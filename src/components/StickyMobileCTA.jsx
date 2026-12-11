@@ -50,7 +50,7 @@ const StickyMobileCTA = ({ label, href = 'https://apps.shopify.com/scaliente' })
                 href={href}
                 data-analytics="primary_cta_click"
                 data-analytics-location="sticky_mobile"
-                className="flex min-h-12 w-full items-center justify-center rounded-[10px] bg-white text-sm font-semibold text-navy-950 active:bg-zinc-200"
+                className="flex min-h-12 w-full items-center justify-center rounded-[10px] bg-flame-solid text-sm font-semibold text-white active:bg-flame-deep"
             >
                 {label}
             </a>

@@ -12,10 +12,10 @@ const CARDS = [
 export default function MoreFeatures({ content, player, lang }) {
     return (
         <section id="more" aria-labelledby="more-title" className="border-t border-white/[0.08] py-20 text-white sm:py-28">
-            <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-                <h2 id="more-title" className="max-w-3xl text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{content?.title}</h2>
+            <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
+                <h2 id="more-title" className="rise max-w-3xl text-[clamp(1.75rem,2.7vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{content?.title}</h2>
 
-                <ul className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3">
+                <ul className="rise-each mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3">
                     {CARDS.map(({ key, clip, href }) => {
                         const card = content?.[key];
                         return (
