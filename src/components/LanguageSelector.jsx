@@ -2,12 +2,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Globe, Check } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const languages = [
-    { code: 'fr', label: 'Français', flag: '🇫🇷' },
-    { code: 'en', label: 'English', flag: '🇬🇧' },
-    { code: 'de', label: 'Deutsch', flag: '🇩🇪' }
+    { code: 'fr', label: 'Français' },
+    { code: 'en', label: 'English' },
+    { code: 'de', label: 'Deutsch' },
 ];
 
 const LanguageSelector = ({ currentLang, position = 'bottom', theme = 'dark' }) => {
@@ -18,17 +17,10 @@ const LanguageSelector = ({ currentLang, position = 'bottom', theme = 'dark' }) 
 
     const isLight = theme === 'light';
 
-    const toggleOpen = () => setIsOpen(!isOpen);
-
     const handleLanguageChange = (langCode) => {
-        if (langCode === currentLang) {
-            setIsOpen(false);
-            return;
-        }
-
-        const newPath = pathname.replace(`/${currentLang}`, `/${langCode}`);
-        router.push(newPath);
         setIsOpen(false);
+        if (langCode === currentLang) return;
+        router.push(pathname.replace(`/${currentLang}`, `/${langCode}`));
     };
 
     useEffect(() => {
@@ -37,57 +29,55 @@ const LanguageSelector = ({ currentLang, position = 'bottom', theme = 'dark' }) 
                 setIsOpen(false);
             }
         };
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') setIsOpen(false);
+        };
         document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
     }, []);
 
     return (
         <div className="relative" ref={dropdownRef}>
             <button
-                onClick={toggleOpen}
-                className={`flex items-center gap-2 text-sm transition-colors py-2 px-3 rounded-lg ${
-                    isLight
-                        ? 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100'
-                        : 'text-gray-400 hover:text-white hover:bg-white/5'
+                type="button"
+                onClick={() => setIsOpen((open) => !open)}
+                aria-expanded={isOpen}
+                className={`flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors ${
+                    isLight ? 'text-zinc-600 hover:text-zinc-950' : 'text-zinc-300 hover:text-white'
                 }`}
             >
-                <Globe size={18} />
+                <Globe size={16} aria-hidden="true" />
                 <span className="uppercase">{currentLang}</span>
             </button>
 
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, y: position === 'top' ? 10 : -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: position === 'top' ? 10 : -10 }}
-                        transition={{ duration: 0.2 }}
-                        className={`absolute ${position === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'} right-0 w-40 rounded-xl shadow-xl overflow-hidden z-50 ${
-                            isLight
-                                ? 'bg-white border border-zinc-200'
-                                : 'bg-[#0F1115] border border-white/10'
-                        }`}
-                    >
-                        {languages.map((lang) => (
+            {isOpen && (
+                <ul
+                    className={`absolute ${position === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'} right-0 z-50 w-40 overflow-hidden rounded-xl border py-1 shadow-xl ${
+                        isLight ? 'border-zinc-200 bg-white' : 'border-white/10 bg-[var(--nav-dark,#111113)]'
+                    }`}
+                >
+                    {languages.map((language) => (
+                        <li key={language.code}>
                             <button
-                                key={lang.code}
-                                onClick={() => handleLanguageChange(lang.code)}
-                                className={`w-full flex items-center justify-between px-4 py-3 text-sm text-left transition-colors ${
-                                    isLight
-                                        ? 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50'
-                                        : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                type="button"
+                                lang={language.code}
+                                onClick={() => handleLanguageChange(language.code)}
+                                aria-current={currentLang === language.code ? 'true' : undefined}
+                                className={`flex min-h-11 w-full items-center justify-between px-4 text-left text-sm transition-colors ${
+                                    isLight ? 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950' : 'text-zinc-200 hover:bg-white/[0.06] hover:text-white'
                                 }`}
                             >
-                                <span className="flex items-center gap-2">
-                                    <span>{lang.flag}</span>
-                                    <span>{lang.label}</span>
-                                </span>
-                                {currentLang === lang.code && <Check size={14} className="text-orange-500" />}
+                                {language.label}
+                                {currentLang === language.code && <Check size={14} aria-hidden="true" />}
                             </button>
-                        ))}
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 };

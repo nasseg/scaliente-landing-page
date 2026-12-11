@@ -58,7 +58,7 @@ test('updates its theme when the top observer crosses a light section', async ()
     act(() => observer.callback([{ isIntersecting: true, target: section, boundingClientRect: { top: 0 } }]));
 
     await waitFor(() => {
-        expect(screen.getByRole('link', { name: 'Scaliente' })).toHaveClass('bg-[#fafafa]');
+        expect(screen.getByRole('navigation')).toHaveAttribute('data-theme', 'light');
     });
 });
 

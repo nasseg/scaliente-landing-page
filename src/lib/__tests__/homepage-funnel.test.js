@@ -3,73 +3,118 @@ const fs = require('fs');
 const path = require('path');
 
 const SRC_ROOT = path.join(__dirname, '..', '..');
+const PUBLIC_ROOT = path.join(SRC_ROOT, '..', 'public');
 const LANGS = ['fr', 'en', 'de'];
+const CLIPS = ['hero', 'profit', 'pubs', 'roas', 'produits', 'factures', 'ia'];
 
 function loadDictionary(lang) {
     return JSON.parse(fs.readFileSync(path.join(SRC_ROOT, 'dictionaries', `${lang}.json`), 'utf8'));
 }
 
+function read(relativePath) {
+    return fs.readFileSync(path.join(SRC_ROOT, relativePath), 'utf8');
+}
+
+const pageSource = read('app/[lang]/page.js');
+const heroSource = read('components/home/HomeHero.jsx');
+
 describe('homepage sales funnel', () => {
-    test('keeps the anonymized profit story ahead of the advertising screens', () => {
-        const carouselSource = fs.readFileSync(
-            path.join(SRC_ROOT, 'components', 'HeroProductCarousel.jsx'),
-            'utf8',
-        );
-        const dashboardPosition = carouselSource.indexOf("src: '/desktop_dashboard_overview_anonymized.png'");
-        const profitPosition = carouselSource.indexOf("src: '/desktop_dashboard_profit_anonymized.png'");
-        const reportPosition = carouselSource.indexOf("src: '/desktop_dashboard_report_anonymized.png'");
-        const adsPosition = carouselSource.indexOf("src: '/desktop_dashboard_ads_overview_anonymized.png'");
-
-        expect(dashboardPosition).toBeGreaterThanOrEqual(0);
-        expect(profitPosition).toBeGreaterThan(dashboardPosition);
-        expect(reportPosition).toBeGreaterThan(profitPosition);
-        expect(dashboardPosition).toBeLessThan(adsPosition);
-        expect(reportPosition).toBeLessThan(adsPosition);
-    });
-
-    test('keeps the approved nine-section narrative in order', () => {
-        const source = fs.readFileSync(path.join(SRC_ROOT, 'app', '[lang]', 'page.js'), 'utf8');
-        const ids = [
-            'profit-truth',
-            'attribution',
-            'decisions',
-            'inbox-beta',
-            'testimonials',
-            'how-it-works',
-            'pricing',
-            'faq',
-            'data-cta-final',
+    test('runs product, then proof, price and objections, then the last call', () => {
+        const order = [
+            '<HomeHero',
+            'id="profit-truth"',
+            'id="attribution"',
+            '<MoreFeatures',
+            'id="ai-connection"',
+            '<InboxSection',
+            '<HowItWorks',
+            '<Testimonials',
+            '<Pricing',
+            '<FAQ',
+            '<CTA',
+            '<Footer',
         ];
-        const sectionMarkup = [...source.matchAll(/<Section(?:\s+id="([^"]+)")?|<Section\s+data-cta-final=""/g)]
-            .map((match) => match[1] || 'data-cta-final');
-        expect(sectionMarkup).toEqual(ids);
+        const positions = order.map((marker) => pageSource.indexOf(marker));
+        expect(positions.every((position) => position >= 0)).toBe(true);
+        expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     });
 
-    test('keeps the integration proof inside the hero viewport', () => {
-        const source = fs.readFileSync(path.join(SRC_ROOT, 'app', '[lang]', 'page.js'), 'utf8');
-
-        expect(source).toContain('integrations={dict.logoMarquee}');
-        expect(source).not.toContain('<LogoMarquee');
+    test('the film opens the page: the hero clip is the priority image and replaces the carousel', () => {
+        expect(heroSource).toMatch(/<ClipPlayer[\s\S]*?name="hero"[\s\S]*?priority/);
+        expect(heroSource).toContain('<FilmButton');
+        expect(fs.existsSync(path.join(SRC_ROOT, 'components', 'HeroProductCarousel.jsx'))).toBe(false);
     });
 
-    test('introduces AI customer service semantically without replacing the indexed profit intent', () => {
-        const pageSource = fs.readFileSync(path.join(SRC_ROOT, 'app', '[lang]', 'page.js'), 'utf8');
-        const heroSource = fs.readFileSync(path.join(SRC_ROOT, 'components', 'Hero.jsx'), 'utf8');
-        const carouselSource = fs.readFileSync(
-            path.join(SRC_ROOT, 'components', 'HeroProductCarousel.jsx'),
-            'utf8',
-        );
+    test('playback rules live in one player: no section mounts its own video', () => {
+        const sections = fs.readdirSync(path.join(SRC_ROOT, 'components', 'home'))
+            .map((file) => read(`components/home/${file}`))
+            .concat(pageSource)
+            .join('\n');
+        expect(sections).not.toMatch(/<video|autoPlay/);
+    });
 
-        expect(pageSource).toContain('resolvePublicLaunchContent(dict.hero)');
-        expect(heroSource).toContain('descriptionSegments');
-        expect(heroSource).toContain('/features/ai-customer-service');
-        expect(carouselSource).toContain('/inbox-ai-demo-anonymized.png');
-        expect(carouselSource).toContain('INBOX_PUBLIC');
+    test('only the hero and three sections play by themselves; the card clips wait for the visitor', () => {
+        expect(pageSource.match(/clip="(profit|pubs|ia)"/g)).toHaveLength(3);
+        expect(read('components/home/MoreFeatures.jsx')).toContain('autoplay={false}');
+    });
+
+    test.each(LANGS)('every clip, its poster and the full film exist in %s', (lang) => {
+        CLIPS.forEach((clip) => {
+            ['webm', 'mp4', 'jpg'].forEach((extension) => {
+                expect(fs.existsSync(path.join(PUBLIC_ROOT, 'film', `${clip}-${lang}.${extension}`))).toBe(true);
+            });
+        });
+        ['mp4', 'jpg'].forEach((extension) => {
+            expect(fs.existsSync(path.join(PUBLIC_ROOT, 'film', `scaliente-${lang}.${extension}`))).toBe(true);
+        });
+    });
+
+    test('the stale dashboard screenshots are gone from the home page', () => {
+        const homeSources = [pageSource, heroSource, read('components/home/FeatureSection.jsx'), read('components/home/MoreFeatures.jsx')].join('\n');
+        expect(homeSources).not.toMatch(/desktop_dashboard|mobile_dashboard/);
+    });
+
+    test.each(LANGS)('one label for the primary action everywhere in %s', (lang) => {
+        const dict = loadDictionary(lang);
+        const labels = new Set([
+            dict.hero.ctaStart,
+            dict.navbar.freeTrial,
+            dict.common.getStarted,
+            dict.cta.button,
+            dict.pricing.plans.discovery.cta,
+        ]);
+        expect(labels.size).toBe(1);
+    });
+
+    test.each(LANGS)('the free plan is stated beside the action in %s: Discovery, 50 orders, no card', (lang) => {
+        const { microText } = loadDictionary(lang).hero;
+        expect(microText).toContain('Discovery');
+        expect(microText).toContain('50');
+        expect(microText).toMatch(/sans carte|no credit card|ohne Kreditkarte/);
+    });
+
+    test('signing in stays in the navigation and is not a second hero action', () => {
+        expect(heroSource).not.toMatch(/login|APP_LOGIN_URL|app\.scaliente\.com/);
+        expect(read('components/Navbar.jsx')).toContain('APP_LOGIN_URL');
+    });
+
+    test.each(LANGS)('the AI Inbox stays out of the hero in %s and keeps its own section', (lang) => {
+        const hero = JSON.stringify(loadDictionary(lang).hero);
+        expect(hero).not.toMatch(/Inbox|service client|customer service|Kundenservice/i);
+        expect(pageSource).toContain('resolvePublicLaunchContent(dict.inboxStory)');
+        expect(read('components/home/InboxSection.jsx')).toContain('/features/ai-customer-service');
     });
 
     test.each(LANGS)('keeps AI Inbox out of public pricing in %s', (lang) => {
         const pricing = JSON.stringify(loadDictionary(lang).pricing);
         expect(pricing).not.toMatch(/Inbox|bo[iî]te de r[ée]ception|Posteingang/i);
+    });
+
+    test('the home page still links to the feature pages it used to reach', () => {
+        const sources = [pageSource, read('components/home/MoreFeatures.jsx'), read('components/home/InboxSection.jsx')].join('\n');
+        ['profit-dashboard', 'ad-tracking', 'pixel-attribution', 'product-analytics', 'ai-customer-service'].forEach((slug) => {
+            expect(sources).toContain(`/features/${slug}`);
+        });
     });
 });
 
@@ -87,12 +132,17 @@ describe('verified review content is immutable during the redesign', () => {
     });
 
     test('preserves the indexed aggregate rating and maps the exact sourced review payload', () => {
-        const source = fs.readFileSync(path.join(SRC_ROOT, 'app', '[lang]', 'page.js'), 'utf8');
-        expect(source).toContain('aggregateRating:');
-        expect(source).toContain('ratingValue: "4.9"');
-        expect(source).toContain('ratingCount: "150"');
-        expect(source).toContain('review: (dict.testimonials?.reviews || []).map');
-        expect(source).toContain('reviewBody: review.text');
-        expect(source).toContain('name: review.author');
+        expect(pageSource).toContain('aggregateRating:');
+        expect(pageSource).toContain('ratingValue: "4.9"');
+        expect(pageSource).toContain('ratingCount: "150"');
+        expect(pageSource).toContain('review: (dict.testimonials?.reviews || []).map');
+        expect(pageSource).toContain('reviewBody: review.text');
+        expect(pageSource).toContain('name: review.author');
+    });
+
+    test('keeps the three structured-data blocks of the home page', () => {
+        ['"SoftwareApplication"', '"HowTo"', '"FAQPage"'].forEach((type) => {
+            expect(pageSource).toContain(`"@type": ${type}`);
+        });
     });
 });

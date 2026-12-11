@@ -36,14 +36,13 @@ const Footer = ({ content, lang }) => {
     ];
 
     return (
-        <footer data-header-theme="dark" className="relative z-20 border-t border-white/[0.08] bg-[#08080a] text-white">
-            <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-18">
+        <footer data-header-theme="dark" className="relative z-20 border-t border-white/[0.08] bg-navy-950 text-white">
+            <div className="mx-auto max-w-[1240px] px-5 py-14 sm:px-8 sm:py-16">
                 <div className="grid gap-12 lg:grid-cols-[1.1fr_1.9fr]">
                     <div className="max-w-sm">
-                        <Image src="/scaliente_horizontale.png" alt="Scaliente - Profit Tracker Shopify" width={132} height={44} className="h-8 w-auto" />
+                        <Image src="/scaliente_horizontale.png" alt="Scaliente - Profit Tracker Shopify" width={132} height={44} className="-ml-1.5 h-8 w-auto" />
                         <p className="mt-5 text-sm leading-6 text-zinc-400">{content?.tagline}</p>
-                        <span className="mt-6 block h-1 w-12 rounded-full bg-orange-500" aria-hidden="true" />
-                        <p className="mt-5 text-xs text-zinc-500">🇺🇸 {content?.madeInUsa || 'Made in USA'}</p>
+                        <p className="mt-4 text-xs text-zinc-400">{content?.madeInUsa || 'Made in USA'}</p>
                     </div>
 
                     <nav aria-label="Navigation de pied de page" className="grid gap-9 sm:grid-cols-3">
@@ -62,7 +61,7 @@ const Footer = ({ content, lang }) => {
             </div>
 
             <div className="border-t border-white/[0.08]">
-                <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-5 text-sm text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
                     <p>&copy; {new Date().getFullYear()} Scaliente. All rights reserved.</p>
                     <div className="flex items-center gap-6">
                         <a href="mailto:contact@scaliente.com" className="transition-colors hover:text-white">Contact</a>

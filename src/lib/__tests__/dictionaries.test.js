@@ -224,15 +224,54 @@ describe('pricing copy matches the app', () => {
 });
 
 describe('the homepage narrative is complete', () => {
-    const SECTIONS = ['profitStory', 'attributionStory', 'decisionStory', 'inboxStory'];
+    const SECTIONS = ['profit', 'ads', 'ai'];
 
-    test.each(LANGS)('all four narrative sections have complete headings in %s', (lang) => {
-        SECTIONS.forEach((section) => {
-            expect(typeof flat[lang][`${section}.eyebrow`]).toBe('string');
-            expect(typeof flat[lang][`${section}.title.main`]).toBe('string');
-            expect(typeof flat[lang][`${section}.title.highlight`]).toBe('string');
-            expect(typeof flat[lang][`${section}.description`]).toBe('string');
+    test.each(LANGS)('the hero and the product sections have their heading, text and clip description in %s', (lang) => {
+        ['title', 'subtitle', 'description', 'ctaStart', 'microText', 'demoNote', 'clipAlt', 'filmOpen'].forEach((key) => {
+            expect(typeof flat[lang][`hero.${key}`]).toBe('string');
         });
+        SECTIONS.forEach((section) => {
+            expect(typeof flat[lang][`home.${section}.title`]).toBe('string');
+            expect(typeof flat[lang][`home.${section}.description`]).toBe('string');
+            expect(typeof flat[lang][`home.${section}.clipAlt`]).toBe('string');
+        });
+        ['roas', 'products', 'invoices'].forEach((card) => {
+            expect(typeof flat[lang][`home.more.${card}.title`]).toBe('string');
+            expect(typeof flat[lang][`home.more.${card}.alt`]).toBe('string');
+        });
+        expect(typeof flat[lang]['inboxStory.title.main']).toBe('string');
+        expect(typeof flat[lang]['inboxStory.description']).toBe('string');
+    });
+
+    // The clips show a demo shop: the page says so once.
+    test.each(LANGS)('the figures of the clips are attributed to a demo shop in %s', (lang) => {
+        expect(flat[lang]['hero.demoNote']).toMatch(/démonstration|demo/i);
+    });
+
+    // customerPro: RELIABLE_COVERAGE = 0.6, and the pixel only sees data from its install date.
+    test.each(LANGS)('the pixel copy states its 60% coverage threshold and its install-date limit in %s', (lang) => {
+        const copy = flat[lang]['home.more.roas.text'];
+        expect(copy).toMatch(/60\s?%/);
+        expect(copy).toMatch(/installation|installed/i);
+    });
+
+    // customerPro/src/config/plans.js: mcpConnections is false on free, true on every paid plan.
+    test.each(LANGS)('the AI connection is described as read-only and for paid plans in %s', (lang) => {
+        const copy = Object.entries(flat[lang])
+            .filter(([key]) => key.startsWith('home.ai.points.'))
+            .map(([, value]) => value)
+            .join(' ');
+        expect(copy).toMatch(/lecture seule|read-only|Lesezugriff/i);
+        expect(copy).toMatch(/plans payants|paid plan|bezahlten Plänen/i);
+        expect(flat[lang]['pricing.plans.discovery.features.aiConnection']).toBeUndefined();
+    });
+
+    test.each(LANGS)('the home copy never claims the pixel beats ad blockers in %s', (lang) => {
+        const copy = Object.entries(flat[lang])
+            .filter(([key]) => key.startsWith('home.') || key.startsWith('hero.'))
+            .map(([, value]) => value)
+            .join(' ');
+        expect(copy).not.toMatch(/ad.?block|bloqueurs? de pub|Werbeblocker|most accurate|le plus précis|genaueste/i);
     });
 
     test.each(LANGS)('AI Inbox is explicitly labelled closed beta in %s', (lang) => {
@@ -240,11 +279,11 @@ describe('the homepage narrative is complete', () => {
     });
 
     // Disputes are surfaced on the dashboard and are NOT part of the profit formula.
-    test.each(LANGS)('the decision story never claims disputes are deducted from profit in %s', (lang) => {
+    test.each(LANGS)('the profit section never claims disputes are deducted from profit in %s', (lang) => {
         const copy = Object.entries(flat[lang])
-            .filter(([key]) => key.startsWith('decisionStory.'))
+            .filter(([key]) => key.startsWith('home.profit.'))
             .map(([, value]) => value)
             .join(' ');
-        expect(copy).not.toMatch(/litiges? (compris|déduits?)|disputes? (included|deducted)|Disputes? (enthalten|abgezogen)/i);
+        expect(copy).not.toMatch(/litiges?|disputes?|Disputes?/i);
     });
 });

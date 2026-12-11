@@ -45,39 +45,30 @@ const Logos = {
     ),
 };
 
-const LogoMarquee = ({ content, embedded = false }) => {
-    const logos = [
-        { name: "Shopify", Component: Logos.Shopify },
-        { name: "Google", Component: Logos.Google },
-        { name: "Meta", Component: Logos.Meta },
-        { name: "TikTok", Component: Logos.TikTok },
-        { name: "Pinterest", Component: Logos.Pinterest },
-        { name: "Snapchat", Component: Logos.Snapchat },
-    ];
+const LOGOS = [
+    { name: 'Shopify', Component: Logos.Shopify },
+    { name: 'Meta', Component: Logos.Meta },
+    { name: 'Google', Component: Logos.Google },
+    { name: 'TikTok', Component: Logos.TikTok },
+    { name: 'Pinterest', Component: Logos.Pinterest },
+    { name: 'Snapchat', Component: Logos.Snapchat },
+];
 
-    const Wrapper = embedded ? 'div' : 'section';
-
-    return (
-        <Wrapper className={embedded
-            ? 'hero-integration-rail border-t border-white/[0.09] text-white'
-            : 'border-b border-white/[0.08] bg-[#0b0b0c]/35 text-white'}>
-            <div className={embedded
-                ? 'mx-auto flex h-11 max-w-[1740px] items-center justify-center px-5 sm:px-8 lg:h-[76px] lg:justify-between lg:px-10'
-                : 'mx-auto flex max-w-7xl flex-col items-center gap-6 px-5 py-9 sm:px-8 lg:flex-row lg:justify-between'}>
-                <p className={embedded
-                    ? 'hidden shrink-0 text-sm font-medium text-zinc-300 lg:block'
-                    : 'shrink-0 text-sm font-medium text-zinc-500'}>{content?.title}</p>
-                <div className="flex items-center justify-center gap-x-5 sm:gap-x-7 lg:justify-end lg:gap-x-[clamp(1.5rem,2.2vw,2.5rem)]">
-                    {logos.map((logo) => (
-                        <div key={logo.name} className="flex items-center gap-2 text-zinc-400 transition-colors duration-200 hover:text-zinc-100" title={logo.name}>
-                            <div className="[&>svg]:h-[18px] [&>svg]:w-[18px] lg:[&>svg]:h-5 lg:[&>svg]:w-5" aria-hidden="true"><logo.Component /></div>
-                            <span className={embedded ? 'sr-only text-sm font-semibold lg:not-sr-only' : 'text-sm font-semibold'}>{logo.name}</span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </Wrapper>
-    );
-};
+/** The sources Scaliente reads, as one still row under the hero. */
+const LogoMarquee = ({ label }) => (
+    <div className="border-t border-white/[0.08]">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-5 sm:px-8 lg:h-[4.75rem] lg:py-0">
+            <p className="shrink-0 text-sm text-haze">{label}</p>
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:ml-auto lg:gap-x-9">
+                {LOGOS.map((logo) => (
+                    <li key={logo.name} className="flex items-center gap-2 text-mist">
+                        <span className="[&>svg]:h-[18px] [&>svg]:w-[18px]" aria-hidden="true"><logo.Component /></span>
+                        <span className="text-sm font-medium">{logo.name}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </div>
+);
 
 export default LogoMarquee;

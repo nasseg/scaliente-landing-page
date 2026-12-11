@@ -2,11 +2,11 @@
     "common": {
         "loading": "Loading...",
         "error": "An error occurred",
-        "getStarted": "Start Free",
+        "getStarted": "Install for free",
         "viewDemo": "View Demo",
         "login": "Login",
-        "freeTrial": "Start Free",
-        "24hTrial": "Start Free",
+        "freeTrial": "Install for free",
+        "24hTrial": "Install for free",
         "month": "month",
         "year": "year",
         "monthly": "Monthly",
@@ -22,7 +22,7 @@
         "faq": "FAQ",
         "guides": "Guides",
         "login": "Login",
-        "freeTrial": "Free Trial",
+        "freeTrial": "Install for free",
         "navigationLabel": "Main navigation",
         "mobileMenuLabel": "Main menu",
         "openMenu": "Open menu",
@@ -53,46 +53,15 @@
         }
     },
     "hero": {
-        "pill": "Shopify profit tracker",
         "title": "Shopify shows your sales.",
         "subtitle": "Scaliente shows what you keep.",
-        "description": "Scaliente combines Shopify orders, costs and ad spend to calculate net profit and reveal margin leaks.",
-        "definition": "Scaliente is a profit-tracking application for Shopify stores. It brings together orders, product costs, shipping, fees, taxes and ad spend from Meta, Google, TikTok, Pinterest and Snapchat. Orders arrive through Shopify webhooks; ad spend is updated once or twice daily and can be refreshed manually.",
-        "ctaStart": "Add Scaliente to Shopify",
-        "ctaLogin": "Open my workspace",
-        "microText": "Discovery at €0 · no credit card required.",
-        "dashboard": {
-            "overview": "Overview",
-            "profit": "Anonymised Scaliente real-profit dashboard with net profit, margin and cost breakdown",
-            "report": "Anonymised Scaliente monthly report with net profit, revenue and costs",
-            "inbox": "Scaliente AI customer service with an anonymised conversation, Shopify context and reply draft",
-            "performance": "Your real-time performance",
-            "today": "Today",
-            "yesterday": "Yesterday",
-            "totalRevenue": "Total Revenue",
-            "netProfit": "Net Profit",
-            "netMargin": "Net Margin:",
-            "supplierCosts": "Supplier Costs",
-            "adSpend": "Ad Spend",
-            "avgOrderValue": "Avg Order Value",
-            "pending": "Pending",
-            "menu": {
-                "dashboard": "Dashboard",
-                "adsInsights": "Ads Insights",
-                "profit": "Profit",
-                "inbox": "Inbox",
-                "settings": "Settings",
-                "logout": "Log out",
-                "store": "Store"
-            }
-        },
-        "publicLaunch": {
-            "descriptionSegments": {
-                "before": "Scaliente brings profit, ad attribution and ",
-                "link": "AI customer service",
-                "after": " into one workspace connected to your Shopify data."
-            }
-        }
+        "description": "The Shopify app that takes product costs, shipping, fees, taxes and ad spend out of your sales, then shows your net profit.",
+        "ctaStart": "Install for free",
+        "microText": "Free Discovery plan: 50 orders a month, no credit card.",
+        "demoNote": "Figures from a demo shop.",
+        "clipAlt": "Scaliente demo: Shopify sales, costs taken out one by one, then the net profit",
+        "filmOpen": "Watch the full film (70 s, with sound)",
+        "integrationsLabel": "Connects to"
     },
     "logoMarquee": {
         "title": "Shopify, Meta, Google, TikTok, Pinterest and Snapchat, together"
@@ -154,15 +123,15 @@
             "selected": "Selected plan"
         },
         "antiObjection": {
-            "title": "Start with what you actually need",
-            "description": "The recommendation depends only on the selected order volume. Start with Discovery, then change plans from the app."
+            "title": "Start with Discovery",
+            "description": "You move to a paid plan from the app, when your order volume calls for it."
         },
         "trial": "7-day trial on paid plans, no commitment",
         "plans": {
             "discovery": {
                 "name": "Discovery",
                 "badge": "Free Forever",
-                "desc": "Ideal to start (Referrals & New shops)",
+                "desc": "To get started and check your figures",
                 "features": {
                     "orders": "Up to 50 orders/month",
                     "shop": "1 store",
@@ -173,7 +142,7 @@
                     "collaborators": "1 user",
                     "aiInsights": "AI Insights"
                 },
-                "cta": "Create Free Account"
+                "cta": "Install for free"
             },
             "lite": {
                 "name": "Lite",
@@ -188,7 +157,7 @@
                     "collaborators": "1 user",
                     "aiInsights": "AI Insights"
                 },
-                "cta": "Unlock Lite Mode"
+                "cta": "Try Lite for 7 days"
             },
             "starter": {
                 "name": "Starter",
@@ -203,7 +172,7 @@
                     "collaborators": "2 users",
                     "aiInsights": "AI Insights"
                 },
-                "cta": "Unlock Starter Mode"
+                "cta": "Try Starter for 7 days"
             },
             "growth": {
                 "name": "Growth",
@@ -218,7 +187,7 @@
                     "collaborators": "5 users",
                     "aiInsights": "AI Insights"
                 },
-                "cta": "Switch to Growth"
+                "cta": "Try Growth for 7 days"
             },
             "scale": {
                 "name": "Scale",
@@ -234,9 +203,11 @@
                     "collaborators": "Unlimited users",
                     "aiInsights": "AI Insights"
                 },
-                "cta": "Switch to Scale"
+                "cta": "Try Scale for 7 days"
             }
-        }
+        },
+        "billingLabel": "Billing",
+        "paidNote": "Every paid plan includes the read-only AI connection (Claude, ChatGPT)."
     },
     "founderStory": {
         "founderStory": {
@@ -307,6 +278,14 @@
             "inbox": {
                 "q": "Is AI customer service included in the plans?",
                 "a": "Not yet. AI Inbox is in closed beta. It is presented separately and no capacity or quota is included in current public plans."
+            },
+            "aiConnection": {
+                "q": "Can my AI change my data?",
+                "a": "No. The connection to Claude or ChatGPT is read-only: your AI reads your Scaliente figures, it cannot change anything. It is included in every paid plan and you can cut the access from your settings."
+            },
+            "hosting": {
+                "q": "Where is my data hosted?",
+                "a": "Your Scaliente data is hosted in Europe."
             }
         },
         "publicLaunch": {
@@ -321,8 +300,8 @@
         "badge": "Start with your own data",
         "title": "You know your revenue. Now see what remains.",
         "subtitle": "Connect Shopify, configure costs and review profit in an interface built for decisions.",
-        "button": "Start for free",
-        "noCard": "Discovery requires no credit card.",
+        "button": "Install for free",
+        "noCard": "Free Discovery plan: 50 orders a month, no credit card.",
         "socialProof": "Trusted by 200+ e-commerce merchants"
     },
     "exitPopup": {
@@ -514,7 +493,7 @@
         }
     },
     "footer": {
-        "tagline": "The financial operating system for Shopify store owners. Certified Shopify App Store.",
+        "tagline": "The app that works out your real Shopify profit. Available on the Shopify App Store.",
         "madeInUsa": "Made in USA",
         "product": "Product",
         "resources": "Resources",
@@ -539,11 +518,11 @@
         "copyright": "© {{year}} Scaliente. All rights reserved."
     },
     "cookieConsent": {
-        "title": "We use cookies",
-        "text": "This site uses essential cookies for site operation and analytics cookies to improve your experience. By clicking \"Accept\", you consent to the use of all cookies. You can modify your preferences at any time.",
+        "title": "Cookies",
+        "text": "Essential cookies to run the site, and analytics cookies to improve it.",
         "learnMore": "Learn more",
-        "acceptAll": "Accept all cookies",
-        "essentialOnly": "Essential cookies only"
+        "acceptAll": "Accept all",
+        "essentialOnly": "Essentials only"
     },
     "metadata": {
         "title": "Scaliente | Net Profit & Real Profitability Tracker for Shopify",
@@ -2027,74 +2006,6 @@
             }
         }
     },
-    "profitStory": {
-        "eyebrow": "The truth about profit",
-        "title": {
-            "main": "From revenue to",
-            "highlight": "net profit"
-        },
-        "description": "Revenue does not tell you what remains. Scaliente reconciles the line items that actually move your margin in one view.",
-        "equation": {
-            "label": "The margin waterfall",
-            "revenue": "Revenue",
-            "resultLabel": "Calculated result",
-            "result": "Your net profit"
-        },
-        "costs": {
-            "ads": "Ad spend",
-            "cogs": "Product costs (COGS)",
-            "shipping": "Shipping",
-            "fees": "Payment fees and taxes",
-            "expenses": "Declared expenses"
-        },
-        "imageAlt": "Anonymized Scaliente dashboard showing net profit and costs"
-    },
-    "attributionStory": {
-        "eyebrow": "First-party attribution",
-        "title": {
-            "main": "Connect every sale to the",
-            "highlight": "right signal"
-        },
-        "description": "The Shopify pixel collects journey events and their marketing identifiers. Scaliente reconciles them with the order without hiding direct or unattributed sales.",
-        "signal": {
-            "title": "Readable attribution, not a black box.",
-            "description": "The channel, campaign and journey remain inspectable. When the signal is missing, the uncertainty stays visible.",
-            "transparency": "Attributions below the reliability threshold are not presented as certain."
-        },
-        "journey": {
-            "click": "Click",
-            "session": "Session",
-            "checkout": "Order",
-            "channel": "Channel"
-        },
-        "screenLabel": "Ads Insights",
-        "screenNote": "Anonymized data",
-        "imageAlt": "Anonymized Scaliente Ads Insights view"
-    },
-    "decisionStory": {
-        "eyebrow": "From measurement to action",
-        "title": {
-            "main": "Numbers that show you",
-            "highlight": "what to do"
-        },
-        "description": "A dashboard earns its place by making the next decision clearer, not by stacking more metrics.",
-        "aside": "Compare attributed revenue, spend, ROAS, breakeven and profit without switching tools.",
-        "decisions": {
-            "budgets": {
-                "title": "Adjust budgets",
-                "description": "Read spend, attributed revenue and ROAS by channel before scaling or stopping a campaign."
-            },
-            "margin": {
-                "title": "Protect margin",
-                "description": "Review product costs, fees, shipping and breakeven ROAS in the same context."
-            },
-            "anomalies": {
-                "title": "Spot anomalies",
-                "description": "Refunds, pending orders and disputes remain separate and visible for easier follow-up."
-            }
-        },
-        "imageAlt": "Anonymized Meta Ads analysis in Scaliente"
-    },
     "guides": {
         "common": {
             "readArticle": "Read the guide",
@@ -2267,9 +2178,84 @@
             "beta": null
         }
     },
-    "productFilm": {
-        "title": "Scaliente in 70 seconds",
-        "play": "Watch the film",
-        "posterAlt": "Scaliente, the app that works out your real profit"
+    "home": {
+        "player": {
+            "play": "Play the animation",
+            "pause": "Pause the animation",
+            "filmTitle": "Scaliente in 70 seconds",
+            "close": "Close the film"
+        },
+        "profit": {
+            "title": "Everything your sales cost you, taken out line by line.",
+            "description": "Product costs, shipping, payment fees, taxes, ad spend, fixed expenses: each one has its line. You see what is left and you can check every calculation.",
+            "points": {
+                "live": {
+                    "title": "Updated with every order",
+                    "text": "Orders arrive live from Shopify. Ad spend is synced once or twice a day."
+                },
+                "costs": {
+                    "title": "Your costs, set once",
+                    "text": "A fixed cost per product or a percentage of the sale price: you set it, the calculation follows."
+                },
+                "statement": {
+                    "title": "A statement every month",
+                    "text": "From revenue down to net profit, with every cost itemised."
+                }
+            },
+            "link": "See the profit dashboard",
+            "clipAlt": "Scaliente profit and loss statement: revenue, each cost taken out, then net profit"
+        },
+        "ads": {
+            "title": "Know which ad to cut, and which one to scale.",
+            "description": "Scaliente sets each campaign against your Shopify orders and your costs. A campaign can show a good ROAS and still lose you money: here, you see it.",
+            "points": {
+                "verdict": {
+                    "title": "A verdict for each campaign",
+                    "text": "Cut, watch or scale: each campaign carries its recommendation."
+                },
+                "platforms": {
+                    "title": "Five ad platforms in one place",
+                    "text": "Meta, Google, TikTok, Pinterest and Snapchat, next to your Shopify sales."
+                },
+                "theme": {
+                    "title": "Your theme is not modified",
+                    "text": "The pixel installs through Shopify’s official Web Pixel extension."
+                }
+            },
+            "link": "See ad tracking",
+            "clipAlt": "Scaliente flags a campaign that loses money, to cut, and a profitable one, to scale"
+        },
+        "more": {
+            "title": "Your other decisions, with figures too.",
+            "note": "Stock tracking and invoice reading: on paid plans.",
+            "roas": {
+                "title": "The ROAS measured, not the one reported",
+                "text": "The Scaliente pixel starts from your Shopify orders. It only sees data from the day it is installed: until its coverage reaches 60%, Scaliente shows Shopify’s last click.",
+                "link": "Pixel and attribution",
+                "alt": "The ROAS reported by Meta compared with the ROAS measured by the Scaliente pixel"
+            },
+            "products": {
+                "title": "Margin and stock, product by product",
+                "text": "Your best seller is not always your best margin. Scaliente shows each product’s margin, the days of stock left and the expected stock-out date.",
+                "link": "Product analytics",
+                "alt": "Scaliente product table with margin per product, then the days of stock left"
+            },
+            "invoices": {
+                "title": "Supplier invoices read for you",
+                "text": "Drop the invoice: Scaliente reads it, you confirm, the stock updates.",
+                "alt": "A supplier invoice read by Scaliente, then the stock updated"
+            }
+        },
+        "ai": {
+            "badge": "New",
+            "title": "Ask Claude or ChatGPT.",
+            "description": "How much did you really make? Which campaign should you cut? Your AI answers with your Scaliente figures.",
+            "points": {
+                "readOnly": "Read-only: your AI reads your figures, it cannot change anything.",
+                "plans": "Included in every paid plan.",
+                "revoke": "You cut the access whenever you want, from your settings."
+            },
+            "clipAlt": "The question “How much did I really make?” asked to Claude, and the answer drawn from Scaliente figures"
+        }
     }
 }

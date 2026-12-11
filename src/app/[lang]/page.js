@@ -1,18 +1,15 @@
 import { getDictionary } from '../i18n';
 import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import ProductFilm from '@/components/ProductFilm';
-import ProfitStory from '@/components/stories/ProfitStory';
-import AttributionStory from '@/components/stories/AttributionStory';
-import DecisionStory from '@/components/stories/DecisionStory';
-import InboxStory from '@/components/stories/InboxStory';
+import HomeHero from '@/components/home/HomeHero';
+import FeatureSection from '@/components/home/FeatureSection';
+import MoreFeatures from '@/components/home/MoreFeatures';
+import InboxSection from '@/components/home/InboxSection';
 import HowItWorks from '@/components/HowItWorks';
 import Testimonials from '@/components/Testimonials';
 import Pricing from '@/components/Pricing';
 import FAQ from '@/components/FAQ';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
-import Section from '@/components/ui/Section';
 import StickyMobileCTA from '@/components/StickyMobileCTA';
 import { SITE_URL, localizedUrl } from '@/lib/site';
 import { resolvePublicLaunchContent } from '@/lib/public-launch-content';
@@ -20,7 +17,7 @@ import { resolvePublicLaunchContent } from '@/lib/public-launch-content';
 export default async function Home({ params }) {
   const { lang } = await params;
   const dict = await getDictionary(lang);
-  const heroContent = resolvePublicLaunchContent(dict.hero);
+  const home = dict.home;
   const inboxStoryContent = resolvePublicLaunchContent(dict.inboxStory);
   const faqContent = resolvePublicLaunchContent(dict.faq);
 
@@ -104,7 +101,7 @@ export default async function Home({ params }) {
   };
 
   return (
-    <div className="min-h-screen selection:bg-orange-500/30 font-sans">
+    <div className="home min-h-screen font-sans selection:bg-white/25">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }}
@@ -119,65 +116,46 @@ export default async function Home({ params }) {
       />
       <Navbar content={dict.navbar} common={dict.common} lang={lang} />
 
-      <div data-header-theme="dark" className="relative z-10 bg-[#09090b]">
-        <Hero content={heroContent} common={dict.common} integrations={dict.logoMarquee} lang={lang} />
+      {/* The product, on the film's navy ground */}
+      <div data-header-theme="dark">
+        <HomeHero content={dict.hero} player={home.player} lang={lang} />
         <div data-hero-end />
+        <FeatureSection
+          id="profit-truth"
+          content={home.profit}
+          clip="profit"
+          link={{ href: `/${lang}/features/profit-dashboard`, label: home.profit.link }}
+          player={home.player}
+          lang={lang}
+        />
+        <FeatureSection
+          id="attribution"
+          content={home.ads}
+          clip="pubs"
+          link={{ href: `/${lang}/features/ad-tracking`, label: home.ads.link }}
+          player={home.player}
+          lang={lang}
+          flip
+        />
+        <MoreFeatures content={home.more} player={home.player} lang={lang} />
+        <FeatureSection id="ai-connection" content={home.ai} clip="ia" player={home.player} lang={lang} />
+        <InboxSection content={inboxStoryContent} lang={lang} />
+        <HowItWorks content={dict.howItWorks} cta={dict.hero.ctaStart} note={dict.hero.microText} />
       </div>
 
-      {/* Outside the alternating container: the parity of the sections below does not move */}
-      <div data-header-theme="dark" className="relative z-10 bg-[#09090b]">
-        <ProductFilm content={dict.productFilm} lang={lang} />
+      {/* Proof, price and objections, on paper */}
+      <div data-header-theme="light" className="bg-paper text-ink">
+        <Testimonials content={dict.testimonials} founderStory={dict.founderStory} />
+        <Pricing content={dict.pricing} common={dict.common} lang={lang} />
+        <FAQ content={faqContent} />
       </div>
 
-      {/* Auto-alternating sections: odd=light, even=dark */}
-      <div className="alternating-sections relative z-20 bg-[#09090b]">
-        {/* 1 = odd = LIGHT */}
-        <Section id="profit-truth">
-          <ProfitStory content={dict.profitStory} />
-        </Section>
-
-        {/* 2 = even = DARK */}
-        <Section id="attribution" frosted>
-          <AttributionStory content={dict.attributionStory} />
-        </Section>
-
-        <Section id="decisions">
-          <DecisionStory content={dict.decisionStory} />
-        </Section>
-
-        <Section id="inbox-beta" frosted>
-          <InboxStory content={inboxStoryContent} lang={lang} />
-        </Section>
-
-        {/* 5 = odd = LIGHT */}
-        <Section id="testimonials">
-          <Testimonials content={dict.testimonials} founderStory={dict.founderStory} />
-        </Section>
-
-        {/* 6 = even = DARK */}
-        <Section id="how-it-works" frosted>
-          <HowItWorks content={dict.howItWorks} />
-        </Section>
-
-        {/* 7 = odd = LIGHT */}
-        <Section id="pricing">
-          <Pricing content={dict.pricing} common={dict.common} />
-        </Section>
-
-        {/* 8 = even = DARK */}
-        <Section id="faq" frosted>
-          <FAQ content={faqContent} />
-        </Section>
-
-        {/* 9 = odd = LIGHT */}
-        <Section data-cta-final="">
-          <CTA content={dict.cta} />
-        </Section>
+      <div data-header-theme="dark">
+        <CTA content={dict.cta} />
       </div>
 
-      {/* Footer */}
       <Footer content={dict.footer} lang={lang} />
-      <StickyMobileCTA label={dict.common?.getStarted || 'Commencer Gratuitement'} />
+      <StickyMobileCTA label={dict.hero.ctaStart} />
     </div>
   );
 }

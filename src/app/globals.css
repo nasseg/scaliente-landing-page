@@ -742,86 +742,56 @@ textarea:focus-visible {
   --divider: rgba(255,255,255,0.11);
 }
 
-/* One deliberate first-load sequence. Content is visible before animation and
-   the reduced-motion block below disables it entirely. */
-@keyframes hero-copy-enter {
-  from { opacity: 0.001; transform: translateY(18px); }
+/* Home page: the film's palette. Navy ground, two greys, one orange kept for the figure
+   that matters. */
+@theme {
+  --color-navy-950: #0a1226;
+  --color-navy-900: #0c1427;
+  --color-navy-800: #111c36;
+  --color-navy-700: #1c2947;
+  --color-mist: #a3acc0;
+  --color-haze: #7f89a3;
+  --color-signal: #ff7a3d;
+  --color-paper: #f5f6f8;
+  --color-ink: #0a1226;
+  --color-ink-soft: #4a556b;
+  --color-line: #e2e5eb;
+}
+
+.home {
+  --nav-dark: #0a1226;
+  background: #0a1226;
+}
+
+/* The hero enters once on load; nothing else on the page animates on its own. */
+@keyframes home-enter {
+  from { opacity: 0.001; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes hero-stage-enter {
-  from { opacity: 0.001; transform: translateY(26px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.home-enter {
+  animation: home-enter 600ms var(--ease-out-premium) both;
 }
 
-/* A single product-focused light treatment replaces the previous WebGL layer.
-   The blur is static; only the isolated light sheet transforms and fades. */
-.hero-ambient {
-  isolation: isolate;
-  background: linear-gradient(104deg, #09090b 0%, #09090b 54%, #0d0b0a 76%, #09090b 100%);
+.home-enter-late {
+  animation: home-enter 700ms 90ms var(--ease-out-premium) both;
 }
 
-.hero-ambient__depth {
-  background: radial-gradient(ellipse 38% 50% at 80% 42%, rgba(249, 115, 22, 0.085), rgba(249, 115, 22, 0.025) 42%, transparent 72%);
+.film-dialog::backdrop {
+  background: rgba(4, 8, 20, 0.86);
 }
 
-.hero-ambient__light-pass {
-  inset-block: -24%;
-  left: 48%;
-  width: min(34rem, 38vw);
-  contain: paint;
-  opacity: 0;
-  background: linear-gradient(102deg, transparent 30%, rgba(249, 115, 22, 0.018) 42%, rgba(255, 184, 117, 0.09) 50%, rgba(249, 115, 22, 0.028) 57%, transparent 70%);
-  filter: blur(20px);
-  transform: translate3d(-58%, 0, 0) rotate(7deg);
-  will-change: transform, opacity;
+.faq-item > summary {
+  list-style: none;
 }
 
-@keyframes hero-light-pass {
-  0%, 8% { opacity: 0; transform: translate3d(-58%, 0, 0) rotate(7deg); }
-  28% { opacity: 0.28; }
-  68% { opacity: 0.36; }
-  92%, 100% { opacity: 0; transform: translate3d(84%, 0, 0) rotate(7deg); }
-}
-
-@keyframes hero-integrations-enter {
-  from { opacity: 0.001; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+.faq-item > summary::-webkit-details-marker {
+  display: none;
 }
 
 @keyframes section-reveal {
   from { opacity: 0.001; transform: translateY(28px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.hero-copy {
-  animation: hero-copy-enter 700ms var(--ease-out-premium) both;
-}
-
-.hero-stage {
-  animation: hero-stage-enter 900ms 120ms var(--ease-out-premium) both;
-}
-
-.hero-integration-rail {
-  background: linear-gradient(90deg, rgba(9, 9, 11, 0.92), rgba(9, 9, 11, 0.38) 58%, rgba(9, 9, 11, 0.78));
-  animation: hero-integrations-enter 720ms 360ms var(--ease-out-premium) both;
-}
-
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .hero-ambient__light-pass {
-    animation: hero-light-pass 18s var(--ease-out-premium) infinite;
-  }
-}
-
-@keyframes hero-product-mobile-flow {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-product-mobile-flow {
-    animation: hero-product-mobile-flow var(--hero-mobile-duration, 18s) linear infinite;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

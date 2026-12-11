@@ -2,11 +2,11 @@
     "common": {
         "loading": "Lädt...",
         "error": "Ein Fehler ist aufgetreten",
-        "getStarted": "Kostenlos starten",
+        "getStarted": "Kostenlos installieren",
         "viewDemo": "Demo ansehen",
         "login": "Anmelden",
-        "freeTrial": "Kostenlos starten",
-        "24hTrial": "Kostenlos starten",
+        "freeTrial": "Kostenlos installieren",
+        "24hTrial": "Kostenlos installieren",
         "month": "Monat",
         "year": "Jahr",
         "monthly": "Monatlich",
@@ -22,7 +22,7 @@
         "faq": "FAQ",
         "guides": "Leitfäden",
         "login": "Anmelden",
-        "freeTrial": "Kostenlos testen",
+        "freeTrial": "Kostenlos installieren",
         "navigationLabel": "Hauptnavigation",
         "mobileMenuLabel": "Hauptmenü",
         "openMenu": "Menü öffnen",
@@ -53,46 +53,15 @@
         }
     },
     "hero": {
-        "pill": "Shopify-Gewinn-Tracker",
         "title": "Shopify zeigt Ihre Umsätze.",
         "subtitle": "Scaliente zeigt, was Ihnen bleibt.",
-        "description": "Scaliente bündelt Shopify-Bestellungen, Kosten und Werbeausgaben, berechnet den Nettogewinn und zeigt Margenverluste.",
-        "definition": "Scaliente ist eine Gewinnanalyse für Shopify-Shops. Sie führt Bestellungen, Produktkosten, Versand, Gebühren, Steuern und Werbeausgaben von Meta, Google, TikTok, Pinterest und Snapchat zusammen. Bestellungen kommen über Shopify-Webhooks; Werbeausgaben werden ein- bis zweimal täglich aktualisiert und können manuell neu geladen werden.",
-        "ctaStart": "Scaliente zu Shopify hinzufügen",
-        "ctaLogin": "Meinen Bereich öffnen",
-        "microText": "Discovery für 0 € · keine Kreditkarte erforderlich.",
-        "dashboard": {
-            "overview": "Übersicht",
-            "profit": "Anonymisiertes Scaliente-Gewinn-Dashboard mit Nettogewinn, Marge und Kostenaufteilung",
-            "report": "Anonymisierter Scaliente-Monatsbericht mit Nettogewinn, Umsatz und Kosten",
-            "inbox": "Scaliente KI-Kundenservice mit anonymisiertem Gespräch, Shopify-Kontext und Antwortentwurf",
-            "performance": "Ihre Leistung in Echtzeit",
-            "today": "Heute",
-            "yesterday": "Gestern",
-            "totalRevenue": "Gesamtumsatz",
-            "netProfit": "NETTOGEWINN",
-            "netMargin": "Nettomarge:",
-            "supplierCosts": "Lieferantenkosten",
-            "adSpend": "Werbeausgaben",
-            "avgOrderValue": "Durchschnittl. Bestellwert",
-            "pending": "Ausstehend",
-            "menu": {
-                "dashboard": "Dashboard",
-                "adsInsights": "Anzeigen-Insights",
-                "profit": "Gewinn",
-                "inbox": "Posteingang",
-                "settings": "Einstellungen",
-                "logout": "Abmelden",
-                "store": "Shop"
-            }
-        },
-        "publicLaunch": {
-            "descriptionSegments": {
-                "before": "Scaliente vereint Gewinn, Werbezuordnung und ",
-                "link": "KI-Kundenservice",
-                "after": " in einem mit Ihren Shopify-Daten verbundenen Bereich."
-            }
-        }
+        "description": "Die Shopify-App, die Produktkosten, Versand, Gebühren, Steuern und Werbung von Ihrem Umsatz abzieht und Ihren Nettogewinn anzeigt.",
+        "ctaStart": "Kostenlos installieren",
+        "microText": "Kostenloser Discovery-Plan: 50 Bestellungen pro Monat, ohne Kreditkarte.",
+        "demoNote": "Zahlen eines Demo-Shops.",
+        "clipAlt": "Scaliente-Demo: Shopify-Umsatz, die Kosten einzeln abgezogen, dann der Nettogewinn",
+        "filmOpen": "Den ganzen Film ansehen (70 s, mit Ton)",
+        "integrationsLabel": "Verbindet sich mit"
     },
     "logoMarquee": {
         "title": "Shopify, Meta, Google, TikTok, Pinterest und Snapchat, vereint"
@@ -154,15 +123,15 @@
             "selected": "Gewählter Tarif"
         },
         "antiObjection": {
-            "title": "Starten Sie mit Ihrem tatsächlichen Bedarf",
-            "description": "Die Empfehlung hängt nur vom gewählten Bestellvolumen ab. Starten Sie mit Discovery und wechseln Sie später in der App."
+            "title": "Starten Sie mit Discovery",
+            "description": "Sie wechseln in der App zu einem bezahlten Plan, wenn Ihr Bestellvolumen es verlangt."
         },
         "trial": "7 Tage Testphase für bezahlte Tarife, ohne Bindung",
         "plans": {
             "discovery": {
                 "name": "Discovery",
                 "badge": "Für immer kostenlos",
-                "desc": "Ideal für den Start (Empfehlungen & neue Shops)",
+                "desc": "Zum Starten und Prüfen Ihrer Zahlen",
                 "features": {
                     "orders": "Bis zu 50 Bestellungen/Monat",
                     "shop": "1 Shop",
@@ -173,7 +142,7 @@
                     "collaborators": "1 Nutzer",
                     "aiInsights": "KI-Analysen"
                 },
-                "cta": "Kostenlos starten"
+                "cta": "Kostenlos installieren"
             },
             "lite": {
                 "name": "Lite",
@@ -188,7 +157,7 @@
                     "collaborators": "1 Nutzer",
                     "aiInsights": "KI-Analysen"
                 },
-                "cta": "Lite-Modus freischalten"
+                "cta": "Lite 7 Tage testen"
             },
             "starter": {
                 "name": "Starter",
@@ -203,7 +172,7 @@
                     "collaborators": "2 Nutzer",
                     "aiInsights": "KI-Analysen"
                 },
-                "cta": "Starter-Modus freischalten"
+                "cta": "Starter 7 Tage testen"
             },
             "growth": {
                 "name": "Growth",
@@ -218,7 +187,7 @@
                     "collaborators": "5 Nutzer",
                     "aiInsights": "KI-Analysen"
                 },
-                "cta": "Auf Growth wechseln"
+                "cta": "Growth 7 Tage testen"
             },
             "scale": {
                 "name": "Scale",
@@ -234,9 +203,11 @@
                     "collaborators": "Unbegrenzte Nutzer",
                     "aiInsights": "KI-Analysen"
                 },
-                "cta": "Auf Scale wechseln"
+                "cta": "Scale 7 Tage testen"
             }
-        }
+        },
+        "billingLabel": "Abrechnung",
+        "paidNote": "Alle bezahlten Pläne enthalten die KI-Verbindung mit Lesezugriff (Claude, ChatGPT)."
     },
     "founderStory": {
         "founderStory": {
@@ -307,6 +278,14 @@
             "inbox": {
                 "q": "Ist der KI-Kundenservice in den Tarifen enthalten?",
                 "a": "Noch nicht. Die KI-Inbox ist in geschlossener Beta. Sie wird separat vorgestellt; in den aktuellen öffentlichen Tarifen ist kein Kontingent enthalten."
+            },
+            "aiConnection": {
+                "q": "Kann meine KI meine Daten ändern?",
+                "a": "Nein. Die Verbindung zu Claude oder ChatGPT hat nur Lesezugriff: Ihre KI liest Ihre Scaliente-Zahlen, sie kann nichts ändern. Sie ist in allen bezahlten Plänen enthalten, und Sie können den Zugriff in Ihren Einstellungen entziehen."
+            },
+            "hosting": {
+                "q": "Wo werden meine Daten gehostet?",
+                "a": "Ihre Scaliente-Daten werden in Europa gehostet."
             }
         },
         "publicLaunch": {
@@ -321,8 +300,8 @@
         "badge": "Starten Sie mit Ihren eigenen Daten",
         "title": "Ihren Umsatz kennen Sie. Sehen Sie jetzt, was bleibt.",
         "subtitle": "Verbinden Sie Shopify, konfigurieren Sie Kosten und prüfen Sie Ihren Gewinn in einer Oberfläche für klare Entscheidungen.",
-        "button": "Kostenlos starten",
-        "noCard": "Discovery ohne Kreditkarte.",
+        "button": "Kostenlos installieren",
+        "noCard": "Kostenloser Discovery-Plan: 50 Bestellungen pro Monat, ohne Kreditkarte.",
         "socialProof": "Von 200+ E-Commerce-Händlern genutzt"
     },
     "exitPopup": {
@@ -514,7 +493,7 @@
         }
     },
     "footer": {
-        "tagline": "Das finanzielle Betriebssystem für E-Händler. Zertifiziert vom Shopify App Store.",
+        "tagline": "Die App, die Ihren echten Shopify-Gewinn berechnet. Erhältlich im Shopify App Store.",
         "madeInUsa": "Made in USA",
         "product": "Produkt",
         "resources": "Ressourcen",
@@ -539,11 +518,11 @@
         "copyright": "© {{year}} Scaliente. Alle Rechte vorbehalten."
     },
     "cookieConsent": {
-        "title": "Wir verwenden Cookies",
-        "text": "Diese Website verwendet wesentliche Cookies für den Betrieb der Website und Analyse-Cookies, um Ihre Erfahrung zu verbessern. Durch Klicken auf \"Akzeptieren\" stimmen Sie der Verwendung aller Cookies zu. Sie können Ihre Einstellungen jederzeit ändern.",
+        "title": "Cookies",
+        "text": "Wesentliche Cookies für den Betrieb der Website und Analyse-Cookies, um sie zu verbessern.",
         "learnMore": "Mehr erfahren",
-        "acceptAll": "Alle Cookies akzeptieren",
-        "essentialOnly": "Nur wesentliche Cookies"
+        "acceptAll": "Alle akzeptieren",
+        "essentialOnly": "Nur wesentliche"
     },
     "metadata": {
         "title": "Scaliente | Nettogewinn & Echter Gewinn Tracker für Shopify",
@@ -2027,74 +2006,6 @@
             }
         }
     },
-    "profitStory": {
-        "eyebrow": "Die Wahrheit über Gewinn",
-        "title": {
-            "main": "Vom Umsatz zum",
-            "highlight": "Nettogewinn"
-        },
-        "description": "Umsatz zeigt nicht, was bleibt. Scaliente führt die Posten, die Ihre Marge bewegen, in einer Ansicht zusammen.",
-        "equation": {
-            "label": "Die Margenkaskade",
-            "revenue": "Umsatz",
-            "resultLabel": "Berechnetes Ergebnis",
-            "result": "Ihr Nettogewinn"
-        },
-        "costs": {
-            "ads": "Werbeausgaben",
-            "cogs": "Produktkosten (COGS)",
-            "shipping": "Versand",
-            "fees": "Zahlungsgebühren und Steuern",
-            "expenses": "Erfasste Ausgaben"
-        },
-        "imageAlt": "Anonymisiertes Scaliente-Dashboard mit Nettogewinn und Kosten"
-    },
-    "attributionStory": {
-        "eyebrow": "First-Party-Attribution",
-        "title": {
-            "main": "Verbinden Sie jeden Verkauf mit dem",
-            "highlight": "richtigen Signal"
-        },
-        "description": "Das Shopify-Pixel erfasst Journey-Ereignisse und Marketing-IDs. Scaliente gleicht sie mit der Bestellung ab, ohne direkte oder nicht zugeordnete Verkäufe zu verstecken.",
-        "signal": {
-            "title": "Nachvollziehbare Attribution statt Blackbox.",
-            "description": "Kanal, Kampagne und Journey bleiben prüfbar. Fehlt das Signal, bleibt die Unsicherheit sichtbar.",
-            "transparency": "Attributionen unterhalb der Zuverlässigkeitsschwelle werden nicht als sicher dargestellt."
-        },
-        "journey": {
-            "click": "Klick",
-            "session": "Sitzung",
-            "checkout": "Bestellung",
-            "channel": "Kanal"
-        },
-        "screenLabel": "Ads Insights",
-        "screenNote": "Anonymisierte Daten",
-        "imageAlt": "Anonymisierte Scaliente Ads-Insights-Ansicht"
-    },
-    "decisionStory": {
-        "eyebrow": "Von Messung zu Handlung",
-        "title": {
-            "main": "Zahlen, die zeigen,",
-            "highlight": "was zu tun ist"
-        },
-        "description": "Ein Dashboard ist dann wertvoll, wenn es die nächste Entscheidung klarer macht – nicht wenn es nur Metriken stapelt.",
-        "aside": "Vergleichen Sie zugeordneten Umsatz, Ausgaben, ROAS, Break-even und Gewinn ohne Toolwechsel.",
-        "decisions": {
-            "budgets": {
-                "title": "Budgets anpassen",
-                "description": "Prüfen Sie Ausgaben, zugeordneten Umsatz und ROAS je Kanal, bevor Sie eine Kampagne skalieren oder stoppen."
-            },
-            "margin": {
-                "title": "Marge schützen",
-                "description": "Betrachten Sie Produktkosten, Gebühren, Versand und Break-even-ROAS im selben Kontext."
-            },
-            "anomalies": {
-                "title": "Abweichungen erkennen",
-                "description": "Erstattungen, ausstehende Bestellungen und Disputes bleiben getrennt sichtbar und leichter nachzuverfolgen."
-            }
-        },
-        "imageAlt": "Anonymisierte Meta-Ads-Analyse in Scaliente"
-    },
     "guides": {
         "common": {
             "readArticle": "Leitfaden lesen",
@@ -2246,9 +2157,84 @@
             "beta": null
         }
     },
-    "productFilm": {
-        "title": "Scaliente in 70 Sekunden",
-        "play": "Film ansehen",
-        "posterAlt": "Scaliente, die App, die Ihren echten Gewinn berechnet"
+    "home": {
+        "player": {
+            "play": "Animation abspielen",
+            "pause": "Animation anhalten",
+            "filmTitle": "Scaliente in 70 Sekunden",
+            "close": "Film schließen"
+        },
+        "profit": {
+            "title": "Alles, was Ihr Umsatz Sie kostet, Zeile für Zeile abgezogen.",
+            "description": "Produktkosten, Versand, Zahlungsgebühren, Steuern, Werbung, Fixkosten: Jeder Posten hat seine Zeile. Sie sehen, was bleibt, und können jede Rechnung prüfen.",
+            "points": {
+                "live": {
+                    "title": "Mit jeder Bestellung aktuell",
+                    "text": "Bestellungen kommen live aus Shopify. Werbeausgaben werden ein- bis zweimal täglich synchronisiert."
+                },
+                "costs": {
+                    "title": "Ihre Kosten, einmal eingestellt",
+                    "text": "Fixe Kosten pro Produkt oder ein Prozentsatz des Verkaufspreises: Sie stellen es ein, die Rechnung folgt."
+                },
+                "statement": {
+                    "title": "Eine Abrechnung pro Monat",
+                    "text": "Vom Umsatz bis zum Nettogewinn, mit jedem Kostenposten im Detail."
+                }
+            },
+            "link": "Zum Gewinn-Dashboard",
+            "clipAlt": "Scaliente-Ergebnisrechnung: Umsatz, jeder Kostenposten abgezogen, dann der Nettogewinn"
+        },
+        "ads": {
+            "title": "Wissen, welche Anzeige Sie stoppen und welche Sie ausbauen.",
+            "description": "Scaliente stellt jede Kampagne Ihren Shopify-Bestellungen und Ihren Kosten gegenüber. Eine Kampagne kann einen guten ROAS zeigen und trotzdem Geld verlieren: Hier sehen Sie es.",
+            "points": {
+                "verdict": {
+                    "title": "Ein Urteil pro Kampagne",
+                    "text": "Stoppen, beobachten oder ausbauen: Jede Kampagne trägt ihre Empfehlung."
+                },
+                "platforms": {
+                    "title": "Fünf Werbeplattformen an einem Ort",
+                    "text": "Meta, Google, TikTok, Pinterest und Snapchat, neben Ihrem Shopify-Umsatz."
+                },
+                "theme": {
+                    "title": "Ihr Theme bleibt unverändert",
+                    "text": "Der Pixel wird über Shopifys offizielle Web-Pixel-Erweiterung installiert."
+                }
+            },
+            "link": "Zum Anzeigen-Tracking",
+            "clipAlt": "Scaliente markiert eine Kampagne, die Geld verliert, zum Stoppen und eine rentable zum Ausbauen"
+        },
+        "more": {
+            "title": "Ihre anderen Entscheidungen, ebenfalls mit Zahlen.",
+            "note": "Lagerverfolgung und Rechnungserfassung: in den bezahlten Plänen.",
+            "roas": {
+                "title": "Der gemessene ROAS, nicht der gemeldete",
+                "text": "Der Scaliente-Pixel geht von Ihren Shopify-Bestellungen aus. Er sieht nur Daten ab seiner Installation: Bis seine Abdeckung 60 % erreicht, zeigt Scaliente den letzten Klick von Shopify.",
+                "link": "Pixel und Attribution",
+                "alt": "Der von Meta gemeldete ROAS im Vergleich zum ROAS, den der Scaliente-Pixel misst"
+            },
+            "products": {
+                "title": "Marge und Lager, Produkt für Produkt",
+                "text": "Ihr Bestseller hat nicht immer die beste Marge. Scaliente zeigt die Marge jedes Produkts, die verbleibenden Lagertage und das erwartete Ausverkaufsdatum.",
+                "link": "Produktanalyse",
+                "alt": "Scaliente-Produkttabelle mit Marge pro Produkt, dann die verbleibenden Lagertage"
+            },
+            "invoices": {
+                "title": "Lieferantenrechnungen, für Sie gelesen",
+                "text": "Rechnung ablegen: Scaliente liest sie, Sie bestätigen, der Lagerbestand wird aktualisiert.",
+                "alt": "Eine von Scaliente gelesene Lieferantenrechnung, dann der aktualisierte Lagerbestand"
+            }
+        },
+        "ai": {
+            "badge": "Neu",
+            "title": "Fragen Sie Claude oder ChatGPT.",
+            "description": "Wie viel haben Sie wirklich verdient? Welche Kampagne sollten Sie stoppen? Ihre KI antwortet mit Ihren Scaliente-Zahlen.",
+            "points": {
+                "readOnly": "Nur Lesezugriff: Ihre KI liest Ihre Zahlen, sie kann nichts ändern.",
+                "plans": "In allen bezahlten Plänen enthalten.",
+                "revoke": "Sie entziehen den Zugriff jederzeit in Ihren Einstellungen."
+            },
+            "clipAlt": "Die Frage „Wie viel habe ich wirklich verdient?“ an Claude und die Antwort aus den Scaliente-Zahlen"
+        }
     }
 }
