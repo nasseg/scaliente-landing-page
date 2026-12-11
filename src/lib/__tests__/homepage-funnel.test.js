@@ -55,9 +55,9 @@ describe('homepage sales funnel', () => {
         expect(sections).not.toMatch(/<video|autoPlay/);
     });
 
-    test('only the hero and three sections play by themselves; the card clips wait for the visitor', () => {
+    test('every clip of the page plays by itself: no section opts out', () => {
         expect(pageSource.match(/clip="(profit|pubs|ia)"/g)).toHaveLength(3);
-        expect(read('components/home/MoreFeatures.jsx')).toContain('autoplay={false}');
+        expect(read('components/home/MoreFeatures.jsx')).not.toMatch(/autoplay/i);
     });
 
     test.each(LANGS)('every clip, its poster and the full film exist in %s', (lang) => {

@@ -8,7 +8,7 @@ const CARDS = [
     { key: 'invoices', clip: 'factures' },
 ];
 
-/** Three more capabilities. Their clips wait for the visitor: nothing here plays by itself. */
+/** Three more capabilities, each with its clip. */
 export default function MoreFeatures({ content, player, lang }) {
     return (
         <section id="more" aria-labelledby="more-title" className="border-t border-white/[0.08] py-20 text-white sm:py-28">
@@ -25,7 +25,6 @@ export default function MoreFeatures({ content, player, lang }) {
                                     lang={lang}
                                     alt={card?.alt}
                                     labels={player}
-                                    autoplay={false}
                                     sizes="(min-width: 768px) 400px, 100vw"
                                     className="rounded-xl border border-white/10"
                                 />

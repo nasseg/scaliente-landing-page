@@ -83,7 +83,7 @@ describe('ClipPlayer', () => {
         show(container);
         await flush();
         const sources = [...container.querySelectorAll('video source')].map((source) => source.getAttribute('src'));
-        expect(sources).toEqual(['/film/profit-fr.webm', '/film/profit-fr.mp4']);
+        expect(sources).toEqual(['/film/profit-fr.mp4', '/film/profit-fr.webm', '/film/profit-fr.mp4']);
         expect(container.querySelector('video').muted).toBe(true);
         expect(container.querySelector('video')).toHaveAttribute('playsinline');
         expect(container.querySelector('video').isPlaying).toBe(true);
@@ -106,7 +106,6 @@ describe('ClipPlayer', () => {
         await flush();
         const sources = [...container.querySelectorAll('video source')].map((source) => [source.getAttribute('media'), source.getAttribute('src')]);
         expect(sources).toEqual([
-            ['(max-width: 639px)', '/film/usage-carre-fr.webm'],
             ['(max-width: 639px)', '/film/usage-carre-fr.mp4'],
             [null, '/film/usage-fr.webm'],
             [null, '/film/usage-fr.mp4'],
@@ -145,7 +144,7 @@ describe('ClipPlayer', () => {
     });
 
     test('falls back to the poster and a play control when the browser refuses autoplay', async () => {
-        playResult = () => Promise.reject(new Error('NotAllowedError'));
+        playResult = () => Promise.reject(Object.assign(new Error('refused'), { name: 'NotAllowedError' }));
         const { container } = render(<ClipPlayer name="profit" lang="fr" alt="Poster" labels={labels} />);
         show(container);
         await flush();
@@ -173,26 +172,56 @@ describe('ClipPlayer', () => {
         expect(screen.getByRole('button', { name: labels.play })).toBeInTheDocument();
     });
 
-    test('plays one clip at a time: the most visible one', async () => {
+    test('every clip on screen plays, and stops once it has left', async () => {
         const first = render(<ClipPlayer name="profit" lang="fr" alt="First" labels={labels} />);
         const second = render(<ClipPlayer name="pubs" lang="fr" alt="Second" labels={labels} />);
         show(first.container, 0.6);
         show(second.container, 0.9);
         await flush();
-        expect(first.container.querySelector('video').isPlaying).toBeFalsy();
+        expect(first.container.querySelector('video').isPlaying).toBe(true);
         expect(second.container.querySelector('video').isPlaying).toBe(true);
 
-        show(second.container, 0);
+        show(first.container, 0);
         await flush();
-        expect(first.container.querySelector('video').isPlaying).toBe(true);
-        expect(second.container.querySelector('video').isPlaying).toBe(false);
+        expect(first.container.querySelector('video').isPlaying).toBe(false);
+        expect(second.container.querySelector('video').isPlaying).toBe(true);
     });
 
-    test('a clip that is mostly off screen does not play', async () => {
+    test('starts when a quarter shows and keeps playing until it is gone', async () => {
         const { container } = render(<ClipPlayer name="profit" lang="fr" alt="Poster" labels={labels} />);
-        show(container, 0.25);
+        show(container, 0.1);
         await flush();
         expect(container.querySelector('video').isPlaying).toBeFalsy();
+        show(container, 0.25);
+        await flush();
+        expect(container.querySelector('video').isPlaying).toBe(true);
+        show(container, 0.1);
+        await flush();
+        expect(container.querySelector('video').isPlaying).toBe(true);
+    });
+
+    test('a clip scrolled past while loading starts by itself on the way back', async () => {
+        playResult = () => Promise.reject(Object.assign(new Error('interrupted'), { name: 'AbortError' }));
+        const { container } = render(<ClipPlayer name="profit" lang="fr" alt="Poster" labels={labels} />);
+        show(container);
+        show(container, 0);
+        await flush();
+
+        playResult = () => Promise.resolve();
+        show(container);
+        await flush();
+        expect(container.querySelector('video').isPlaying).toBe(true);
+    });
+
+    test('a refused clip starts at the first touch of the page', async () => {
+        playResult = () => Promise.reject(Object.assign(new Error('refused'), { name: 'NotAllowedError' }));
+        const { container } = render(<ClipPlayer name="profit" lang="fr" alt="Poster" labels={labels} />);
+        show(container);
+        await flush();
+        playResult = () => Promise.resolve();
+        fireEvent.touchEnd(document.body);
+        await flush();
+        expect(container.querySelector('video').isPlaying).toBe(true);
     });
 
     test('pauses while the tab is hidden and resumes when it is back', async () => {
@@ -208,20 +237,6 @@ describe('ClipPlayer', () => {
         act(() => { document.dispatchEvent(new Event('visibilitychange')); });
         await flush();
         expect(container.querySelector('video').isPlaying).toBe(true);
-    });
-
-    test('a clip without autoplay waits for the visitor, then takes over from the playing one', async () => {
-        const auto = render(<ClipPlayer name="profit" lang="fr" alt="Auto" labels={labels} />);
-        const manual = render(<ClipPlayer name="roas" lang="fr" alt="Manual" labels={labels} autoplay={false} />);
-        show(auto.container, 1);
-        show(manual.container, 0.6);
-        await flush();
-        expect(manual.container.querySelector('video')).toBeNull();
-
-        fireEvent.click(manual.getByRole('button', { name: labels.play }));
-        await flush();
-        expect(manual.container.querySelector('video').isPlaying).toBe(true);
-        expect(auto.container.querySelector('video').isPlaying).toBe(false);
     });
 });
 

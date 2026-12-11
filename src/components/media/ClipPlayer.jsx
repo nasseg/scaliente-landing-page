@@ -3,11 +3,12 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import Image, { getImageProps } from 'next/image';
 import { Pause, Play } from 'lucide-react';
-import { canAutoplay, claimClip, registerClip, reportClip } from '@/lib/clipPlayback';
+import { START_RATIO, canAutoplay, registerClip, reportClip, startClip } from '@/lib/clipPlayback';
 
-const NEAR_VIEWPORT = '400px 0px';
+const NEAR_VIEWPORT = '100% 0px'; // one screen ahead, so the clip is ready when it arrives
 const PHONE = '(max-width: 639px)'; // below Tailwind's `sm`, like the square frame
-const RATIO_STEPS = [0, 0.25, 0.5, 0.75, 1];
+const RATIO_STEPS = [0, START_RATIO, 1];
+const GESTURES = ['touchend', 'click', 'keydown'];
 
 function subscribeToMotionPreference(onChange) {
     const query = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -45,8 +46,8 @@ function Poster({ base, phoneBase, alt, width, height, priority, sizes }) {
 /**
  * A silent looping clip over its poster. The poster is the only thing the page loads; the video
  * sources are attached once the page is idle (`priority`), the clip nears the viewport, or the
- * visitor presses play. With `autoplay`, it starts by itself unless the visitor asked for reduced
- * motion or data saving. `phoneName` is the same clip composed in a square: phones get it instead.
+ * visitor presses play. It starts by itself as it enters the screen, unless the visitor asked for
+ * reduced motion or data saving. `phoneName` is the same clip composed in a square, for phones.
  */
 export default function ClipPlayer({
     name,
@@ -56,7 +57,6 @@ export default function ClipPlayer({
     labels,
     width = 1280,
     height = 720,
-    autoplay = true,
     priority = false,
     sizes = '(min-width: 1024px) 50vw, 100vw',
     className = '',
@@ -64,7 +64,7 @@ export default function ClipPlayer({
     const id = useId();
     const rootRef = useRef(null);
     const videoRef = useRef(null);
-    const claimRef = useRef(false);
+    const startRef = useRef(false);
     const motionAllowed = useSyncExternalStore(subscribeToMotionPreference, canAutoplay, () => null);
     const [attached, setAttached] = useState(false);
     const [started, setStarted] = useState(false);
@@ -73,7 +73,7 @@ export default function ClipPlayer({
     const [playing, setPlaying] = useState(false);
     const [revealed, setRevealed] = useState(false);
 
-    const auto = autoplay && motionAllowed === true;
+    const auto = motionAllowed === true;
     const wanted = (auto || started) && !userPaused && !refused;
     const base = `/film/${name}-${lang}`;
     const phoneBase = phoneName ? `/film/${phoneName}-${lang}` : null;
@@ -82,8 +82,8 @@ export default function ClipPlayer({
         play: () => {
             const video = videoRef.current;
             if (!video || !video.paused) return;
-            // A browser that refuses autoplay leaves the poster and its play button.
-            video.play()?.catch(() => setRefused(true));
+            // Scrolling past a clip that is still loading aborts play(): only a refusal leaves the play button.
+            video.play()?.catch((error) => { if (error?.name === 'NotAllowedError') setRefused(true); });
         },
         pause: () => videoRef.current?.pause(),
     }), [id]);
@@ -112,18 +112,29 @@ export default function ClipPlayer({
 
     useEffect(() => {
         reportClip(id, { eligible: wanted && attached });
-        if (wanted && attached && claimRef.current) {
-            claimRef.current = false;
-            claimClip(id);
+        if (wanted && attached && startRef.current) {
+            startRef.current = false;
+            startClip(id);
         }
     }, [id, wanted, attached]);
+
+    // A phone saving its battery refuses autoplay until the visitor touches the page: try again then.
+    useEffect(() => {
+        if (!refused) return undefined;
+        const retry = ({ target }) => {
+            // A touch on the clip itself is its own button's business.
+            if (!rootRef.current?.contains(target)) setRefused(false);
+        };
+        GESTURES.forEach((name) => document.addEventListener(name, retry, { passive: true }));
+        return () => GESTURES.forEach((name) => document.removeEventListener(name, retry));
+    }, [refused]);
 
     const toggle = () => {
         if (playing) {
             setUserPaused(true);
             return;
         }
-        claimRef.current = true;
+        startRef.current = true;
         setUserPaused(false);
         setRefused(false);
         setStarted(true);
@@ -140,7 +151,7 @@ export default function ClipPlayer({
             {attached && (
                 <video
                     ref={videoRef}
-                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${revealed ? 'opacity-100' : 'opacity-0'}`}
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${revealed ? 'opacity-100' : 'opacity-0'}`}
                     width={width}
                     height={height}
                     muted
@@ -153,8 +164,8 @@ export default function ClipPlayer({
                     onPlaying={() => { setPlaying(true); setRevealed(true); }}
                     onPause={() => setPlaying(false)}
                 >
-                    {phoneBase && <source media={PHONE} src={`${phoneBase}.webm`} type="video/webm" />}
-                    {phoneBase && <source media={PHONE} src={`${phoneBase}.mp4`} type="video/mp4" />}
+                    {/* Phones decode H.264 in hardware, not always VP9. */}
+                    <source media={PHONE} src={`${phoneBase || base}.mp4`} type="video/mp4" />
                     <source src={`${base}.webm`} type="video/webm" />
                     <source src={`${base}.mp4`} type="video/mp4" />
                 </video>
