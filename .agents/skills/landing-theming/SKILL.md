@@ -28,13 +28,12 @@ The dots (`DotRings.jsx`, `lib/heroDotsField.js`) belong to the openings and to
 the closing call. Speed is `LIFE`, size is `DOT`, strength is `HOLD` and `UNDER`;
 on a phone flat waves leave from the opening's `data-primary-action` button.
 
-Every opening is lit from above (`.hero-light`). The home opening is the exception to the rings:
-`PageHero backdrop="film"` lays a still field (`.hero-dots`) and `FilmStage` frames the clip. Its
-halo is drawn from the clip's own frames, and a wave of dots leaves the frame at each page the film
-turns to (`lib/filmBeats.js`, measured on the files: re-measure if the clip is rendered again).
-The wave keeps the field's grain (only its edge moves, through `--beat`; never scale a dot layer)
-and stays beside the frame, clear of the words. On a phone a border of dots lights around the frame
-instead: there the frame fills the width, and a wave could only cross the button.
+Every opening is lit from above (`.hero-light`; straight on a phone, nothing round behind the title).
+The home opening has no rings (`PageHero backdrop="film"`): the film is its only motion. `FilmStage`
+sets the clip in a lit frame over a still band of orange dots (`.film-floor`) that comes out from
+behind its top and never reaches the words. Tried and refused on 2026-12-11: a halo drawn from the
+film, a still grey field, and a wave of dots on each page change of the film (a second motion that
+competes with the film and with the orange button).
 
 ## Affiliate page: `.alternating-sections`
 
