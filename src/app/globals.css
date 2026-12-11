@@ -271,43 +271,72 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
-/* A wave of dots that leaves the frame when the film turns a page. On a phone it is flat, never a circle. */
-.film-beat {
-  width: 62%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-image: radial-gradient(rgb(255 106 43 / 0.9) 1.1px, transparent 1.7px);
-  background-size: 6px 6px;
-  mask-image: radial-gradient(closest-side, transparent 72%, #000 84%, #000 90%, transparent 100%);
-  opacity: 0;
-  animation: film-beat 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+/* When the film turns a page, its dots answer. The dots keep the field's size: only the edge of the
+   wave moves, never the grain. On a wide screen the wave runs out beside the frame, clipped short
+   above and below so it never crosses the words; on a phone, where the frame fills the width, a
+   border of dots lights around the frame instead. */
+@property --beat {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
 }
 
-/* On a phone the frame fills the width: the wave shows above and below it, as flat arcs across the screen. */
+.film-beat-room {
+  position: absolute;
+  inset: -6% -14%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.film-beat,
+.film-fringe {
+  background-image: radial-gradient(rgb(255 106 43 / 0.85) 0.9px, transparent 1.4px);
+  background-size: 6px 6px;
+  pointer-events: none;
+}
+
+.film-beat {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(ellipse calc(20% + var(--beat) * 60%) calc(25% + var(--beat) * 75%) at 50% 50%, transparent 70%, #000 85%, #000 92%, transparent 100%);
+  animation: film-beat 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.film-fringe {
+  display: none;
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  border-radius: calc(1.5rem + 12px);
+  animation: film-fringe 1.4s ease-out both;
+}
+
 @media (max-width: 639px) {
-  .film-beat {
-    width: 130%;
-    aspect-ratio: 1.6;
-    animation: film-beat-flat 2.4s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+  .film-beat-room {
+    display: none;
+  }
+
+  .film-fringe {
+    display: block;
   }
 }
 
-/* Only the arcs past the frame show on a phone: the wave starts near its rim and stays lit longer. */
-@keyframes film-beat-flat {
-  0% { transform: scale(0.7); opacity: 0; }
-  10% { opacity: 1; }
-  60% { opacity: 0.85; }
-  100% { transform: scale(2.3); opacity: 0; }
+@keyframes film-beat {
+  0% { --beat: 0; opacity: 0; }
+  15% { opacity: 1; }
+  100% { --beat: 1; opacity: 0; }
 }
 
-@keyframes film-beat {
-  0% { transform: scale(0.25); opacity: 0; }
-  12% { opacity: 1; }
-  100% { transform: scale(2.4); opacity: 0; }
+@keyframes film-fringe {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .film-beat {
+  .film-beat,
+  .film-fringe {
     display: none;
   }
 }

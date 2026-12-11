@@ -16,7 +16,8 @@ function sourceIn(root) {
 
 /**
  * The hero clip set in a lit frame. Behind it, a halo drawn from the clip's own frames, so its
- * colours are the film's; at each page the film turns to, a wave of dots leaves the frame. Neither
+ * colours are the film's; at each page the film turns to, its dots answer: a wave beside the frame, or
+ * on a phone a border of dots around it. Neither
  * moves where the visitor asked for reduced motion: the halo then holds the poster's colours.
  */
 export default function FilmStage({ children }) {
@@ -93,9 +94,10 @@ export default function FilmStage({ children }) {
 
     return (
         <div ref={rootRef} className="relative isolate">
-            <div aria-hidden="true" className="pointer-events-none absolute -inset-x-[10%] -inset-y-[40%] -z-10 grid place-items-center">
+            <div aria-hidden="true" className="film-beat-room">
                 {beat > 0 && <span key={beat} className="film-beat" />}
             </div>
+            {beat > 0 && <span key={`fringe-${beat}`} aria-hidden="true" className="film-fringe" />}
             <canvas ref={glowRef} aria-hidden="true" width={24} height={14} className="film-glow" />
             <div className="film-frame">{children}</div>
         </div>

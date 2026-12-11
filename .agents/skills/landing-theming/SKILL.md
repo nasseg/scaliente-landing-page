@@ -32,7 +32,9 @@ Every opening is lit from above (`.hero-light`). The home opening is the excepti
 `PageHero backdrop="film"` lays a still field (`.hero-dots`) and `FilmStage` frames the clip. Its
 halo is drawn from the clip's own frames, and a wave of dots leaves the frame at each page the film
 turns to (`lib/filmBeats.js`, measured on the files: re-measure if the clip is rendered again).
-On a phone the wave is flat, never a circle.
+The wave keeps the field's grain (only its edge moves, through `--beat`; never scale a dot layer)
+and stays beside the frame, clear of the words. On a phone a border of dots lights around the frame
+instead: there the frame fills the width, and a wave could only cross the button.
 
 ## Affiliate page: `.alternating-sections`
 
