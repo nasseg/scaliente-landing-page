@@ -22,7 +22,7 @@ export default function HomeHero({ content, player, lang }) {
                 )}
                 subtitle={content?.description}
                 action={{ label: content?.ctaStart, note: content?.microText, location: 'hero' }}
-                pace={2}
+                depth
                 continued
                 media={(
                     <>

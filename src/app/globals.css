@@ -230,6 +230,64 @@ textarea:focus-visible {
   }
 }
 
+/* The home's opening: planes of light falling from above, two depths drifting against each other.
+   No dot, no circle, no orange; only transform and opacity move. --plane scales both layers. */
+.hero-planes {
+  --plane: 1;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 0, #000 52%, transparent 92%);
+}
+
+.hero-planes::before,
+.hero-planes::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70vw;
+  width: 200vw;
+  transform-origin: 50% 0;
+  transform: skewX(14deg);
+}
+
+/* Far: wide, pale. */
+.hero-planes::before {
+  background: linear-gradient(90deg,
+    transparent 30vw, rgb(150 180 255 / 0.11) calc(30vw + 1px), transparent 56vw,
+    transparent 62vw, rgb(150 180 255 / 0.11) calc(62vw + 1px), transparent 94vw,
+    transparent 112vw, rgb(150 180 255 / 0.11) calc(112vw + 1px), transparent 152vw);
+  opacity: calc(0.5 * var(--plane));
+}
+
+/* Near: narrower, a hairline of light on the edge. */
+.hero-planes::after {
+  background: linear-gradient(90deg,
+    transparent 44vw, rgb(190 210 255 / 0.3) calc(44vw + 1px), rgb(150 180 255 / 0.13) calc(44vw + 2px), transparent 58vw,
+    transparent 96vw, rgb(190 210 255 / 0.3) calc(96vw + 1px), rgb(150 180 255 / 0.13) calc(96vw + 2px), transparent 112vw,
+    transparent 141vw, rgb(190 210 255 / 0.3) calc(141vw + 1px), rgb(150 180 255 / 0.13) calc(141vw + 2px), transparent 152vw);
+  opacity: calc(0.62 * var(--plane));
+}
+
+@keyframes plane-far {
+  from { transform: skewX(14deg) translate3d(clamp(-70px, -5vw, -30px), 0, 0); }
+  to { transform: skewX(14deg) translate3d(clamp(30px, 5vw, 70px), 0, 0); }
+}
+
+@keyframes plane-near {
+  from { transform: skewX(14deg) translate3d(clamp(60px, 9vw, 130px), 0, 0); opacity: calc(0.5 * var(--plane)); }
+  to { transform: skewX(14deg) translate3d(clamp(-130px, -9vw, -60px), 0, 0); opacity: calc(0.78 * var(--plane)); }
+}
+
+/* Only here: the global reduced-motion rule does not reach pseudo-elements. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-planes::before { animation: plane-far 38s ease-in-out infinite alternate; }
+  .hero-planes::after { animation: plane-near 24s ease-in-out infinite alternate; }
+}
+
 /* The hero clip's frame: a rim with a line of light along its top, lifted off the page. */
 .film-frame {
   position: relative;
