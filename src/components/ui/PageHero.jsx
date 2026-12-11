@@ -4,13 +4,16 @@ import InstallButton from '@/components/home/InstallButton';
 /**
  * Opening of every page: the promise centred over the field of dots, then the product's window.
  * `action` ({ label, note, location }) is the install button. `before` goes above the title, `children`
- * under the text, `media` in the window's place.
+ * under the text, `media` in the window's place. `backdrop` is `rings`, the dots lit by rings behind
+ * the title, or `film`, a still field over the whole opening for a film that brings its own beat.
  */
-export default function PageHero({ title, subtitle, description, action, before, children, media }) {
+export default function PageHero({ title, subtitle, description, action, before, children, media, backdrop = 'rings' }) {
     return (
-        <section data-header-theme="dark" className="bg-navy-950 pb-[var(--sheet-radius)] text-white">
-            <div className="relative isolate">
-                <DotRings />
+        <section data-header-theme="dark" className="hero-light relative isolate overflow-x-clip bg-navy-950 pb-[var(--sheet-radius)] text-white">
+            {backdrop === 'film' && <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0 -z-10" />}
+            {/* Above the film's waves, which reach up past the frame. */}
+            <div className="relative isolate z-10">
+                {backdrop === 'rings' && <DotRings />}
                 <div className="home-enter mx-auto flex max-w-[1400px] flex-col items-center px-5 pb-10 pt-24 text-center sm:px-8 sm:pb-12 sm:pt-28">
                     {before}
                     <h1 className="max-w-[22ch] text-[clamp(2.125rem,4.5vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.035em] has-[span]:max-w-none">{title}</h1>

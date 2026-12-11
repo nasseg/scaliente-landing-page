@@ -218,6 +218,90 @@ textarea:focus-visible {
   background: var(--color-navy-950);
 }
 
+/* The openings are lit from above: the navy clears toward the top instead of lying flat. */
+.hero-light {
+  background-image: radial-gradient(ellipse 70% 55% at 50% -8%, #2c4c92 0%, #16295a 38%, rgb(11 23 51 / 0) 75%);
+}
+
+/* A still field of dots over the whole opening that holds the film, fading before its edges. */
+.hero-dots {
+  background-image: radial-gradient(rgb(183 192 214 / 0.2) 1px, transparent 1.6px);
+  background-size: 6px 6px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 58%, #000 30%, transparent 78%);
+}
+
+/* The hero clip's frame: a rim with a line of light along its top, lifted off the page. */
+.film-frame {
+  position: relative;
+  padding: 6px;
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, #22386a, var(--color-navy-900));
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 40px 80px -30px rgb(0 0 0 / 0.7);
+}
+
+.film-frame::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+}
+
+@media (min-width: 640px) {
+  .film-frame {
+    padding: 10px;
+    border-radius: 1.875rem;
+  }
+}
+
+/* The halo behind the frame: a few pixels of the film, spread wide. */
+.film-glow {
+  position: absolute;
+  z-index: -1;
+  left: 4%;
+  top: 8%;
+  width: 92%;
+  height: 96%;
+  border-radius: 2.5rem;
+  filter: blur(48px) saturate(1.6);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* A wave of dots that leaves the frame when the film turns a page. On a phone it is flat, never a circle. */
+.film-beat {
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-image: radial-gradient(rgb(255 106 43 / 0.9) 1.1px, transparent 1.7px);
+  background-size: 6px 6px;
+  mask-image: radial-gradient(closest-side, transparent 72%, #000 84%, #000 90%, transparent 100%);
+  opacity: 0;
+  animation: film-beat 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (max-width: 639px) {
+  .film-beat {
+    width: 130%;
+    aspect-ratio: 3;
+  }
+}
+
+@keyframes film-beat {
+  0% { transform: scale(0.25); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-beat {
+    display: none;
+  }
+}
+
 /* The stroke of the logo, drawn under the last word of a headline. */
 .signature {
   position: relative;

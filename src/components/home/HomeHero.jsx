@@ -1,5 +1,6 @@
 import ClipPlayer from '@/components/media/ClipPlayer';
 import FilmButton from '@/components/media/FilmButton';
+import FilmStage from '@/components/media/FilmStage';
 import PageHero from '@/components/ui/PageHero';
 import LogoMarquee from '@/components/LogoMarquee';
 
@@ -21,21 +22,24 @@ export default function HomeHero({ content, player, lang }) {
                 )}
                 subtitle={content?.description}
                 action={{ label: content?.ctaStart, note: content?.microText, location: 'hero' }}
+                backdrop="film"
                 media={(
                     <>
-                        <ClipPlayer
-                            name="usage"
-                            phoneName="usage-carre"
-                            lang={lang}
-                            alt={content?.clipAlt}
-                            labels={player}
-                            width={1600}
-                            height={900}
-                            priority
-                            sizes="(min-width: 1180px) 1116px, 100vw"
-                            className="rounded-2xl border border-white/10"
-                        />
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+                        <FilmStage>
+                            <ClipPlayer
+                                name="usage"
+                                phoneName="usage-carre"
+                                lang={lang}
+                                alt={content?.clipAlt}
+                                labels={player}
+                                width={1600}
+                                height={900}
+                                priority
+                                sizes="(min-width: 1180px) 1116px, 100vw"
+                                className="rounded-[18px] sm:rounded-[20px]"
+                            />
+                        </FilmStage>
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
                             <FilmButton lang={lang} label={content?.filmOpen} title={player?.filmTitle} closeLabel={player?.close} />
                             <p className="text-xs text-mist">{content?.demoNote}</p>
                         </div>

@@ -28,6 +28,12 @@ The dots (`DotRings.jsx`, `lib/heroDotsField.js`) belong to the openings and to
 the closing call. Speed is `LIFE`, size is `DOT`, strength is `HOLD` and `UNDER`;
 on a phone flat waves leave from the opening's `data-primary-action` button.
 
+Every opening is lit from above (`.hero-light`). The home opening is the exception to the rings:
+`PageHero backdrop="film"` lays a still field (`.hero-dots`) and `FilmStage` frames the clip. Its
+halo is drawn from the clip's own frames, and a wave of dots leaves the frame at each page the film
+turns to (`lib/filmBeats.js`, measured on the files: re-measure if the clip is rendered again).
+On a phone the wave is flat, never a circle.
+
 ## Affiliate page: `.alternating-sections`
 
 ## Insert sections in PAIRS
