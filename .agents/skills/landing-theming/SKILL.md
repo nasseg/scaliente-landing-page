@@ -29,11 +29,10 @@ the closing call. Speed is `LIFE`, size is `DOT`, strength is `HOLD` and `UNDER`
 on a phone flat waves leave from the opening's `data-primary-action` button.
 
 Every opening is lit from above (`.hero-light`; straight on a phone, nothing round behind the title).
-The home opening has no rings (`PageHero backdrop="film"`): the film is its only motion. `FilmStage`
-sets the clip in a lit frame over a still band of orange dots (`.film-floor`) that comes out from
-behind its top and never reaches the words. Tried and refused on 2026-12-11: a halo drawn from the
-film, a still grey field, and a wave of dots on each page change of the film (a second motion that
-competes with the film and with the orange button).
+The home opening runs the same rings at twice the pace (`PageHero pace={2}`), its film being fast;
+`FilmStage` sets the clip in a lit frame. Tried and refused on 2026-12-11: a halo drawn from the
+film, a still grey field, a wave of dots on each page change of the film, a still orange band of dots
+(« y a plus d'animation »). Keep the rings moving; never add a second effect around the film.
 
 ## Affiliate page: `.alternating-sections`
 

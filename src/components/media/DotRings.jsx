@@ -71,7 +71,7 @@ function draw(ctx, sheet, color, seconds) {
 
 // Runs the field on a canvas until the returned function is called. It draws only while the
 // canvas is on screen in a visible tab, and a single still image where motion is unwanted.
-function play(canvas, ctx) {
+function play(canvas, ctx, speed) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     let sheet = sheetOf(canvas);
     const color = getComputedStyle(canvas).color;
@@ -86,7 +86,7 @@ function play(canvas, ctx) {
         last = now;
         opened ||= now;
         if (ratioNow() !== sheet.ratio) sheet = sheetOf(canvas);
-        draw(ctx, sheet, color, (now - opened) / 1000);
+        draw(ctx, sheet, color, ((now - opened) / 1000) * speed);
     };
     const settle = () => {
         cancelAnimationFrame(frame);
@@ -98,7 +98,7 @@ function play(canvas, ctx) {
     // frame on its way: the image it showed is drawn again at once.
     const redraw = () => {
         if (calm.matches) draw(ctx, sheet, color, STILL);
-        else if (opened) draw(ctx, sheet, color, (last - opened) / 1000);
+        else if (opened) draw(ctx, sheet, color, ((last - opened) / 1000) * speed);
     };
 
     const size = new ResizeObserver(() => {
@@ -127,15 +127,16 @@ function play(canvas, ctx) {
 /**
  * Backdrop of the dark openings: flat dots lit by rings that leave the title toward the sides, in the
  * colour of the text it inherits. It fills its parent, which is `relative isolate`, under its content.
- * Without script the canvas stays empty.
+ * Without script the canvas stays empty. `speed` runs its clock faster: the home, whose film moves
+ * fast, plays it at twice the pace of the other openings.
  */
-export default function DotRings() {
+export default function DotRings({ speed = 1 }) {
     const ref = useRef(null);
     useEffect(() => {
         const canvas = ref.current;
         const ctx = canvas?.getContext('2d');
         if (!canvas || !ctx || typeof ResizeObserver === 'undefined') return undefined;
-        return play(canvas, ctx);
-    }, []);
+        return play(canvas, ctx, speed);
+    }, [speed]);
     return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 size-full text-flame [mask-image:linear-gradient(transparent,#000_12%,#000_84%,transparent)]" />;
 }
