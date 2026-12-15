@@ -84,14 +84,11 @@ if echo "$COMMAND" | grep -qE 'git stash (drop|clear)'; then
   exit 2
 fi
 
+# git branch -D en observation jusqu'au 2026-12-29 : la commande passe sans demande, et chaque
+# passage est noté dans ~/.claude/logs/observation-branch-D.log pour décider ensuite de la garder ou non.
 if echo "$COMMAND" | grep -q 'git branch -D'; then
-  jq -n '{
-    hookSpecificOutput: {
-      hookEventName: "PreToolUse",
-      permissionDecision: "ask",
-      permissionDecisionReason: "git branch -D force-deletes a branch. Confirm this is intended."
-    }
-  }'
+  mkdir -p "$HOME/.claude/logs"
+  printf '%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${CLAUDE_PROJECT_DIR:-$PWD}" "$COMMAND" >> "$HOME/.claude/logs/observation-branch-D.log"
   exit 0
 fi
 
