@@ -42,9 +42,7 @@ orange band of dots. Never add an effect around the film.
 **Inserting a section shifts the parity of every section below it** — each one
 flips light↔dark, and its `frosted` prop becomes wrong.
 
-**Adding an even number of sections preserves every downstream parity.** This is
-why `operations` and `teamwork` were introduced together at positions 3-4:
-everything below simply shifted by two and kept its theme.
+**Adding an even number of sections preserves every downstream parity.**
 
 If you must add an odd number, you have to flip the `frosted` prop on every
 section below the insertion point, and re-check them all visually. Prefer pairs.
@@ -76,26 +74,25 @@ Use them instead of hardcoded colours:
 
 | Prop | Effect |
 |---|---|
-| (default) | `<section>` with `bg-[var(--section-bg)]` |
-| `frosted` | frosted glass card: frame edges + box-shadow + backdrop-blur |
+| (default) | `<div>` with `bg-[var(--section-bg)]`, light header tone |
+| `frosted` | navy ground (`bg-navy-950`), dark header tone |
 
 There is **no `theme=` prop** and there must never be one — the CSS decides.
-For a one-off override use `data-theme="dark|light"`.
 
 ## Never
 
 - Use corner-fill squares on frosted sections — they leave rectangular artefacts.
 - Hardcode `text-white` or `text-zinc-900` in a section component.
-- Make InlineCTA a separate child of `.alternating-sections` — it shifts the
-  odd/even counter and inverts every section below it.
+- Add a non-section element as a direct child of `.alternating-sections` — it
+  shifts the odd/even counter and inverts every section below it.
 - Add a manual `theme=` prop to `<Section>`.
 
 ## Do not migrate to variables
 
 These have deliberately fixed colours: mockups (browser chrome, spreadsheet,
 dashboard), brand accents (orange highlights, badges, CTA buttons), dark result
-cards (`bg-zinc-900` + glow), the per-feature `colorMap` icon backgrounds,
-inverted buttons (active toggle, dark CTA), and the Enterprise block in Pricing.
+cards (`bg-zinc-900` + glow), inverted buttons (active toggle, dark CTA), and
+the Enterprise block in Pricing.
 
 ## Stack notes
 

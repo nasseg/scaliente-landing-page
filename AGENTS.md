@@ -1,6 +1,6 @@
 # Scaliente — landing page
 
-Public marketing site for Scaliente (`scaliente.com`). Static, trilingual, no backend.
+Public marketing site for Scaliente (`scaliente.com`). Trilingual; server code is limited to `src/app/api/`.
 Read by Claude Code, Codex, opencode and Cursor — `CLAUDE.md` is a symlink to this file.
 
 **The app it advertises**: `/Users/nelgazzah/Developer/Business/Ecom/customerPro`.
@@ -68,16 +68,16 @@ silently corrupts one language. Edit by JSON path
 
 ## Section theming
 
-The homepage alternates light/dark automatically via CSS `:nth-child` — inserting
-a section shifts every one after it. There is no `theme=` prop, and an opaque
-background between the WebGL canvas and a `backdrop-blur` card breaks the glass
-effect. Load the **`landing-theming`** skill before adding, reordering or styling
-a section.
+The homepage alternates navy and paper through `data-header-theme` + `.band`
+wrappers in `src/app/[lang]/page.js`. Only the affiliate page uses
+`.alternating-sections` (CSS `:nth-child`), where inserting a section shifts every
+one after it. There is no `theme=` prop. Load the **`landing-theming`** skill
+before adding, reordering or styling a section.
 
 ## Brand
 
-Orange `#f97316` primary · Poppins (`font-brand` for headings) ·
-`#fafafa` light / `#09090b` dark · frosted glass `bg-[#09090b]/50 backdrop-blur-xl`.
+Signature orange `#ff4d00` (`flame`) · navy `#0b1733` and paper `#f5f6f8` grounds ·
+Geist. Tokens: `@theme` in `src/app/globals.css`.
 
 ## Skills
 
@@ -86,7 +86,6 @@ Orange `#f97316` primary · Poppins (`font-brand` for headings) ·
 | Any copy, pricing, competitor or feature claim | `landing-marketing-claims` |
 | Adding/reordering/styling a section, theming bugs | `landing-theming` |
 | Building or restyling a page | `frontend-design` |
-| Landing-page structure and conversion patterns | `landing-page-vercel` |
 
 Skills live in `.agents/skills/` and are symlinked into `.claude/skills/`,
 `.opencode/skills/`, `.cursor/skills/` and `.gemini/skills/` — one copy, four tools.
@@ -101,4 +100,5 @@ edit · `session-context.sh` reports branch, drift and uncommitted work at start
 ## Git
 
 Branch before committing; `main` is the deploy branch and pushes go live.
+**NEVER** push or merge to `main` without an explicit user request.
 Conventional commits.
