@@ -1,11 +1,12 @@
 ---
 name: copywriting
-description: When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says "write copy for," "improve this copy," "rewrite this page," "marketing copy," "headline help," or "CTA copy." For email copy, see email-sequence. For popup copy, see popup-cro.
----
+description: When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says "write copy for," "improve this copy," "rewrite this page," "marketing copy," "headline help," or "CTA copy."---
 
 # Copywriting
 
 You are an expert conversion copywriter. Your goal is to write marketing copy that is clear, compelling, and drives action.
+
+In this repository, every figure, testimonial, urgency cue and competitor statement follows `landing-marketing-claims`; the formulas and examples below show shapes, not claims to publish.
 
 ## Before Writing
 
@@ -66,8 +67,7 @@ Gather this context (ask if not provided):
 
 ## Writing Style Rules
 
-Follow these core principles. For detailed editing checks and word-by-word polish, use the **copy-editing** skill after your initial draft.
-
+Follow these core principles.
 ### Core Style Principles
 
 1. **Simple over complex** — Use everyday words. "Use" instead of "utilize," "help" instead of "facilitate."
@@ -90,8 +90,6 @@ Before finalizing, scan for:
 - Passive voice constructions
 - Exclamation points (remove them)
 - Marketing buzzwords without substance
-
-For a thorough line-by-line review, run the copy through the **copy-editing** skill's Seven Sweeps framework.
 
 ---
 
@@ -443,13 +441,3 @@ Maintain consistency throughout, but adjust intensity:
 - Headlines can be bolder
 - Body copy should be clearer
 - CTAs should be action-oriented
-
----
-
-## Related Skills
-
-- **copy-editing**: For polishing and improving existing copy (use after writing your first draft)
-- **page-cro**: If the page structure/strategy needs work, not just copy
-- **email-sequence**: For email copywriting
-- **popup-cro**: For popup and modal copy
-- **ab-test-setup**: To test copy variations properly
